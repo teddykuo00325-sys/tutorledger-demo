@@ -69,7 +69,7 @@
   <div class="summary">
     <ul>
       <li><strong>你的帳本只在你的手機。</strong>學生、家長、上課紀錄、收費金額、簽名都不會傳到我們這裡,我們看不到。</li>
-      <li><strong>錄音與 AI 整理都在手機上完成。</strong>不上傳錄音、逐字稿或課堂筆記。</li>
+      <li><strong>錄音與 AI 整理都在手機上完成。</strong>我們不會收到錄音、逐字稿或課堂筆記。唯一例外:沒有離線語音辨識的 Android 手機,會<strong>先問你</strong>,同意後才把錄音交給手機內建的語音服務(例如 Google 或三星)辨識(見第四節)。</li>
       <li><strong>我們只蒐集匿名的使用統計</strong>:開了幾次 App、用了哪些功能、學生人數的級距等,<strong>不含任何學生、家長、金額或回報內容</strong>(見第三節)。</li>
       <li><strong>不追蹤、不賣資料</strong>。本 App 目前沒有帳號登入,也沒有內嵌第三方分析工具。</li>
     </ul>
@@ -136,7 +136,7 @@
   <table>
     <tr><th>權限或功能</th><th>用途</th><th>資料會不會離開手機</th></tr>
     <tr><td>麥克風</td><td>下課後用說的記下課堂重點</td><td>不會</td></tr>
-    <tr><td>語音辨識</td><td>把錄音轉成文字。本 App <strong>只使用裝置端辨識</strong>(iPhone 用 iOS 內建的辨識,Android 用手機系統提供的離線辨識);手機不支援時,這個功能不會啟用,而不是改送到雲端</td><td>不會。錄音辨識完即丟棄,不存檔</td></tr>
+    <tr><td>語音辨識</td><td>把錄音轉成文字。iPhone <strong>只使用裝置端辨識</strong>(iOS 內建),手機不支援時這個功能不會啟用。Android 優先使用手機系統提供的離線辨識;手機沒有離線辨識時(例如部分三星手機),<strong>會先詢問你</strong>,同意後才改用手機內建的語音服務(例如 Google 或三星),這時錄音可能傳到該服務的伺服器辨識,依其隱私權政策處理。你可以選擇改用打字;同意後也可以隨時在 App 的「設定」關閉</td><td>裝置端辨識:不會。<br>Android 改用手機的語音服務時:錄音會交給該服務辨識,不經過我們的伺服器,我們收不到。<br>錄音辨識完 App 即丟棄,不存檔</td></tr>
     <tr><td>AI 整理回報(Apple Intelligence,僅 iPhone)</td><td>把你寫的筆記整理成給家長看的回報,使用 Apple 在手機上執行的語言模型。Android 版目前只提供範本,不使用 AI</td><td>不會。不經過我們或 Apple 的伺服器</td></tr>
   </table>
   </div>
@@ -174,7 +174,8 @@
   <footer>
     <p>版本紀錄:2026-11-26 首次公布(TestFlight 公開測試版,不蒐集任何資料)。<br>
     2026-11-30 開始蒐集匿名使用統計(第三節),新增個資法告知事項與請求方式;拿掉「沒有廣告」的說法。<br>
-    2026-12-02 加入 Android 版:Google 備份、Android 的權限設定、Google Play 付款、統計的裝置類型加上 Android 手機與平板。</p>
+    2026-12-02 加入 Android 版:Google 備份、Android 的權限設定、Google Play 付款、統計的裝置類型加上 Android 手機與平板。<br>
+    2026-12-02 沒有離線語音辨識的 Android 手機:先徵得你的同意,才改用手機內建的語音服務(可能經過雲端)。</p>
   </footer>
 </main>
 </body>
