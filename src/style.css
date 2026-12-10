@@ -114,6 +114,8 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
 }
 .banner strong { color: var(--accent); }
 .banner p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+.banner .support { margin-top: 8px; color: var(--fg); }
+.banner a, .notes a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .badge-demo {
   font-size: 11px; font-weight: 700; letter-spacing: .08em;
   background: var(--accent); color: var(--on-accent); border-radius: 999px;
