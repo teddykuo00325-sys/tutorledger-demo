@@ -26,7 +26,7 @@ body = shell + '\n<script>\n' + rules + "\n" + app + "\n</script>\n"
 
 index = ('<!doctype html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\n'
          '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-         '<meta name="description" content="課約:單人家教的堂數帳本。下課一鍵扣堂、家長立刻收到剩餘堂數、'
+         '<meta name="description" content="課約:台灣人開發的家教堂數帳本。下課一鍵扣堂、家長立刻收到剩餘堂數、'
          '月底對帳零爭議。示範版,全是假資料。">\n'
          '<style>html,body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);'
          'padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>\n'
