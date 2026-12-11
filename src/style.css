@@ -113,6 +113,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
   box-shadow: var(--shadow);
 }
 .banner strong { color: var(--accent); }
+.banner h1.banner-title { font-size: 15px; line-height: 1.5; color: var(--accent); }
 .banner p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
 .banner .support { margin-top: 8px; color: var(--fg); }
 .banner a, .notes a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
@@ -331,6 +332,13 @@ button.glass-pro {
 .notes ul { margin: 0 0 14px; padding-left: 1.15em; color: var(--muted); font-size: 13.5px; }
 .notes li { margin-bottom: 5px; }
 .notes li b { color: var(--fg); font-weight: 500; }
+/* 介紹與常見問題:給第一次來的人,也給搜尋引擎與 AI 讀 */
+.about { margin-top: 28px; }
+.about > p { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; }
+.about > p b { color: var(--fg); font-weight: 600; }
+.faq { margin: 0 0 14px; }
+.faq h3 { font-size: 14px; font-weight: 600; margin: 12px 0 2px; }
+.faq p { margin: 0; color: var(--muted); font-size: 13.5px; }
 .foot { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
 
 /* 「降低透明度」:玻璃改回實心,同 Apple 對 Liquid Glass 的要求 */
@@ -753,7 +761,8 @@ textarea.csv { margin-top: 4px; border-radius: 14px; border: 0; background: var(
 
 /* 頁面與手機外框 */
 [data-skin="studio"] .badge-demo { background: var(--brand); color: #0a2a26; }
-[data-skin="studio"] .banner strong { color: var(--accent); }
+[data-skin="studio"] .banner strong,
+[data-skin="studio"] .banner h1.banner-title { color: var(--accent); }
 [data-skin="studio"] .phone { box-shadow: var(--shadow), 0 0 0 1px var(--line), 0 0 0 7px var(--brand-soft); }
 
 /* 大標題:底下一小段黑鍵,像工作室門口的琴鍵牆 */

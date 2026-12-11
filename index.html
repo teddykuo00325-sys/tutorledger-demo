@@ -3,9 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="課約:台灣人開發的家教堂數帳本。下課一鍵扣堂、家長立刻收到剩餘堂數、月底對帳零爭議。示範版,全是假資料。">
 <style>html,body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
-<title>課約 網頁示範</title>
+<title>課約｜台灣人開發的家教堂數帳本 App・網頁示範</title>
+<meta name="description" content="課約是台灣人開發的家教堂數帳本 iPhone App：下課一鍵扣堂、課後回報卡用 LINE 傳給家長、月底收款與認列收入分開對帳。學生資料只存在老師手機。可在網頁先玩示範。">
+<link rel="canonical" href="https://teddykuo00325-sys.github.io/tutorledger-demo/">
+<meta name="apple-itunes-app" content="app-id=6839103093">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="課約">
+<meta property="og:title" content="課約｜台灣人開發的家教堂數帳本">
+<meta property="og:description" content="課約是台灣人開發的家教堂數帳本 iPhone App：下課一鍵扣堂、課後回報卡用 LINE 傳給家長、月底收款與認列收入分開對帳。學生資料只存在老師手機。可在網頁先玩示範。">
+<meta property="og:url" content="https://teddykuo00325-sys.github.io/tutorledger-demo/">
+<meta property="og:image" content="https://teddykuo00325-sys.github.io/tutorledger-demo/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="課約 App 畫面示意：今日課表簽到後剩 8 堂，旁邊是課後回報卡">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"課約：家教堂數帳本","alternateName":"TutorLedger","description":"課約是台灣人開發的家教堂數帳本 iPhone App：下課一鍵扣堂、課後回報卡用 LINE 傳給家長、月底收款與認列收入分開對帳。學生資料只存在老師手機。可在網頁先玩示範。","operatingSystem":"iOS","applicationCategory":"BusinessApplication","inLanguage":"zh-Hant-TW","countriesSupported":"TW","url":"https://teddykuo00325-sys.github.io/tutorledger-demo/","downloadUrl":"https://apps.apple.com/tw/app/id6839103093","installUrl":"https://apps.apple.com/tw/app/id6839103093","image":"https://teddykuo00325-sys.github.io/tutorledger-demo/og.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"課約是什麼？","acceptedAnswer":{"@type":"Answer","text":"課約是台灣人開發的 iPhone App，給家教老師與小型教室記堂數、回報家長、月底對帳。學生買了幾堂、上了幾堂、還剩幾堂，下課按一下「簽到」就自動扣堂、算好剩餘堂數。"}},{"@type":"Question","name":"課約要錢嗎？","acceptedAnswer":{"@type":"Answer","text":"可以在 App Store 免費下載使用。進階功能的方案與價格，以 App Store 頁面顯示的為準。"}},{"@type":"Question","name":"家長需要另外裝 App 嗎？","acceptedAnswer":{"@type":"Answer","text":"不用。老師簽到後會產生課後回報卡，列出今天上了什麼、剩幾堂、下次上課時間，用 LINE 或其他通訊軟體傳給家長就好。"}},{"@type":"Question","name":"學生資料會上傳到網路上嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。學生、家長電話、上課紀錄與收費金額都只存在老師自己的手機裡。可以自行備份到 iCloud 雲碟，換手機時還原。"}},{"@type":"Question","name":"適合哪些老師？","acceptedAnswer":{"@type":"Answer","text":"自己接案、自己排課、自己收費的家教老師，例如學科、語言、音樂、美術、舞蹈或運動教練；也適合有團班或外聘老師的小型教室，可以設定團班、外聘老師拆帳與薪資計算。"}},{"@type":"Question","name":"月底對帳怎麼算？","acceptedAnswer":{"@type":"Answer","text":"對帳頁把「收款」和「認列收入」分開：收了多少錢、這個月真正上掉多少課，一眼看懂預收。快到期、需要提醒續費的堂數包也會列出來。"}},{"@type":"Question","name":"有 Android 版嗎？","acceptedAnswer":{"@type":"Answer","text":"目前提供 iPhone 版，Android 版正在測試中。"}},{"@type":"Question","name":"有問題或建議要找誰？","acceptedAnswer":{"@type":"Answer","text":"歡迎寫信到 tutorledger.app@gmail.com，課約的開發者會親自回信。"}}]}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Quicksand:wght@500;600;700&display=swap">
 <style>
 /* 版面:桌機上是一支置中的手機,內容在手機裡捲動,分頁列是浮在內容上方的玻璃。
@@ -123,6 +138,7 @@ h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
   box-shadow: var(--shadow);
 }
 .banner strong { color: var(--accent); }
+.banner h1.banner-title { font-size: 15px; line-height: 1.5; color: var(--accent); }
 .banner p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
 .banner .support { margin-top: 8px; color: var(--fg); }
 .banner a, .notes a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
@@ -341,6 +357,13 @@ button.glass-pro {
 .notes ul { margin: 0 0 14px; padding-left: 1.15em; color: var(--muted); font-size: 13.5px; }
 .notes li { margin-bottom: 5px; }
 .notes li b { color: var(--fg); font-weight: 500; }
+/* 介紹與常見問題:給第一次來的人,也給搜尋引擎與 AI 讀 */
+.about { margin-top: 28px; }
+.about > p { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; }
+.about > p b { color: var(--fg); font-weight: 600; }
+.faq { margin: 0 0 14px; }
+.faq h3 { font-size: 14px; font-weight: 600; margin: 12px 0 2px; }
+.faq p { margin: 0; color: var(--muted); font-size: 13.5px; }
 .foot { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
 
 /* 「降低透明度」:玻璃改回實心,同 Apple 對 Liquid Glass 的要求 */
@@ -763,7 +786,8 @@ textarea.csv { margin-top: 4px; border-radius: 14px; border: 0; background: var(
 
 /* 頁面與手機外框 */
 [data-skin="studio"] .badge-demo { background: var(--brand); color: #0a2a26; }
-[data-skin="studio"] .banner strong { color: var(--accent); }
+[data-skin="studio"] .banner strong,
+[data-skin="studio"] .banner h1.banner-title { color: var(--accent); }
 [data-skin="studio"] .phone { box-shadow: var(--shadow), 0 0 0 1px var(--line), 0 0 0 7px var(--brand-soft); }
 
 /* 大標題:底下一小段黑鍵,像工作室門口的琴鍵牆 */
@@ -874,7 +898,7 @@ button.row.tbtn.picked::after { content: "✓"; margin-left: auto; color: var(--
   <div class="banner">
     <span class="badge-demo">示範</span>
     <div>
-      <strong>課約 —— 台灣人開發的家教堂數帳本</strong>
+      <h1 class="banner-title">課約 —— 台灣人開發的家教堂數帳本</h1>
       <p><b>下課一鍵扣堂 → 家長立刻收到剩餘堂數 → 月底對帳零爭議。</b>
         給自己接案、自己排課、自己收錢的家教老師用，家長端不必裝任何東西。</p>
       <p>這是網頁示範版，學生與金額<b>全是假資料</b>，不會上傳到任何地方，重新整理就復原。
@@ -902,6 +926,38 @@ button.row.tbtn.picked::after { content: "✓"; margin-left: auto; color: var(--
     </nav>
   </div>
 
+  <section class="notes about" id="about" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">課約是什麼</h2>
+    <p>課約是<b>台灣人開發</b>的 iPhone App，專為台灣的家教老師與小型教室設計：全繁體中文、金額用新台幣顯示、課後回報卡直接傳 LINE 給家長。
+      學生買了幾堂、上了幾堂、還剩幾堂，下課按一下就記好，不用再翻筆記本、對 LINE 對話。</p>
+    <ul>
+      <li><b>下課一鍵扣堂</b>：今日課表列出今天要上的學生，按「簽到」自動扣一堂；請假、停課、補課、調課也記得清楚。</li>
+      <li><b>家長立刻收到剩餘堂數</b>：簽到後產生課後回報卡，今天上了什麼、剩幾堂、下次上課時間，一張圖傳給家長。</li>
+      <li><b>月底對帳清清楚楚</b>：「收款」與「認列收入」分開列，預收一眼看懂；快到期的堂數包會提醒續費。</li>
+      <li><b>也適合小型教室</b>：團班、外聘老師拆帳與薪資計算。</li>
+      <li><b>資料只存在你的手機</b>：學生與收費資料不上傳，可備份到 iCloud 雲碟。</li>
+    </ul>
+    <h2>常見問題</h2>
+    <div class="faq">
+      <h3>課約是什麼？</h3>
+      <p>課約是台灣人開發的 iPhone App，給家教老師與小型教室記堂數、回報家長、月底對帳。學生買了幾堂、上了幾堂、還剩幾堂，下課按一下「簽到」就自動扣堂、算好剩餘堂數。</p>
+      <h3>課約要錢嗎？</h3>
+      <p>可以在 App Store 免費下載使用。進階功能的方案與價格，以 App Store 頁面顯示的為準。</p>
+      <h3>家長需要另外裝 App 嗎？</h3>
+      <p>不用。老師簽到後會產生課後回報卡，列出今天上了什麼、剩幾堂、下次上課時間，用 LINE 或其他通訊軟體傳給家長就好。</p>
+      <h3>學生資料會上傳到網路上嗎？</h3>
+      <p>不會。學生、家長電話、上課紀錄與收費金額都只存在老師自己的手機裡。可以自行備份到 iCloud 雲碟，換手機時還原。</p>
+      <h3>適合哪些老師？</h3>
+      <p>自己接案、自己排課、自己收費的家教老師，例如學科、語言、音樂、美術、舞蹈或運動教練；也適合有團班或外聘老師的小型教室，可以設定團班、外聘老師拆帳與薪資計算。</p>
+      <h3>月底對帳怎麼算？</h3>
+      <p>對帳頁把「收款」和「認列收入」分開：收了多少錢、這個月真正上掉多少課，一眼看懂預收。快到期、需要提醒續費的堂數包也會列出來。</p>
+      <h3>有 Android 版嗎？</h3>
+      <p>目前提供 iPhone 版，Android 版正在測試中。</p>
+      <h3>有問題或建議要找誰？</h3>
+      <p>歡迎寫信到 tutorledger.app@gmail.com，課約的開發者會親自回信。</p>
+    </div>
+  </section>
+
   <div class="notes">
     <h2>這個示範可以做什麼</h2>
     <ul>
@@ -918,7 +974,7 @@ button.row.tbtn.picked::after { content: "✓"; margin-left: auto; color: var(--
     </ul>
     <h2>刻意沒做的事</h2>
     <ul>
-      <li>不做帳號、不做家長端、不上傳任何資料。設計書要求兒少個資全部留在老師手機。</li>
+      <li>不做家長端；學生、家長電話、上課紀錄與金額這些帳本資料不上傳。設計書要求兒少個資全部留在老師手機。</li>
       <li>分享給家長的卡片<b>不放電話</b>——圖片會被轉傳。電話只在 App 裡看得到。</li>
       <li>這個網頁的計算是<b>簡化重寫</b>的示範。真正的規則在 iOS 版的 LedgerCore，有 219 條測試守著；
         網頁版另有 67 條規則測試，但兩邊不共用程式碼。</li>
