@@ -1902,7 +1902,7 @@ if (typeof module !== "undefined") module.exports = R;
     return { tab: "today",
       stack: { today: [{ v: "today" }], students: [{ v: "students" }], ledger: [{ v: "ledger" }], settings: [{ v: "settings" }] },
       mode: "today", calMonth: new Date(T.getFullYear(), T.getMonth(), 1), calDay: T,
-      teacherName: (ui && ui.teacherName !== undefined) ? ui.teacherName : "施", studio: (ui && ui.studio) || "" };
+      teacherName: (ui && ui.teacherName !== undefined) ? ui.teacherName : "", studio: (ui && ui.studio) || "" };
   }
   function cur() { var s = ui.stack[ui.tab]; return s[s.length - 1]; }
   function push(v, arg) { ui.stack[ui.tab].push({ v: v, arg: arg }); render(true); }
@@ -2290,7 +2290,7 @@ if (typeof module !== "undefined") module.exports = R;
     var theme = document.documentElement.getAttribute("data-theme") || "system";
     var h = group("老師",
       '<div class="row frow"><input id="setName" data-input="teacherName" value="' + esc(ui.teacherName) +
-      '" placeholder="姓氏或稱呼(例：施)" maxlength="12" aria-label="姓氏或稱呼"></div>' +
+      '" placeholder="姓氏或稱呼(例：王)" maxlength="12" aria-label="姓氏或稱呼"></div>' +
       '<div class="row frow"><input id="setStudio" data-input="studio" value="' + esc(ui.studio) +
       '" placeholder="教室名稱(選填)" maxlength="20" aria-label="教室名稱"></div>' +
       '<div class="row lc dim"><span class="k">回報署名</span><span class="v" id="sigPreview">' + esc(sig()) + "</span></div>");
