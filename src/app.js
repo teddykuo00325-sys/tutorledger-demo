@@ -578,8 +578,7 @@
           '</span><span class="cap">' + s.lessons + " 堂 · 帶進 " + money(s.revenue) + ' · 價差 <span class="' +
           (s.margin < 0 ? "red" : "") + '">' + money(s.margin) + "</span></span>" +
           (s.paid ? '<span class="cap">應付 ' + money(s.payable) + " · 已付 " + money(s.paid) + "</span>" : "") +
-          (s.isSettled ? "" : '<span><button type="button" class="bordered xs" data-act="pay" data-tid="' + s.teacher.id + '">標記已付 ' +
-            money(s.unpaid) + "</button></span>") + "</div>";
+          payButtons(s) + "</div>";
       }).join("") + '<div class="row lc"><span class="k b">本月淨收入</span><span class="v b' + (m.net < 0 ? " red" : "") + '">' +
         money(m.net) + "</span></div>",
         "認列收入是全額(與收據對得起來),外聘成本另外列。淨收入 = 認列收入 − 應付。只有實際上到的課才算。");
@@ -613,7 +612,13 @@
   // =====================================================================
   // 設定(SettingsView)
   // =====================================================================
-  function upcoming(t, w) { return lc(t, "即將推出 · " + w, { dim: true }); }
+  /** 對帳頁外聘老師那一列的按鈕:還沒付清有「標記已付」,付過有「取消已付」(App 1.0.1) */
+  function payButtons(s) {
+    var b = (s.isSettled ? "" : '<button type="button" class="bordered xs" data-act="pay" data-tid="' + s.teacher.id + '">標記已付 ' +
+      money(s.unpaid) + "</button> ") +
+      (s.paid ? '<button type="button" class="bordered xs" data-act="unpay" data-tid="' + s.teacher.id + '">取消已付</button>' : "");
+    return b ? "<span>" + b + "</span>" : "";
+  }
   function vSettings() {
     var theme = document.documentElement.getAttribute("data-theme") || "system";
     var h = group("老師",
@@ -622,7 +627,8 @@
       '<div class="row frow"><input id="setStudio" data-input="studio" value="' + esc(ui.studio) +
       '" placeholder="教室名稱(選填)" maxlength="20" aria-label="教室名稱"></div>' +
       '<div class="row lc dim"><span class="k">回報署名</span><span class="v" id="sigPreview">' + esc(sig()) + "</span></div>");
-    h += group("完整版", lc("狀態", "完整版"), "測試階段預設為完整版。上架前會改由 App 內購買決定。");
+    h += group("完整版", lc("狀態", "完整版(示範版全部開放)"),
+      "App 的免費版可以管理 5 位學生、1 個團班。升級完整版(季訂、年訂或買斷)後學生與團班無上限,還有外聘師資與拆帳、匯出 Excel 報表。價格以 App Store 為準。");
     h += group("AI 課後回報", lc("目前引擎", "範本模式(網頁示範)"),
       "iOS App 在支援 Apple Intelligence 的 iPhone 上,可以按麥克風說今天的重點,由手機上的 AI 整理成給家長的話;語音與 AI 都不離開手機。網頁示範版只有範本模式。");
     h += group("資料", rowBtn("備份到「檔案」", "drive", "backup") + rowBtn("從備份還原", "undo", "restorePick") +
@@ -631,10 +637,11 @@
         : rowBtn("清除示範資料", "undo", "demoClear", "", "red")) +
       '<input type="file" id="restoreFile" accept=".json,application/json" hidden>',
       "資料只存在這支手機裡。備份是一個檔案,存到你選的地方,不經過任何伺服器。網頁示範版會下載一個檔案,只能還原到示範版。");
-    h += group("關於", rowBtn("功能教學", "question", "guide") + lc("版本", "0.1.0 (W1)") + upcoming("隱私政策", "W11"));
+    h += group("關於", rowBtn("功能教學", "question", "guide") + lc("版本", "網頁示範版") +
+      '<a class="row link" href="privacy.html" target="_blank" rel="noopener"><span class="grow">隱私權政策</span><span class="chev">' + icon("chev") + "</span></a>");
     h += group("網頁示範版", '<div class="row">' + seg([["system", "跟隨系統"], ["light", "淺色"], ["dark", "深色"]], theme, "theme") +
       "</div>" + rowBtn("重設示範資料", "undo", "reset"),
-      "這一區只有網頁示範版有。iOS 版跟著系統的深淺色,分享出去的卡片一律是白紙。");
+      "這一區只有網頁示範版有。App 在設定頁可以選淺色、自動(跟隨手機)或深色,預設淺色;分享出去的卡片一律是白紙。");
     return { title: "設定", html: h };
   }
 
@@ -700,7 +707,7 @@
   /** 範本模式的回報(ReportTemplate.render 的「既定進度」版)。iOS 版另有語音 + 裝置端 AI(AppleFMPolisher)。 */
   function defaultReport(s) {
     var st = student(s.studentId);
-    return R.salutation(st) + "您好：今天" + st.subject + "課練習了既定進度。" + sig();
+    return R.salutation(st) + "您好：今天" + (st.subject || "上") + "課練習了既定進度。" + sig();
   }
   function balLong(b) { return b.net >= 0 ? "剩餘 " + b.net + " 堂" : "欠 " + (-b.net) + " 堂"; }
   /** 體驗課看的是這一堂的紀錄,不是學生現在的狀態;體驗課不印堂數(還沒買包,必然是剩餘 0 堂)。 */
@@ -1195,7 +1202,7 @@
   var FORMS = {
     addStudent: function () {
       formSheet("addStudent", "新增學生",
-        group("基本資料", textField("name", "姓名", "", ' maxlength="12"') + textField("subject", "科目", "鋼琴") +
+        group("基本資料", textField("name", "姓名", "", ' maxlength="12"') + textField("subject", "科目(例：英文、數學)", "") +
           stepper("price", "單堂價格", 800, 100, 5000, 50, "NT$")) +
         group("", toggle("trial", "體驗中", false) + when("trial", stepper("trialPrice", "體驗價", 400, 0, 5000, 50, "NT$")),
           "體驗課以體驗價計費且不扣堂數包。預設為單堂價的 " + TRIAL_PCT + "%,可自訂。") +
@@ -1254,7 +1261,7 @@
     },
     addClass: function () {
       formSheet("addClass", "新增團班",
-        group("班級資料", textField("name", "班名(例：週三兒童鋼琴班)", "", ' maxlength="16"') + textField("subject", "科目", "鋼琴") +
+        group("班級資料", textField("name", "班名(例：週三國中英文班)", "", ' maxlength="16"') + textField("subject", "科目(例：英文、數學)", "") +
           stepper("price", "單堂價格", 600, 100, 5000, 50, "NT$"), "價格跟著班走:這一班每位學生每堂都用這個價。") +
         group("每週時段", slotEditor("", { dow: T.getDay(), start: "18:00", minutes: 60 })) +
         group("", picker("teacher", "授課老師", teacherOpts(), "me") + itemPickers("teacher", "", null, null),
@@ -1276,13 +1283,17 @@
     },
     addMember: function (cid) {
       var c = klass(cid), cand = active().filter(function (st) { return !c.members.some(function (m) { return m.studentId === st.id && !m.leftAt; }); });
-      openSheet({ title: "加入學生", left: CANCEL, body: cand.length ? group("", cand.map(function (st) {
-        return navRow('<span class="nm">' + esc(st.name) + "</span>", "", "joinClass", ' data-arg="' + cid + '" data-sid="' + st.id + '"');
-      }).join("")) : unavailable("person3", "沒有可加入的學生", "名冊上的學生都已經在這個班裡了") });
+      if (!cand.length) {
+        return openSheet({ title: "加入學生", left: CANCEL, body: unavailable("person3", "沒有可加入的學生", "名冊上的學生都已經在這個班裡了") });
+      }
+      // 同 App 1.0.1:可以一次勾選好幾位
+      formSheet("addMember", "加入學生", '<input type="hidden" name="cid" value="' + esc(cid) + '">' +
+        group("", cand.map(function (st) { return toggle("m_" + st.id, esc(st.name), false); }).join(""),
+          "可以一次勾選好幾位,再按右上角的「加入」。"), "加入");
     },
     addTeacher: function () {
       var itemGroup = function (n) {
-        return group("授課項目 " + n, textField("i" + n + "name", "項目名稱(例：鋼琴、樂理)", "", ' maxlength="10"') +
+        return group("授課項目 " + n, textField("i" + n + "name", "項目名稱(例：英文、數學)", "", ' maxlength="10"') +
           segField("i" + n + "mode", [["hourly", "鐘點費"], ["share", "比例"]], "hourly") +
           when("i" + n + "mode=hourly", stepper("i" + n + "hourly", "鐘點費", 600, 0, 5000, 50, "NT$", " / 堂")) +
           when("i" + n + "mode=share", stepper("i" + n + "share", "比例", 50, 0, 100, 5, "", "%")));
@@ -1294,7 +1305,7 @@
           when("mode=share", stepper("share", "比例", 50, 0, 100, 5, "", "%")),
           "外聘老師是成年人,姓名留在老師手機即可——不做帳號、不做第二個使用者。") +
         itemGroup(1) + itemGroup(2) + itemGroup(3) +
-        '<p class="foot">同一位老師教不同科目、談不同費用時填(例:鋼琴鐘點 600、樂理鐘點 400),沒填名字的項目不會存。排課時選他上哪一項,應付就照那一項算。App 版可以加更多項。</p>');
+        '<p class="foot">同一位老師教不同科目、談不同費用時填(例:英文鐘點 600、數學鐘點 400),沒填名字的項目不會存。排課時選他上哪一項,應付就照那一項算。App 版可以加更多項。</p>');
     }
   };
 
@@ -1361,10 +1372,17 @@
       closeSheet(); render();
       return toast("全班已調到 " + (cd.getMonth() + 1) + "月" + cd.getDate() + "日 " + hm(cd));
     }
+    if (f === "addMember") {
+      var mc = klass(v.cid), picked = Object.keys(v).filter(function (k) { return k.indexOf("m_") === 0 && v[k]; });
+      if (!picked.length) return toast("請勾選要加入的學生");
+      picked.forEach(function (k) { mc.members.push({ studentId: k.slice(2), joinedAt: T, leftAt: null }); });
+      closeSheet(); render();
+      return toast("已加入 " + picked.length + " 位");
+    }
     if (f === "addStudent") {
       if (!v.name) return toast("請輸入姓名");
       var id = R.newId("st");
-      S.students.push({ id: id, name: v.name, subject: v.subject || "鋼琴", price: num(v.price), guardianTitle: v.guardian,
+      S.students.push({ id: id, name: v.name, subject: v.subject || "", price: num(v.price), guardianTitle: v.guardian,
         phone: v.phone, note: v.note, statusNote: v.statusNote, isTrial: !!v.trial, trialPrice: num(v.trialPrice), archivedAt: null });
       S.slots.push({ id: R.newId("sl"), dow: num(v.dow), start: v.start || "18:00", minutes: num(v.min) || 60,
         studentId: id, classId: null, teacherId: teacherOf(v.teacher), teacherItemId: itemOfForm(v, "teacher", "") });
@@ -1640,6 +1658,21 @@
         if (!row) break;
         S.payments.push({ id: R.newId("pay"), teacherId: tid, amount: row.unpaid, paidAt: NOW, month: R.monthKey(NOW) });
         render(); toast("已記錄付給" + row.teacher.name + " " + money(row.unpaid)); break;
+      case "unpay":
+        // 同 App 1.0.1:按錯「標記已付」可以取消,一次撤回本月最近一筆
+        var ut = b.getAttribute("data-tid"), mk = R.monthKey(NOW),
+          ups = S.payments.filter(function (p) { return p.teacherId === ut && p.month === mk; });
+        if (!ups.length) break;
+        var last = ups.reduce(function (a, p) { return p.paidAt > a.paidAt ? p : a; });
+        var tn = R.byId(S.teachers, ut).name;
+        openActions("取消已付?", "取消付給" + tn + "的 " + money(last.amount) + "(" + (last.paidAt.getMonth() + 1) + "/" + last.paidAt.getDate() +
+          " 標記)。取消後這筆會回到未付,報表也會跟著改。",
+          [{ label: "取消已付", act: "confirmUnpay", red: true, data: ' data-pid="' + last.id + '"' }]);
+        break;
+      case "confirmUnpay":
+        var upid = b.getAttribute("data-pid");
+        S.payments = S.payments.filter(function (p) { return p.id !== upid; });
+        closeSheet(); render(); toast("已取消,這筆回到未付"); break;
       case "convertTrial": var tr = student(arg); tr.isTrial = false; render(); toast(tr.name + " 已轉為正式學生"); break;
       case "endTeaching":
         openActions("結束上課", "移至「教過的學生」。資料不會刪除,之後可以恢復,也能依年份查回來。",
