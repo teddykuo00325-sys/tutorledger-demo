@@ -121,6 +121,13 @@ head_meta = (
     + '<meta name="twitter:card" content="summary_large_image">\n'
     + ld_html
 )
+def icon_links(prefix):
+    """分頁小圖示(favicon)與加到主畫面的圖示,用 App 圖示縮的。prefix 是到網站根目錄的相對路徑"""
+    return ('<link rel="icon" type="image/png" sizes="32x32" href="' + prefix + 'favicon-32.png">\n'
+            '<link rel="icon" type="image/png" sizes="192x192" href="' + prefix + 'icon-192.png">\n'
+            '<link rel="apple-touch-icon" href="' + prefix + 'apple-touch-icon.png">\n')
+
+
 title = "<title>課約｜台灣人開發的家教堂數帳本 App・網頁示範</title>\n"
 font = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
         'family=Noto+Sans+TC:wght@400;500;700&family=Quicksand:wght@500;600;700&display=swap">\n')
@@ -131,7 +138,7 @@ index = ('<!doctype html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">
          '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
          '<style>html,body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);'
          'padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>\n'
-         + title + head_meta + font + style + "</head>\n<body>\n" + body + "</body>\n</html>\n")
+         + title + icon_links('') + head_meta + font + style + "</head>\n<body>\n" + body + "</body>\n</html>\n")
 io.open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(index)
 print("index.html", len(index.encode("utf-8")), "bytes")
 
@@ -150,6 +157,7 @@ def ld_script(obj):
 def page_head(title, desc, url, image, image_w, image_h, og_type, extra_ld):
     meta = '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
     meta += '<title>' + e(title) + '</title>\n'
+    meta += icon_links('../')  # 文章都在 articles/ 底下
     meta += '<meta name="description" content="' + e(desc) + '">\n'
     meta += '<link rel="canonical" href="' + url + '">\n'
     meta += '<meta name="apple-itunes-app" content="app-id=6839103093">\n'
