@@ -21,8 +21,8 @@ def src(name):
 
 SITE = "https://teddykuo00325-sys.github.io/tutorledger-demo/"
 APP_STORE = "https://apps.apple.com/tw/app/id6839103093"
-DESC = ("課約是台灣人開發的家教堂數帳本 iPhone App：下課一鍵扣堂、課後回報卡用 LINE 傳給家長、"
-        "月底收款與認列收入分開對帳。學生資料只存在老師手機。可在網頁先玩示範。")
+DESC = ("課約是台灣人開發的家教學生管理與堂數帳本 iPhone App：學生資料、課表、堂數包一人一頁，下課一鍵扣堂、"
+        "課後回報卡用 LINE 傳給家長、月底收款與認列收入分開對帳。學生資料只存在老師手機。可在網頁先玩示範。")
 
 css, shell, rules, app = src("style.css"), src("shell.html"), src("rules.js"), src("app.js")
 
@@ -39,7 +39,7 @@ faq_html = '<div class="faq">\n' + "".join(
 # 產出 articles/<slug>.html、articles/index.html,並更新 sitemap.xml 與 llms.txt。
 import re
 
-ARTICLE_ORDER = ["tutor-lesson-count", "tuition-receipt", "month-end-reconcile"]
+ARTICLE_ORDER = ["tutor-student-management", "tutor-lesson-count", "tuition-receipt", "month-end-reconcile"]
 ACCENT = ('<div class="accent" aria-hidden="true"><span style="background:#9FDCD2"></span>'
           '<span style="background:#F6E9A8"></span><span style="background:#F08F9F"></span>'
           '<span style="background:#E7C3E0"></span><span style="background:#E5B04C"></span></div>')
@@ -134,7 +134,7 @@ head_meta = (
     + '<meta property="og:type" content="website">\n'
     + '<meta property="og:locale" content="zh_TW">\n'
     + '<meta property="og:site_name" content="課約">\n'
-    + '<meta property="og:title" content="課約｜台灣人開發的家教堂數帳本">\n'
+    + '<meta property="og:title" content="課約｜家教學生管理・堂數帳本 App">\n'
     + '<meta property="og:description" content="%s">\n' % e(DESC)
     + '<meta property="og:url" content="%s">\n' % SITE
     + '<meta property="og:image" content="%sog.jpg">\n' % SITE
@@ -151,7 +151,7 @@ def icon_links(prefix):
             '<link rel="apple-touch-icon" href="' + prefix + 'apple-touch-icon.png">\n')
 
 
-title = "<title>課約｜台灣人開發的家教堂數帳本 App・網頁示範</title>\n"
+title = "<title>課約｜家教學生管理・堂數帳本 App（台灣人開發）</title>\n"
 font = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
         'family=Noto+Sans+TC:wght@400;500;700&family=Quicksand:wght@500;600;700&display=swap">\n')
 style = "<style>\n" + css + "</style>\n"
@@ -263,7 +263,7 @@ for a in articles:
     print("articles/" + a["slug"] + ".html", len(page.encode("utf-8")), "bytes")
 
 
-idx_desc = "給家教老師與小型教室的實用教學：堂數怎麼記、學費收據怎麼開、月底怎麼對帳。"
+idx_desc = "給家教老師與小型教室的實用教學：家教學生管理、堂數怎麼記、學費收據怎麼開、月底怎麼對帳。"
 ld_index = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "家教教學文章",
             "description": idx_desc, "url": SITE + "articles/", "inLanguage": "zh-Hant-TW",
             "isPartOf": {"@id": SITE + "#website"},
