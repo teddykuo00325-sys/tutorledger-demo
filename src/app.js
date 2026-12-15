@@ -662,7 +662,7 @@
     $("navCenter").innerHTML = view.center || "";
     $("navRight").innerHTML = view.right || "";
     var scr = $("screen"), y = scr.scrollTop;
-    scr.innerHTML = (view.title ? '<h1 class="large-title">' + esc(view.title) + "</h1>" : "") + view.html;
+    scr.innerHTML = (view.title ? '<h2 class="large-title">' + esc(view.title) + "</h2>" : "") + view.html;
     scr.scrollTop = scrollTop ? 0 : y;
     Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) {
       b.setAttribute("aria-current", b.getAttribute("data-tab") === ui.tab ? "true" : "false");

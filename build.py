@@ -73,10 +73,33 @@ shell = shell.replace("<!--ARTICLES-->", home_list)
 assert shell.count("<!--FAQ-->") == 1
 shell = shell.replace("<!--FAQ-->", faq_html)
 
+# 開發者/網站本身:給搜尋引擎與 AI 助理知道「課約」是誰、怎麼聯絡、App 在哪裡下載
+ORG = {
+    "@type": "Organization",
+    "@id": SITE + "#org",
+    "name": "課約",
+    "alternateName": "TutorLedger",
+    "url": SITE,
+    "logo": SITE + "icon-192.png",
+    "email": "tutorledger.app@gmail.com",
+    "sameAs": [APP_STORE],
+}
 ld = [
+    dict({"@context": "https://schema.org"}, **ORG),
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": SITE + "#website",
+        "name": "課約",
+        "alternateName": "課約 TutorLedger 家教堂數帳本",
+        "url": SITE,
+        "inLanguage": "zh-Hant-TW",
+        "publisher": {"@id": SITE + "#org"},
+    },
     {
         "@context": "https://schema.org",
         "@type": "MobileApplication",
+        "publisher": {"@id": SITE + "#org"},
         "name": "課約：家教堂數帳本",
         "alternateName": "TutorLedger",
         "description": DESC,
@@ -207,7 +230,8 @@ for a in articles:
     url = SITE + "articles/" + a["slug"] + ".html"
     image = SITE + "articles/img/" + a["hero"]
     day = a.get("updated", a["date"])
-    org = {"@type": "Organization", "name": "課約", "url": SITE}
+    org = {"@type": "Organization", "@id": SITE + "#org", "name": "課約", "url": SITE,
+           "logo": {"@type": "ImageObject", "url": SITE + "icon-192.png"}}
     ld_article = {"@context": "https://schema.org", "@type": "Article"}
     ld_article["headline"] = a["title"]
     ld_article["description"] = a["description"]
@@ -240,8 +264,16 @@ for a in articles:
 
 
 idx_desc = "給家教老師與小型教室的實用教學：堂數怎麼記、學費收據怎麼開、月底怎麼對帳。"
+ld_index = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "家教教學文章",
+            "description": idx_desc, "url": SITE + "articles/", "inLanguage": "zh-Hant-TW",
+            "isPartOf": {"@id": SITE + "#website"},
+            "mainEntity": {"@type": "ItemList", "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": a["title"],
+                 "url": SITE + "articles/" + a["slug"] + ".html"} for i, a in enumerate(articles)]}}
+ld_index_crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+                   "itemListElement": [crumb(1, "課約", SITE), crumb(2, "教學文章", SITE + "articles/")]}
 index_page = page_head("家教教學文章｜課約", idx_desc, SITE + "articles/", SITE + "og.jpg", 1200, 628,
-                       "website", list())
+                       "website", list((ld_index, ld_index_crumbs)))
 index_page += '<nav class="crumbs"><a href="' + UP + '">課約</a> &rsaquo; 教學文章</nav>\n'
 index_page += '<h1>家教教學文章</h1>\n' + ACCENT + '\n<p class="meta">' + idx_desc + '</p>\n'
 index_page += list_cards(articles) + CTA + FOOTER
