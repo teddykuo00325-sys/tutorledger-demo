@@ -11,8 +11,13 @@ src/rules.js     規則層:扣堂、選包、對帳、衝突、到期、待確�
 src/app.js       畫面與互動。所有計算都呼叫 rules.js,這裡只負責取資料與排版
 src/style.css    樣式。色票對齊 iOS 版(BrandPrimary 四種版本),Liquid Glass 外觀
 src/shell.html   頁面外框與說明文字
+src/faq.json     首頁常見問題(同時產生畫面與 FAQPage 結構化資料)
+src/articles/    教學文章原稿(第一行 JSON 放標題、描述、主圖);build 產出 articles/*.html
+src/article.css  教學文章樣式
+src/llms.txt     llms.txt 範本({{ARTICLES}} 由 build 填入)
+articles/img/    文章用圖:App 實際截圖(來自 TutorLedger/docs/AppStore截圖)與廣告素材
 test/rules.test.js  規則測試
-build.py         把 src/ 組成單一的 index.html
+build.py         把 src/ 組成 index.html、教學文章、sitemap.xml 與 llms.txt
 index.html       建置產物(GitHub Pages 直接服務這個檔)
 ```
 

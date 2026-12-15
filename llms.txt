@@ -21,8 +21,14 @@
 
 ## 價格
 
-App Store 免費下載。進階功能的方案與價格以 App Store 頁面為準。
+App Store 免費下載。免費版可以管理 5 位學生、1 個團班；完整版學生與團班無上限、外聘師資與拆帳、匯出 Excel 報表，有季訂、年訂（新訂閱者可免費試用 14 天）與買斷，價格以 App Store 頁面為準。
 
 ## 平台
 
 目前提供 iPhone 版；Android 版正在測試中。
+
+## 教學文章
+
+- [家教堂數怎麼記？預收堂數包、請假補課都不再算錯](https://teddykuo00325-sys.github.io/tutorledger-demo/articles/tutor-lesson-count.html)：家教老師收了一包堂數、學生又請假補課，剩幾堂常常對不起來。整理記堂數的 3 個原則、請假補課規則範例，以及紙本、Excel、App 的比較。
+- [家教學費收據怎麼開？收據該寫的 9 個欄位與範例](https://teddykuo00325-sys.github.io/tutorledger-demo/articles/tuition-receipt.html)：家長預繳家教學費，老師該開什麼樣的收據？整理學費收據必寫的 9 個欄位、範例、跨月轉帳與退費怎麼處理，以及開收據時常見的問題。
+- [家教月底怎麼對帳？「收款」和「收入」為什麼不一樣](https://teddykuo00325-sys.github.io/tutorledger-demo/articles/month-end-reconcile.html)：家教學費多半是預收，這個月收到的錢不等於這個月賺到的錢。用實例說明收款、認列收入與預收的差別，以及月底對帳的 4 個步驟。

@@ -32,6 +32,44 @@ faq = json.loads(src("faq.json"))
 faq_html = '<div class="faq">\n' + "".join(
     "      <h3>%s</h3>\n      <p>%s</p>\n" % (html.escape(f["q"]), html.escape(f["a"])) for f in faq
 ) + "    </div>"
+
+
+# ---------- 教學文章 ----------
+# 每篇是 src/articles/<slug>.html:第一行 <!--{json}--> 放標題、描述、主圖,下面是內文。
+# 產出 articles/<slug>.html、articles/index.html,並更新 sitemap.xml 與 llms.txt。
+import re
+
+ARTICLE_ORDER = ["tutor-lesson-count", "tuition-receipt", "month-end-reconcile"]
+ACCENT = ('<div class="accent" aria-hidden="true"><span style="background:#9FDCD2"></span>'
+          '<span style="background:#F6E9A8"></span><span style="background:#F08F9F"></span>'
+          '<span style="background:#E7C3E0"></span><span style="background:#E5B04C"></span></div>')
+
+
+def load_articles():
+    found = {}
+    folder = os.path.join(HERE, "src", "articles")
+    for name in os.listdir(folder):
+        if not name.endswith(".html"):
+            continue
+        raw = io.open(os.path.join(folder, name), encoding="utf-8").read()
+        m = re.match(r"<!--(\{.*?\})-->\n", raw, re.S)
+        assert m, name
+        meta = json.loads(m.group(1))
+        meta["body"] = raw[m.end():]
+        found[meta["slug"]] = meta
+    assert sorted(found) == sorted(ARTICLE_ORDER), sorted(found)
+    return [found[s] for s in ARTICLE_ORDER]
+
+
+# 首頁「教學文章」清單
+articles = load_articles()
+home_list = '<ul class="article-links">\n'
+for a in articles:
+    home_list += '      <li><a href="articles/' + a["slug"] + '.html">' + html.escape(a["title"]) + '</a></li>\n'
+home_list += '      <li><a href="articles/">所有教學文章</a></li>\n    </ul>'
+assert shell.count("<!--ARTICLES-->") == 1
+shell = shell.replace("<!--ARTICLES-->", home_list)
+
 assert shell.count("<!--FAQ-->") == 1
 shell = shell.replace("<!--FAQ-->", faq_html)
 
@@ -101,3 +139,123 @@ if len(sys.argv) > 1:
     fragment = title + '<meta name="claude:viewport-fit-sides" content="cover">\n' + font + style + body
     io.open(sys.argv[1], "w", encoding="utf-8").write(fragment)
     print(sys.argv[1], len(fragment.encode("utf-8")), "bytes")
+
+
+def ld_script(obj):
+    body = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+    body = body.replace("<", "\\u003c")
+    return '<script type="application/ld+json">' + body + '</script>\n'
+
+
+def page_head(title, desc, url, image, image_w, image_h, og_type, extra_ld):
+    meta = '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+    meta += '<title>' + e(title) + '</title>\n'
+    meta += '<meta name="description" content="' + e(desc) + '">\n'
+    meta += '<link rel="canonical" href="' + url + '">\n'
+    meta += '<meta name="apple-itunes-app" content="app-id=6839103093">\n'
+    meta += '<meta property="og:type" content="' + og_type + '">\n'
+    meta += '<meta property="og:locale" content="zh_TW">\n<meta property="og:site_name" content="課約">\n'
+    meta += '<meta property="og:title" content="' + e(title) + '">\n'
+    meta += '<meta property="og:description" content="' + e(desc) + '">\n'
+    meta += '<meta property="og:url" content="' + url + '">\n'
+    meta += '<meta property="og:image" content="' + image + '">\n'
+    meta += '<meta property="og:image:width" content="' + str(image_w) + '">\n'
+    meta += '<meta property="og:image:height" content="' + str(image_h) + '">\n'
+    meta += '<meta name="twitter:card" content="summary_large_image">\n'
+    for x in extra_ld:
+        meta += ld_script(x)
+    head = '<!doctype html>\n<html lang="zh-Hant">\n<head>\n' + meta
+    return head + '<style>\n' + src("article.css") + '</style>\n</head>\n<body>\n<main>\n'
+
+
+UP = '..' + '/'
+CTA = '<section class="cta">\n<h2>下課按一下，堂數、回報、對帳都記好</h2>\n'
+CTA += '<p>課約是台灣人開發的家教堂數帳本 iPhone App。<strong>免費版可以管理 5 位學生</strong>，'
+CTA += '簽到扣堂、回報家長、月底對帳都能用；學生資料只存在你的手機。</p>\n'
+CTA += '<a class="btn" href="' + APP_STORE + '">到 App Store 免費下載</a>'
+CTA += '<a class="btn ghost" href="' + UP + '">先玩網頁示範</a>\n</section>\n'
+
+MAIL = 'tutorledger.app' + '@' + 'gmail.com'
+FOOTER = '<footer>有問題或建議，歡迎來信：<a href="mailto:' + MAIL + '">' + MAIL + '</a>'
+FOOTER += '　·　<a href="' + UP + 'privacy.html">隱私權政策</a>　·　<a href="./">所有教學文章</a></footer>\n'
+FOOTER += '</main>\n</body>\n</html>\n'
+
+
+def list_cards(items):
+    out = ''
+    for a in items:
+        out += '<a class="list-card" href="' + a["slug"] + '.html"><strong>' + e(a["title"])
+        out += '</strong><span>' + e(a["description"]) + '</span></a>\n'
+    return out
+
+
+def crumb(pos, name, item):
+    return {"@type": "ListItem", "position": pos, "name": name, "item": item}
+
+
+articles = load_articles()
+os.makedirs(os.path.join(HERE, "articles"), exist_ok=True)
+for a in articles:
+    url = SITE + "articles/" + a["slug"] + ".html"
+    image = SITE + "articles/img/" + a["hero"]
+    day = a.get("updated", a["date"])
+    org = {"@type": "Organization", "name": "課約", "url": SITE}
+    ld_article = {"@context": "https://schema.org", "@type": "Article"}
+    ld_article["headline"] = a["title"]
+    ld_article["description"] = a["description"]
+    ld_article["image"] = image
+    ld_article["datePublished"] = a["date"]
+    ld_article["dateModified"] = day
+    ld_article["inLanguage"] = "zh-Hant-TW"
+    ld_article["mainEntityOfPage"] = url
+    ld_article["author"] = org
+    ld_article["publisher"] = org
+    ld_crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList"}
+    ld_crumbs["itemListElement"] = list()
+    ld_crumbs["itemListElement"].append(crumb(1, "課約", SITE))
+    ld_crumbs["itemListElement"].append(crumb(2, "教學文章", SITE + "articles/"))
+    ld_crumbs["itemListElement"].append(crumb(3, a["short"], url))
+    others = list(x for x in articles if x is not a)
+    page = page_head(a["title"] + "｜課約", a["description"], url, image, 720, 900, "article",
+                     list((ld_article, ld_crumbs)))
+    page += '<nav class="crumbs"><a href="' + UP + '">課約</a> &rsaquo; <a href="./">教學文章</a></nav>\n'
+    page += '<article>\n<h1>' + e(a["title"]) + '</h1>\n' + ACCENT + '\n'
+    page += '<p class="meta">課約教學文章 &middot; ' + day + '</p>\n'
+    page += '<figure class="hero"><img src="img/' + a["hero"] + '" alt="' + e(a["hero_alt"])
+    page += '" width="720" height="900"></figure>\n'
+    page += a["body"] + '</article>\n' + CTA
+    page += '<section class="related"><h2>延伸閱讀</h2>\n' + list_cards(others) + '</section>\n'
+    page += FOOTER
+    out_path = os.path.join(HERE, "articles", a["slug"] + ".html")
+    io.open(out_path, "w", encoding="utf-8").write(page)
+    print("articles/" + a["slug"] + ".html", len(page.encode("utf-8")), "bytes")
+
+
+idx_desc = "給家教老師與小型教室的實用教學：堂數怎麼記、學費收據怎麼開、月底怎麼對帳。"
+index_page = page_head("家教教學文章｜課約", idx_desc, SITE + "articles/", SITE + "og.jpg", 1200, 628,
+                       "website", list())
+index_page += '<nav class="crumbs"><a href="' + UP + '">課約</a> &rsaquo; 教學文章</nav>\n'
+index_page += '<h1>家教教學文章</h1>\n' + ACCENT + '\n<p class="meta">' + idx_desc + '</p>\n'
+index_page += list_cards(articles) + CTA + FOOTER
+io.open(os.path.join(HERE, "articles", "index.html"), "w", encoding="utf-8").write(index_page)
+
+newest = max(a.get("updated", a["date"]) for a in articles)
+pages = list()
+pages.append(("", newest))
+pages.append(("privacy.html", "2026-12-11"))
+pages.append(("articles/", newest))
+for a in articles:
+    pages.append(("articles/" + a["slug"] + ".html", a.get("updated", a["date"])))
+sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'
+sitemap += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+for path, day in pages:
+    sitemap += '  <url>\n    <loc>' + SITE + path + '</loc>\n    <lastmod>' + day + '</lastmod>\n  </url>\n'
+sitemap += '</urlset>\n'
+io.open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8").write(sitemap)
+
+article_lines = ""
+for a in articles:
+    article_lines += "- [" + a["title"] + "](" + SITE + "articles/" + a["slug"] + ".html)：" + a["description"] + "\n"
+llms = src("llms.txt").replace("{{ARTICLES}}", article_lines)
+io.open(os.path.join(HERE, "llms.txt"), "w", encoding="utf-8").write(llms)
+print("sitemap.xml", len(pages), "urls; llms.txt", len(articles), "articles")

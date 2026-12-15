@@ -2,10 +2,26 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://teddykuo00325-sys.github.io/tutorledger-demo/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://teddykuo00325-sys.github.io/tutorledger-demo/privacy.html</loc>
     <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://teddykuo00325-sys.github.io/tutorledger-demo/articles/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://teddykuo00325-sys.github.io/tutorledger-demo/articles/tutor-lesson-count.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://teddykuo00325-sys.github.io/tutorledger-demo/articles/tuition-receipt.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://teddykuo00325-sys.github.io/tutorledger-demo/articles/month-end-reconcile.html</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
 </urlset>
