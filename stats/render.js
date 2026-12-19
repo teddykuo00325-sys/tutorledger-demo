@@ -16,6 +16,10 @@
     'package_added|package': '新增堂數包', 'package_added|material': '新增教材費', 'voice_note|': '語音記重點',
     'signature|report': '回報卡簽名', 'signature|receipt': '收據簽名',
     'extra_scheduled|makeup': '排補課', 'extra_scheduled|extra': '排加課',
+    'lesson_moved|student': '調課(個別)', 'lesson_moved|class': '調課(團班)',
+    'trial_converted|': '體驗課轉正式', 'student_ended|': '結束學生', 'refund|': '退費',
+    'class_created|': '新增團班', 'teacher_added|': '新增外聘老師', 'teacher_paid|': '付外聘老師',
+    'restore_done|': '還原備份',
   };
   const DEVICE = { iPhone: 'iPhone', iPad: 'iPad', android_phone: 'Android 手機', android_tablet: 'Android 平板' };
   const PLAN = { full: '完整版', free: '免費版' };
