@@ -146,6 +146,24 @@ ${retRows}</table></div>
 `;
   }
 
+  const REASON = { listed: '在排除名單裡(自己的手機)', before_release: '上架前就用過那一版(測試、審查)', unreleased_build: '用過沒公開的版本(測試、審查)' };
+
+  // 排除了幾台、為什麼。舊版資料庫函式沒有 excluded,就不畫
+  function excludedCard(snap) {
+    if (!snap.excluded) return '';
+    const sum = list => list.reduce((a, r) => a + num(r.installs), 0);
+    const total = sum(snap.excluded);
+    const rows = Object.keys(REASON).map(k => [k, ['ios', 'android'].map(p => sum(snap.excluded.filter(r => r.reason === k && r.platform === p)))])
+      .filter(([, v]) => v[0] + v[1] > 0)
+      .map(([k, v]) => `<tr><td>${esc(REASON[k])}</td><td class="n">${v[0]}</td><td class="n">${v[1]}</td></tr>`).join('');
+    const newer = (snap.unregistered || []).map(r => `${get(PLATFORM, r.platform, r.platform)} ${r.app_version}`);
+    return `<div class="card"><h2>${snap.include_all ? `這裡包含 ${total} 台測試和審查裝置` : `已排除 ${total} 台測試和審查裝置`}</h2>`
+      + '<p class="hint">依版本和上架時間判斷,不是百分之百準</p>'
+      + (rows ? `<table><tr><th>原因</th><th class="n">iOS</th><th class="n">Android</th></tr>${rows}</table>` : '')
+      + (newer.length ? `<p class="hint note">還沒登記上架時間:${esc(newer.join('、'))}。上架後要登記,新用戶才會算進來。</p>` : '')
+      + '</div>\n';
+  }
+
   function render(snap) {
     const g = twMin(snap.generated_at), last = snap.summary[0].last_event_at;
     const l = last && twMin(last);
@@ -155,7 +173,7 @@ ${retRows}</table></div>
       ? [compareTable(blocks), ...blocks.flatMap(b => [
         `<h2 class="plat" id="${esc(b.platform)}">${esc(get(PLATFORM, b.platform, b.platform))}</h2>`, section(b, g.day)])].join('\n')
       : section(snap, g.day);
-    return { sub, body };
+    return { sub, body: excludedCard(snap) + body };
   }
 
   if (typeof module === 'object' && module.exports) module.exports = { render };

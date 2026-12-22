@@ -50,3 +50,7 @@ input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:10p
   background:var(--surface-0);color:var(--text-primary)}
 .msg{margin:12px 0;font-size:14px;color:#b3261e}
 @media (prefers-color-scheme:dark){.msg{color:#ff9d94}}
+.scope{display:flex;gap:4px;background:var(--track);border-radius:12px;padding:4px;margin:0 0 12px}
+.scope button{flex:1;min-height:44px;padding:8px;background:transparent;color:var(--text-secondary)}
+.scope button[aria-pressed=true]{background:var(--surface-1);color:var(--text-primary)}
+.note{margin:10px 0 0}

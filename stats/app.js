@@ -7,6 +7,7 @@
   const STORE = 'tutorledger-stats-session';
   const $ = id => document.getElementById(id);
   let busy = false;
+  let includeAll = false;   // 每次打開都先看排除測試後的數字
 
   const load = () => { try { return JSON.parse(localStorage.getItem(STORE)); } catch (e) { return null; } };
   const save = s => localStorage.setItem(STORE, JSON.stringify({
@@ -51,8 +52,9 @@
     if (!s) throw new Fail('expired');
     let fresh = false;
     if (Date.now() >= s.exp) { s = await refresh(s); fresh = true; }
-    let r = await post('/rest/v1/rpc/dashboard_snapshot', {}, s.access);
-    if (r.status === 401 && !fresh) { s = await refresh(s); r = await post('/rest/v1/rpc/dashboard_snapshot', {}, s.access); }
+    const body = { include_all: includeAll };
+    let r = await post('/rest/v1/rpc/dashboard_snapshot', body, s.access);
+    if (r.status === 401 && !fresh) { s = await refresh(s); r = await post('/rest/v1/rpc/dashboard_snapshot', body, s.access); }
     if (r.status === 401) throw new Fail('expired');
     if (r.status === 403) throw new Fail('denied');
     if (!r.ok) throw new Fail('server');
@@ -60,12 +62,12 @@
   }
 
   function message(kind) { $('msg').hidden = !kind; $('msg').textContent = kind ? TEXT[kind] || TEXT.server : ''; }
-  function showLogin() { $('login').hidden = false; $('actions').hidden = true; $('content').innerHTML = ''; $('sub').textContent = ''; }
+  function showLogin() { $('login').hidden = false; $('actions').hidden = true; $('scope').hidden = true; $('content').innerHTML = ''; $('sub').textContent = ''; }
 
   async function update() {
     if (busy) return;
     busy = true;
-    $('login').hidden = true; $('actions').hidden = false; $('reload').disabled = true;
+    $('login').hidden = true; $('actions').hidden = false; $('scope').hidden = false; $('reload').disabled = true;
     message(null);
     const before = $('sub').textContent;
     $('sub').textContent = '讀取中…';
@@ -94,6 +96,14 @@
     $('submit').disabled = false;
   });
   $('reload').addEventListener('click', update);
+  $('scope').addEventListener('click', ev => {
+    const all = ev.target.dataset && ev.target.dataset.all;
+    if (all === undefined || busy) return;
+    includeAll = all === '1';
+    for (const b of $('scope').children) b.setAttribute('aria-pressed', String((b.dataset.all === '1') === includeAll));
+    $('content').innerHTML = '';   // 讀不到時不要留著另一種範圍的數字
+    update();
+  });
   $('logout').addEventListener('click', async () => {
     const s = load();
     clear(); showLogin(); message(null);
