@@ -9,8 +9,8 @@
   const FEATURE = {
     'reconcile_viewed|': '打開對帳頁', 'calendar_viewed|': '切到月曆',
     'lesson_attended|individual': '簽到(個別)', 'lesson_attended|class': '簽到(團班)',
-    'report_exported|': '匯出報表', 'ai_polish|ai': 'AI 整理回報', 'ai_polish|template': '範本整理回報',
-    'student_added|': '新增學生', 'share_card_sent|report': '傳上課回報卡', 'share_card_sent|reminder': '傳課前提醒',
+    'report_exported|': '匯出報表', 'report_exported|blocked': '免費版點匯出(被擋)', 'ai_polish|ai': 'AI 整理回報', 'ai_polish|template': '範本整理回報',
+    'student_added|': '新增學生', 'student_added|quick': '新增學生(精簡表單)', 'share_card_sent|report': '傳上課回報卡', 'share_card_sent|reminder': '傳課前提醒',
     'share_card_sent|schedule': '傳老師課表', 'share_card_sent|receipt': '傳收據', 'leave_recorded|leave': '記請假',
     'leave_recorded|teacher_cancel': '記老師停課', 'leave_recorded|absent': '記缺席',
     'package_added|package': '新增堂數包', 'package_added|material': '新增教材費', 'voice_note|': '語音記重點',
