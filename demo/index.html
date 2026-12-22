@@ -1,0 +1,3485 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html,body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+<title>網頁示範｜課約 家教堂數帳本</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="description" content="不用下載，直接在網頁上試用課約：簽到扣堂、課後回報卡、月曆、對帳都能按。學生與金額全是假資料，重新整理就復原。">
+<link rel="canonical" href="https://teddykuo00325-sys.github.io/tutorledger-demo/demo/">
+<meta name="apple-itunes-app" content="app-id=6839103093">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="課約">
+<meta property="og:title" content="課約｜網頁示範">
+<meta property="og:description" content="不用下載，直接在網頁上試用課約：簽到扣堂、課後回報卡、月曆、對帳都能按。學生與金額全是假資料，重新整理就復原。">
+<meta property="og:url" content="https://teddykuo00325-sys.github.io/tutorledger-demo/demo/">
+<meta property="og:image" content="https://teddykuo00325-sys.github.io/tutorledger-demo/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Quicksand:wght@500;600;700&display=swap">
+<style>
+/* 版面:桌機上是一支置中的手機,內容在手機裡捲動,分頁列是浮在內容上方的玻璃。
+   色票對齊 iOS 版:BrandPrimary 淺 #2563EB / 深 #3B82F6 / 高對比淺 #1D4ED8 / 高對比深 #60A5FA。
+   分享卡用獨立的「紙」色票,永遠淺色(對應 App 的 paperDocument)。 */
+:root {
+  --page: #e6e9f0;
+  --bg: #f2f2f7;
+  --surface: #ffffff;
+  --surface-2: #f7f7fa;
+  --fg: #0f172a;
+  --muted: #64748b;
+  --faint: #94a3b8;
+  --line: #e3e5ea;
+  --accent: #2563eb;
+  --accent-soft: #e8effd;
+  --on-accent: #ffffff;
+  --warn: #b45309;
+  --warn-soft: #fdf1e2;
+  --danger: #dc2626;
+  --ok: #15803d;
+  --glass: rgba(255, 255, 255, .62);
+  --glass-strong: rgba(255, 255, 255, .84);
+  --glass-edge: rgba(255, 255, 255, .78);
+  --glass-shadow: 0 10px 30px rgba(15, 23, 42, .14), 0 1px 2px rgba(15, 23, 42, .08);
+  --sheet: rgba(255, 255, 255, .93);
+  --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 12px 32px rgba(15, 23, 42, .10);
+  --paper: #ffffff;
+  --paper-ink: #0f172a;
+  --paper-muted: #64748b;
+  --paper-accent: #2563eb;
+  --paper-line: #e2e8f0;
+  --font-ui: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #050507;
+    --bg: #0b0b0e;
+    --surface: #1c1c1f;
+    --surface-2: #141417;
+    --fg: #f1f5f9;
+    --muted: #94a3b8;
+    --faint: #64748b;
+    --line: #2c2c31;
+    --accent: #3b82f6;
+    --accent-soft: #15233d;
+    --warn: #f59e0b;
+    --warn-soft: #2d220f;
+    --danger: #f87171;
+    --ok: #4ade80;
+    --glass: rgba(46, 46, 52, .55);
+    --glass-strong: rgba(46, 46, 52, .80);
+    --glass-edge: rgba(255, 255, 255, .14);
+    --glass-shadow: 0 10px 30px rgba(0, 0, 0, .55), 0 1px 2px rgba(0, 0, 0, .4);
+    --sheet: rgba(30, 30, 34, .92);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px rgba(0, 0, 0, .45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #050507;
+  --bg: #0b0b0e;
+  --surface: #1c1c1f;
+  --surface-2: #141417;
+  --fg: #f1f5f9;
+  --muted: #94a3b8;
+  --faint: #64748b;
+  --line: #2c2c31;
+  --accent: #3b82f6;
+  --accent-soft: #15233d;
+  --warn: #f59e0b;
+  --warn-soft: #2d220f;
+  --danger: #f87171;
+  --ok: #4ade80;
+  --glass: rgba(46, 46, 52, .55);
+  --glass-strong: rgba(46, 46, 52, .80);
+  --glass-edge: rgba(255, 255, 255, .14);
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, .55), 0 1px 2px rgba(0, 0, 0, .4);
+  --sheet: rgba(30, 30, 34, .92);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+/* 「增加對比」:同 iOS 版的高對比色,玻璃也變得不那麼透明 */
+@media (prefers-contrast: more) {
+  :root { --accent: #1d4ed8; --muted: #334155; --line: #c6cad3; --glass: rgba(255, 255, 255, .9); }
+  :root[data-theme="dark"] { --accent: #60a5fa; --muted: #cbd5e1; --line: #45454d; --glass: rgba(46, 46, 52, .92); }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --accent: #60a5fa; --muted: #cbd5e1; --line: #45454d; --glass: rgba(46, 46, 52, .92); }
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--page);
+  color: var(--fg);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 36px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
+
+/* 示範橫幅 */
+.banner {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: var(--surface);
+  border-radius: 18px; padding: 13px 15px; margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.banner strong { color: var(--accent); }
+.banner h1.banner-title { font-size: 15px; line-height: 1.5; color: var(--accent); }
+.banner p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+.banner .support { margin-top: 8px; color: var(--fg); }
+.banner a, .notes a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+/* App Store 下載按鈕:橫幅裡最顯眼的一顆 */
+.banner a.dl-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 10px 8px 0 0; padding: 10px 18px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-size: 15px; font-weight: 700;
+  text-decoration: none; box-shadow: var(--shadow);
+}
+.banner a.dl-btn:hover { filter: brightness(1.08); }
+.banner a.dl-btn:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
+.banner a.dl-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.badge-demo {
+  font-size: 11px; font-weight: 700; letter-spacing: .08em;
+  background: var(--accent); color: var(--on-accent); border-radius: 999px;
+  padding: 2px 9px; flex: none; margin-top: 2px;
+}
+
+/* 手機外框:內容在裡面捲動,分頁列浮在上面 */
+.phone {
+  position: relative;
+  background: var(--bg);
+  border-radius: 38px;
+  box-shadow: var(--shadow), 0 0 0 1px var(--line);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  height: 700px;
+}
+@media (max-width: 520px) {
+  .phone { height: max(560px, calc(100dvh - 150px)); border-radius: 30px; }
+}
+.phone-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 18px 8px;
+}
+.phone-top .appname { font-weight: 700; font-size: 26px; letter-spacing: .01em; }
+.screen {
+  padding: 2px 14px 104px; flex: 1;
+  overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.screen::-webkit-scrollbar { display: none; }
+
+.card {
+  background: var(--surface);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.card + .card { margin-top: 12px; }
+.sec-label {
+  font-size: 12px; font-weight: 700; color: var(--faint);
+  letter-spacing: .06em; margin: 20px 4px 7px;
+  display: flex; align-items: center; gap: 6px;
+}
+.sec-label:first-child { margin-top: 4px; }
+
+.datebar {
+  display: flex; justify-content: space-between; align-items: baseline;
+  background: var(--surface);
+  border-radius: 18px; padding: 13px 16px; margin-bottom: 4px;
+}
+.datebar .d { font-weight: 700; font-size: 17px; }
+.datebar .w { color: var(--accent); font-weight: 500; font-size: 14px; }
+
+.row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px;
+}
+.row + .row { border-top: 1px solid var(--line); }
+.row .grow { flex: 1; min-width: 0; }
+.row .nm { font-weight: 500; }
+.row .sub {
+  font-size: 12.5px; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.row .sub.low { color: var(--danger); }
+
+/* 按鈕。實心的那種給列表裡每一列的「簽到」——內容層,不用玻璃(同 iOS 版的取捨) */
+button {
+  font: inherit; font-weight: 500; cursor: pointer;
+  border-radius: 999px; border: 1px solid transparent;
+  padding: 7px 16px; background: var(--accent); color: var(--on-accent);
+  flex: none;
+}
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.ghost { background: var(--accent-soft); color: var(--accent); }
+button.quiet { background: transparent; color: var(--muted); padding: 7px 9px; }
+button[disabled] { opacity: .45; cursor: default; }
+button.sm { font-size: 13px; padding: 5px 12px; }
+
+/* Liquid Glass。只給最重要的功能元素:分頁列、分享面板的主要動作、工具列按鈕 */
+.glass, .tabs, .toast {
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+}
+button.glass {
+  background: var(--glass-strong); color: var(--accent);
+  border: 1px solid var(--glass-edge);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), var(--glass-shadow);
+}
+button.glass-pro {
+  background: linear-gradient(180deg, color-mix(in srgb, #fff 14%, var(--accent)), var(--accent));
+  color: var(--on-accent);
+  border: 1px solid color-mix(in srgb, #fff 22%, var(--accent));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), inset 0 -1px 0 rgba(0, 0, 0, .12),
+              0 8px 20px color-mix(in srgb, var(--accent) 32%, transparent);
+  font-weight: 700;
+}
+
+.done { color: var(--ok); font-weight: 500; font-size: 14px; flex: none; }
+.skipped { color: var(--muted); font-weight: 500; font-size: 14px; flex: none; }
+
+.conflict {
+  background: var(--warn-soft);
+  border-radius: 18px; padding: 11px 14px;
+}
+.conflict .t { font-weight: 700; color: var(--warn); font-size: 14px; }
+.conflict .s { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; }
+.kv + .kv { border-top: 1px solid var(--line); }
+.kv .k { color: var(--fg); }
+.kv .note { display: block; font-size: 12px; color: var(--muted); }
+.kv .v { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kv .v.warn { color: var(--warn); }
+.kv .v.danger { color: var(--danger); }
+
+.pill {
+  font-size: 12px; font-weight: 700; border-radius: 999px;
+  padding: 2px 10px; flex: none; font-variant-numeric: tabular-nums;
+}
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.danger { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); }
+.pill.cls { background: var(--accent-soft); color: var(--accent); }
+
+.empty { padding: 14px 16px; color: var(--muted); font-size: 13.5px; }
+
+/* 分頁列:浮在內容上方的玻璃膠囊,內容捲到它底下 */
+.tabs {
+  position: absolute; left: 14px; right: 14px; bottom: 14px;
+  display: flex; padding: 5px; gap: 4px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), var(--glass-shadow);
+}
+.tabs button {
+  flex: 1; background: transparent; color: var(--fg);
+  border: 0; border-radius: 999px; padding: 6px 0 5px;
+  font-size: 11px; font-weight: 500;
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+}
+.tabs button[aria-current="true"] {
+  color: var(--accent); font-weight: 700;
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+.tabs svg {
+  width: 23px; height: 23px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* 分享面板 */
+.sheet-back {
+  position: fixed; inset: 0; background: rgba(8, 10, 16, .42);
+  display: flex; align-items: flex-end; justify-content: center;
+  z-index: 40; padding: 10px;
+}
+.sheet {
+  background: var(--sheet);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid var(--glass-edge);
+  border-radius: 32px; width: 100%; max-width: 480px;
+  padding: 18px; max-height: 88vh; overflow: auto;
+  box-shadow: var(--glass-shadow);
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+}
+.sheet h3 { font-size: 20px; margin: 2px 2px 12px; }
+
+/* 分享卡是紙:不跟深色模式走,老師看到的等於家長收到的(同 App 的 paperDocument) */
+.sharecard {
+  background: var(--paper); color: var(--paper-ink);
+  border-radius: 18px; padding: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .14);
+}
+.sharecard .kicker { font-size: 12px; font-weight: 700; color: var(--paper-accent); margin-bottom: 4px; }
+.sharecard .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.sharecard .who { font-weight: 700; font-size: 17px; }
+.sharecard .when { font-size: 12px; color: var(--paper-muted); font-variant-numeric: tabular-nums; }
+.sharecard .msg { margin: 10px 0 0; font-size: 14px; line-height: 1.75; }
+.sharecard .bal {
+  margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--paper-line);
+  display: flex; justify-content: space-between; font-variant-numeric: tabular-nums;
+}
+.sharecard .bal b { font-size: 18px; }
+.sheet-actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.sheet-actions button { flex: 1 1 auto; padding-block: 11px; }
+.privacy {
+  margin-top: 12px; font-size: 12.5px; color: var(--muted);
+  background: color-mix(in srgb, var(--fg) 5%, transparent);
+  border-radius: 14px; padding: 10px 12px;
+}
+
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  background: color-mix(in srgb, var(--fg) 86%, transparent); color: var(--bg);
+  padding: 9px 17px; border-radius: 999px; font-size: 13.5px; font-weight: 500;
+  z-index: 60; box-shadow: var(--glass-shadow);
+}
+
+/* 說明區 */
+.notes { margin-top: 24px; }
+.notes h2 { font-size: 15px; margin-bottom: 8px; }
+.notes ul { margin: 0 0 14px; padding-left: 1.15em; color: var(--muted); font-size: 13.5px; }
+.notes li { margin-bottom: 5px; }
+.notes li b { color: var(--fg); font-weight: 500; }
+/* 介紹與常見問題:給第一次來的人,也給搜尋引擎與 AI 讀 */
+.about { margin-top: 28px; }
+.about > p { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; }
+.about > p b { color: var(--fg); font-weight: 600; }
+.faq { margin: 0 0 14px; }
+.faq h3 { font-size: 14px; font-weight: 600; margin: 12px 0 2px; }
+.faq p { margin: 0; color: var(--muted); font-size: 13.5px; }
+.foot { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+
+/* 「降低透明度」:玻璃改回實心,同 Apple 對 Liquid Glass 的要求 */
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .tabs, .toast, .sheet {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .tabs, button.glass { background: var(--surface); }
+  .sheet { background: var(--surface); }
+  .toast { background: var(--fg); }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ===== 完整版新增的元件 ===== */
+.navbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 12px 14px 0; min-height: 56px; position: relative; z-index: 2;
+}
+.nav-l, .nav-r { display: flex; gap: 8px; align-items: center; }
+.icon-btn { width: 40px; height: 40px; padding: 0; display: grid; place-items: center; }
+.icon-btn.sm { width: 34px; height: 34px; font-size: 18px; }
+.icon-btn svg, .chev svg {
+  width: 20px; height: 20px; fill: none; stroke: currentColor;
+  stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+}
+.back-btn { padding: 8px 14px; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.large-title { font-size: 30px; font-weight: 700; margin: 4px 4px 12px; letter-spacing: .01em; }
+
+/* 分段選單 */
+.seg {
+  display: flex; padding: 3px; gap: 3px; margin-bottom: 12px;
+  background: color-mix(in srgb, var(--fg) 7%, transparent); border-radius: 999px;
+}
+.seg button {
+  flex: 1; background: transparent; color: var(--fg); padding: 7px 0; font-size: 14px; border: 0;
+}
+.seg button[aria-pressed="true"] { background: var(--surface); box-shadow: 0 1px 4px rgba(0, 0, 0, .16); font-weight: 700; }
+.sheet .seg { margin: 14px 0 0; }
+
+/* 月曆 */
+.cal { background: var(--surface); border-radius: 18px; padding: 12px; margin-bottom: 12px; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 16px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.cal-w { text-align: center; font-size: 11px; color: var(--faint); padding-bottom: 4px; }
+.cal-cell {
+  background: transparent; color: var(--fg); border: 0; border-radius: 12px; padding: 5px 0 4px;
+  display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0;
+}
+.cal-cell .cal-d { font-size: 15px; font-variant-numeric: tabular-nums; }
+.cal-cell .cal-n { font-size: 10px; color: var(--accent); font-variant-numeric: tabular-nums; min-height: 13px; }
+.cal-cell.today .cal-d { color: var(--accent); font-weight: 700; }
+.cal-cell.sel { background: var(--accent); color: var(--on-accent); }
+.cal-cell.sel .cal-n, .cal-cell.sel .cal-d { color: var(--on-accent); }
+
+/* 提示 */
+.notice {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left;
+  background: var(--accent-soft); color: var(--accent); border-radius: 18px; padding: 11px 15px; margin: 10px 0 2px;
+}
+.notice span { font-size: 12.5px; color: var(--muted); font-weight: 400; }
+.conflict { margin: 10px 0 2px; }
+.conflict .t + .s { margin-bottom: 6px; }
+.pill.ext { background: color-mix(in srgb, var(--fg) 8%, transparent); color: var(--muted); }
+.pill.trial { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+.sec-label .push-r { margin-left: auto; }
+
+/* 列 */
+.row .nm, .row .sub, .row .grow > span { display: block; }
+button.row.link {
+  width: 100%; background: transparent; color: var(--fg); border: 0; border-radius: 0;
+  text-align: left; font-weight: 400; padding: 12px 12px 12px 16px;
+}
+button.row.link:hover { background: color-mix(in srgb, var(--fg) 4%, transparent); }
+.chev { color: var(--faint); display: grid; place-items: center; flex: none; }
+.chev svg { width: 16px; height: 16px; }
+.row.actions { gap: 8px; justify-content: flex-start; }
+.card.inset { background: color-mix(in srgb, var(--fg) 4%, transparent); }
+.hero { padding: 16px; text-align: center; }
+.hero .big { font-size: 32px; font-weight: 700; letter-spacing: .01em; }
+.hero .big.low { color: var(--danger); }
+.hero .sub { font-size: 13px; color: var(--muted); }
+.foot-actions { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 18px 0 4px; }
+.foot-actions button { color: var(--danger); }
+.foot-actions .note, .hint { font-size: 12px; color: var(--muted); margin: 6px 2px 0; }
+
+/* 全班總表 */
+.table-wrap { overflow-x: auto; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.tbl th { text-align: left; font-size: 11.5px; color: var(--faint); font-weight: 700; padding: 10px 8px 6px 16px; white-space: nowrap; }
+.tbl td { padding: 9px 8px 9px 16px; border-top: 1px solid var(--line); white-space: nowrap; }
+.tbl td.low { color: var(--danger); }
+
+/* 表單 */
+.form { display: flex; flex-direction: column; gap: 10px; }
+.form-card { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field > span { font-size: 12px; color: var(--muted); font-weight: 500; }
+.field input, .field select, .field textarea, textarea.csv {
+  font: inherit; font-size: 15px; width: 100%; min-width: 0; padding: 9px 12px;
+  border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+}
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+textarea.csv { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: pre; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.three { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 10px; }
+@media (max-width: 400px) { .three { grid-template-columns: 1fr 1fr; } }
+.check { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.preview { font-size: 13px; color: var(--muted); }
+.preview b { color: var(--fg); }
+.row-btns, .stack-btns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.stack-btns { flex-direction: column; }
+.stack-btns button, .row-btns button { padding-block: 10px; }
+.prose { padding: 4px 16px 10px; font-size: 14px; color: var(--fg); }
+.prose ul { padding-left: 1.2em; margin: 4px 0 8px; color: var(--muted); }
+.prose li { margin-bottom: 4px; }
+.sheet .prose { padding: 0 2px; }
+
+/* 紙上的元件(永遠淺色) */
+.sharecard .okline { color: #15803d; font-weight: 700; font-size: 14px; margin-top: 6px; }
+.sharecard .bigbal { font-size: 28px; font-weight: 700; margin: 2px 0 8px; }
+.sharecard .bigbal.low { color: #dc2626; }
+.stbl { border-top: 1px solid var(--paper-line); padding-top: 8px; margin-top: 4px; }
+.stbl > div { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; padding: 3px 0; }
+.stbl > div span { color: var(--paper-muted); flex: none; }
+.stbl > div b { font-weight: 500; text-align: right; }
+.stbl .refund b { color: #dc2626; }
+.signed { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid var(--paper-line); margin-top: 10px; padding-top: 8px; }
+.signed .lbl { display: block; font-size: 11px; color: var(--paper-muted); }
+.signed img { height: 52px; display: block; }
+.signed .r { display: flex; flex-direction: column; align-items: flex-end; font-size: 12px; color: var(--paper-muted); }
+.sday { margin-top: 12px; }
+.sday-h { font-size: 13px; font-weight: 700; color: var(--paper-accent); margin-bottom: 3px; }
+.sline { display: flex; gap: 12px; font-size: 14px; padding: 2px 0; }
+.sline .t { font-variant-numeric: tabular-nums; flex: none; }
+.sline .m { display: block; font-size: 12px; color: var(--paper-muted); }
+.sfoot { margin-top: 12px; padding-top: 9px; border-top: 1px dashed var(--paper-line); font-size: 12px; color: var(--paper-muted); }
+.sigpad {
+  width: 100%; height: auto; aspect-ratio: 5 / 2; background: #fff; border-radius: 14px;
+  border: 1px solid var(--line); touch-action: none; display: block; margin-top: 8px; cursor: crosshair;
+}
+
+/* ===== 對齊 iOS 版的元件(insetGrouped 清單、sheet、滑動列、長按選單) ===== */
+svg.ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9;
+  stroke-linecap: round; stroke-linejoin: round; flex: none; vertical-align: -3px; }
+.nav-c { flex: 1; display: flex; justify-content: center; min-width: 0; }
+.nav-c .seg { margin: 0; width: 100%; max-width: 190px; }
+.nav-l, .nav-r { flex: none; min-width: 40px; }
+.nav-r { justify-content: flex-end; gap: 6px; }
+.nav-r .icon-btn { width: 36px; height: 36px; }
+.text-btn { padding: 8px 15px; }
+.icon-btn svg.ic { width: 20px; height: 20px; }
+
+/* Section:header 小字、卡片、footer 說明 */
+.grp { margin: 0 0 22px; }
+.grp-h {
+  font-size: 13px; color: var(--muted); margin: 0 16px 6px;
+  display: flex; align-items: center; gap: 8px; min-height: 22px;
+}
+.grp-h .accent { color: var(--accent); }
+.grp-h .warn-h { color: var(--warn); font-weight: 700; display: flex; align-items: center; gap: 5px; }
+.grp-f { font-size: 12.5px; color: var(--muted); margin: 7px 16px 0; line-height: 1.55; }
+.grp .card > * + * { border-top: 1px solid var(--line); }
+.hdr-btn {
+  margin-left: auto; background: transparent; color: var(--accent); border: 0;
+  padding: 0 2px; font-size: 13px; font-weight: 700;
+}
+
+/* 列 */
+.row { min-height: 46px; }
+.row.lc { justify-content: space-between; }
+.row.lc .k { min-width: 0; }
+.row.lc .note { display: block; font-size: 12px; color: var(--muted); }
+.row.lc .v { text-align: right; font-variant-numeric: tabular-nums; flex: none; max-width: 60%; }
+.row.dim, .row.lc.dim .k, .row.lc.dim .v, .dim, .dimv { color: var(--muted); }
+.row.stack { flex-direction: column; align-items: stretch; gap: 2px; }
+.row.cap { font-size: 12.5px; color: var(--muted); }
+.cap { font-size: 12.5px; color: var(--muted); display: block; font-variant-numeric: tabular-nums; }
+.cap.strong { color: var(--fg); font-weight: 500; }
+.row > .cap { display: inline; }
+.b, b.b { font-weight: 700; }
+.hl { font-weight: 700; }
+.red, .row .sub.red, .cap.red { color: var(--danger); }
+.orange, .cap.orange { color: var(--warn); }
+.green { color: var(--ok); }
+.accent, .v.accent { color: var(--accent); }
+.pre { white-space: pre-wrap; }
+.split { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.split .cap { display: inline-flex; align-items: center; gap: 4px; }
+.btns { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.sm-b { font-size: 14px; color: var(--warn); }
+.trail { flex: none; font-size: 14px; font-variant-numeric: tabular-nums; }
+.cap-pill {
+  font-size: 11px; font-weight: 700; color: var(--ok); vertical-align: 1px;
+  background: color-mix(in srgb, var(--ok) 15%, transparent); border-radius: 999px; padding: 1px 7px;
+}
+.cap-pill.blue { color: var(--accent); background: var(--accent-soft); }
+a.tel { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; }
+.lesson { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.lesson .nm { font-size: 16px; }
+.lesson .cap { margin-top: 1px; }
+.row .grow > .cap { display: block; }
+
+/* 清單裡的按鈕列 */
+button.row.tbtn {
+  width: 100%; background: transparent; color: var(--accent); border: 0; border-radius: 0;
+  justify-content: flex-start; font-weight: 400; gap: 9px;
+}
+button.row.tbtn.red { color: var(--danger); }
+button.row.tbtn:hover, button.row.link:hover { background: color-mix(in srgb, var(--fg) 4%, transparent); }
+
+/* 按鈕樣式:bordered(iOS .bordered)與尺寸 */
+button.bordered { background: var(--accent-soft); color: var(--accent); }
+button.bordered.red { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }
+button.xs { font-size: 12.5px; padding: 4px 11px; }
+button.wide {
+  width: 100%; display: flex; justify-content: center; align-items: center; gap: 7px;
+  margin-top: 10px; padding-block: 12px; border-radius: 16px;
+}
+button.glass-pro.wide { border-radius: 999px; }
+
+/* 滑動列 */
+.swipe { position: relative; overflow: hidden; }
+.sw-body { position: relative; z-index: 1; background: var(--surface); transition: transform .22s ease; touch-action: pan-y; }
+.sw-act { position: absolute; top: 0; bottom: 0; display: flex; }
+.sw-act.lead { left: 0; }
+.sw-act.trail { right: 0; }
+.sw-btn { border-radius: 0; border: 0; color: #fff; font-size: 14px; padding: 0 18px; min-width: 76px; }
+.sw-btn.teal { background: #0d9488; }
+.sw-btn.orange { background: #ea7a0c; }
+.sw-btn.red { background: #e5383b; }
+/* 結束上課、永久刪除:與「體驗中」同一個珊瑚色(App 的 Brand.coral)。
+   不是系統紅——結束上課資料不會刪,永久刪除還有一道確認 */
+button.row.tbtn.coral { color: var(--coral, #a8344a); }
+.sw-btn.coral { background: var(--coral, #a8344a); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sw-btn.coral { background: #a8344a; } }
+:root[data-theme="dark"] .sw-btn.coral { background: #a8344a; }
+.sw-btn.blue { background: #2563eb; }
+
+/* ContentUnavailableView */
+.unavail {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+  padding: 48px 24px 32px; color: var(--muted);
+}
+.unavail svg.ic { width: 46px; height: 46px; stroke-width: 1.4; margin-bottom: 8px; }
+.unavail b { color: var(--fg); font-size: 19px; }
+.unavail span { font-size: 14px; max-width: 30em; }
+
+/* 月曆(MonthCalendarView):圓形日期,底下一個數字徽章;有待處理的課徽章用強調色 */
+.cal { background: transparent; border-radius: 0; padding: 12px 10px 10px; margin: 0; }
+.cal-head b { font-size: 17px; }
+.plain-icon { background: transparent; color: var(--accent); border: 0; font-size: 26px; line-height: 1; padding: 0 12px; }
+.cal-cell { padding: 3px 0; gap: 3px; border-radius: 0; }
+.cal-cell .cal-d {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 16px; font-variant-numeric: tabular-nums;
+}
+.cal-cell .cal-d.today { color: var(--accent); font-weight: 700; }
+.cal-cell .cal-d.sel { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.cal-badge {
+  min-width: 18px; height: 15px; border-radius: 999px; padding: 0 5px; font-size: 10px; line-height: 15px;
+  font-weight: 700; font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--fg) 10%, transparent); color: var(--muted);
+}
+.cal-badge.on { background: var(--accent); color: var(--on-accent); }
+.cal-badge.empty { background: transparent; }
+.cal-foot { color: var(--fg); font-size: 16px; display: block; margin-top: 8px; }
+.cal-foot-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.cal-foot-row .cal-foot { margin-top: 0; }
+
+/* Sheet:左上取消、正中標題、右上儲存 */
+.sheet { padding: 0; background: color-mix(in srgb, var(--bg) 94%, transparent); }
+.sheet-bar {
+  position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: 14px 10px 10px; background: inherit;
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+}
+.sb-t { font-weight: 700; font-size: 16px; text-align: center; white-space: nowrap; }
+.sb-l { justify-self: start; }
+.sb-r { justify-self: end; }
+.bar-btn { background: transparent; color: var(--accent); border: 0; padding: 6px 8px; font-weight: 400; }
+.bar-btn.b { font-weight: 700; }
+.bar-btn.red { color: var(--danger); }
+.sheet-body { padding: 4px 14px calc(18px + env(safe-area-inset-bottom, 0px)); }
+.sheet-body > .grp:first-child { margin-top: 4px; }
+.sheet-body .grp-f, .sheet-body > p.grp-f { margin-top: 10px; }
+.field-card { background: var(--surface); border-radius: 14px; margin-top: 12px; }
+.field-card textarea, .field-card input, .frow input, .frow textarea, .frow select {
+  font: inherit; font-size: 15px; width: 100%; min-width: 0; border: 0; background: transparent; color: var(--fg);
+  padding: 0; resize: vertical;
+}
+.field-card textarea, .field-card input { padding: 12px 14px; }
+.frow input:focus, .frow textarea:focus, .frow select:focus, .field-card textarea:focus, .field-card input:focus { outline: none; }
+.frow:focus-within { box-shadow: inset 3px 0 0 var(--accent); }
+.frow .k { flex: none; }
+.frow input.right { text-align: right; }
+.frow .seg { margin: 0; width: 100%; }
+.pick { justify-content: space-between; cursor: pointer; }
+.pick select, .pick input { width: auto; text-align: right; color: var(--accent); }
+.stepper .k { flex: 1; }
+.stepper .sv { font-variant-numeric: tabular-nums; font-weight: 500; }
+.steps { display: flex; background: color-mix(in srgb, var(--fg) 8%, transparent); border-radius: 10px; flex: none; }
+.steps button {
+  background: transparent; color: var(--fg); border: 0; border-radius: 10px; width: 46px; padding: 4px 0; font-size: 18px; line-height: 1.2;
+}
+.steps button + button { border-left: 1px solid var(--line); border-radius: 0 10px 10px 0; }
+.tog { justify-content: space-between; cursor: pointer; }
+.tog input {
+  -webkit-appearance: none; appearance: none; width: 51px; height: 31px; border-radius: 999px; flex: none;
+  background: color-mix(in srgb, var(--fg) 16%, transparent); position: relative; cursor: pointer; transition: background .2s;
+}
+.tog input::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%;
+  background: #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, .25); transition: transform .2s;
+}
+.tog input:checked { background: #34c759; }
+.tog input:checked::after { transform: translateX(20px); }
+.tog input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+textarea.csv { margin-top: 4px; border-radius: 14px; border: 0; background: var(--surface); }
+
+/* 長按選單 / 確認(confirmationDialog) */
+.action-sheet { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 8px; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.as-group {
+  background: var(--sheet); border-radius: 22px; overflow: hidden;
+  -webkit-backdrop-filter: blur(30px) saturate(180%); backdrop-filter: blur(30px) saturate(180%);
+}
+.as-title { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 13px 18px 11px; gap: 2px; }
+.as-title b { font-size: 13.5px; color: var(--muted); }
+.as-title span { font-size: 12.5px; color: var(--muted); }
+.as-btn {
+  width: 100%; background: transparent; color: var(--accent); border: 0; border-radius: 0;
+  border-top: 1px solid var(--line); padding: 15px; font-size: 17px; font-weight: 400;
+}
+.as-btn.red { color: var(--danger); }
+.as-cancel { background: var(--sheet); border-radius: 22px; border-top: 0; font-weight: 700; }
+
+/* 紙上的補充元件 */
+.sharecard .okline { display: flex; align-items: center; gap: 5px; }
+.sharecard .okline svg.ic { width: 17px; height: 17px; }
+.sharecard .who.xl { font-size: 22px; }
+.sharecard .accent-line { display: flex; align-items: center; gap: 6px; color: var(--paper-accent); font-weight: 700; font-size: 14px; margin-top: 8px; }
+.sharecard .bigtime { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 2px 0 8px; }
+.sharecard .rno { display: block; font-size: 12px; color: var(--paper-muted); font-variant-numeric: tabular-nums; font-weight: 400; }
+.sharecard .fee { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--paper-line); margin-top: 8px; padding-top: 8px; }
+.sharecard .fee b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.sharecard .refund { display: flex; justify-content: space-between; color: #dc2626; font-size: 13px; padding-top: 4px; }
+.sharecard .blank { display: block; width: 130px; height: 40px; border-bottom: 1px solid var(--paper-line); }
+.sharecard .dimp { color: var(--paper-muted); }
+.sharecard .stbl + .stbl { margin-top: 8px; }
+.row .seg { margin: 0; width: 100%; }
+
+/* =====================================================================
+   美術樣品「新風格」(data-skin="studio")
+   配色取自工作室實景與招生 DM:薄荷綠(DM #66C6BA)、奶油白牆、芥末黃、
+   珊瑚粉、粉紫、黑白琴鍵、金色細線。原則:
+   - 大面積用淺色(薄荷、奶油),文字與按鈕用加深的綠,維持 4.5:1 以上
+   - 紅色只留給「要處理」(欠堂、剩不多);珊瑚粉只做裝飾(體驗中),不和警示混用
+   - 芥末黃當「提醒」(快到期),剛好在配色裡
+   - 圖案只用兩種:琴鍵(卡片頂端、大標題底下)、拱門(空白狀態)
+   ===================================================================== */
+:root[data-skin="studio"] {
+  --page: #f4eee6;
+  --bg: #fbf8f3;
+  --surface: #ffffff;
+  --surface-2: #f7f2ea;
+  --fg: #1f1b18;
+  --muted: #6b6259;
+  --faint: #a1978c;
+  --line: #ece5dc;
+  --accent: #0f7a70;
+  --accent-soft: #dcf1ec;
+  --on-accent: #ffffff;
+  --brand: #66c6ba;
+  --brand-soft: #d3eee9;
+  --coral: #a8344a;
+  --coral-soft: #fde2e8;
+  --warn: #9a5b06;
+  --warn-soft: #fbeed5;
+  --danger: #d03a2f;
+  --ok: #18794e;
+  --gold: #b8955a;
+  --key: #1f1b18;
+  --glass: rgba(255, 252, 247, .66);
+  --glass-strong: rgba(255, 252, 247, .86);
+  --sheet: rgba(251, 248, 243, .95);
+  --paper: #fffdf8;
+  --paper-ink: #1f1b18;
+  --paper-muted: #776d63;
+  --paper-accent: #0f7a70;
+  --paper-line: #ebe2d4;
+  --num: "Quicksand", "Noto Sans TC", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-skin="studio"]:not([data-theme="light"]) {
+    --page: #0c0b0a; --bg: #141210; --surface: #1f1c19; --surface-2: #191614;
+    --fg: #f4efe9; --muted: #b3a99e; --faint: #7d746a; --line: #322d28;
+    --accent: #5fc6b8; --accent-soft: #173531; --on-accent: #0a1f1c;
+    --brand: #4fb3a6; --brand-soft: #1b3834;
+    --coral: #f39aaa; --coral-soft: #3b2128; --warn: #f0b54a; --warn-soft: #33270f;
+    --danger: #ff7b6e; --ok: #4ade80;
+    --glass: rgba(40, 36, 32, .58); --glass-strong: rgba(40, 36, 32, .82); --sheet: rgba(28, 25, 22, .94);
+  }
+}
+:root[data-skin="studio"][data-theme="dark"] {
+  --page: #0c0b0a; --bg: #141210; --surface: #1f1c19; --surface-2: #191614;
+  --fg: #f4efe9; --muted: #b3a99e; --faint: #7d746a; --line: #322d28;
+  --accent: #5fc6b8; --accent-soft: #173531; --on-accent: #0a1f1c;
+  --brand: #4fb3a6; --brand-soft: #1b3834;
+  --coral: #f39aaa; --coral-soft: #3b2128; --warn: #f0b54a; --warn-soft: #33270f;
+  --danger: #ff7b6e; --ok: #4ade80;
+  --glass: rgba(40, 36, 32, .58); --glass-strong: rgba(40, 36, 32, .82); --sheet: rgba(28, 25, 22, .94);
+}
+
+/* 琴鍵:一個八度 7 白 5 黑,接起來就是一排鍵盤 */
+:root[data-skin="studio"] {
+  --keys: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='20'%3E%3Crect width='70' height='20' fill='%23fff'/%3E%3Cg stroke='%23d9d2c8' stroke-width='1'%3E%3Cpath d='M10.5 0v20M20.5 0v20M30.5 0v20M40.5 0v20M50.5 0v20M60.5 0v20M70 0v20'/%3E%3C/g%3E%3Cg fill='%231f1b18'%3E%3Crect x='7' width='6' height='12' rx='1'/%3E%3Crect x='17' width='6' height='12' rx='1'/%3E%3Crect x='37' width='6' height='12' rx='1'/%3E%3Crect x='47' width='6' height='12' rx='1'/%3E%3Crect x='57' width='6' height='12' rx='1'/%3E%3C/g%3E%3C/svg%3E");
+  --blackkeys: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='35' height='6'%3E%3Cg fill='%231f1b18'%3E%3Crect x='3' width='3' height='6' rx='.8'/%3E%3Crect x='8.5' width='3' height='6' rx='.8'/%3E%3Crect x='18.5' width='3' height='6' rx='.8'/%3E%3Crect x='23.5' width='3' height='6' rx='.8'/%3E%3Crect x='28.5' width='3' height='6' rx='.8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* 頁面與手機外框 */
+[data-skin="studio"] .badge-demo { background: var(--brand); color: #0a2a26; }
+[data-skin="studio"] .banner strong,
+[data-skin="studio"] .banner h1.banner-title { color: var(--accent); }
+[data-skin="studio"] .phone { box-shadow: var(--shadow), 0 0 0 1px var(--line), 0 0 0 7px var(--brand-soft); }
+
+/* 大標題:底下一小段黑鍵,像工作室門口的琴鍵牆 */
+[data-skin="studio"] .large-title { position: relative; padding-bottom: 12px; margin-bottom: 14px; }
+[data-skin="studio"] .large-title::after {
+  content: ""; position: absolute; left: 1px; bottom: 0; width: 70px; height: 6px;
+  background: var(--blackkeys) repeat-x; opacity: .9;
+}
+@media (prefers-color-scheme: dark) { [data-skin="studio"]:not([data-theme="light"]) .large-title::after { filter: invert(1); opacity: .55; } }
+[data-skin="studio"][data-theme="dark"] .large-title::after { filter: invert(1); opacity: .55; }
+
+/* 分頁列與分段選單 */
+[data-skin="studio"] .tabs button[aria-current="true"] { background: var(--brand-soft); color: var(--accent); }
+[data-skin="studio"] .seg button[aria-pressed="true"] { color: var(--accent); }
+
+/* 主要按鈕:DM 的薄荷綠,加深一階壓白字 */
+[data-skin="studio"] button.glass-pro {
+  background: linear-gradient(180deg, color-mix(in srgb, #fff 10%, var(--accent)), var(--accent));
+  border-color: color-mix(in srgb, #fff 20%, var(--accent));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -1px 0 rgba(0, 0, 0, .12),
+              0 8px 20px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* 今日頁日期列:薄荷底 */
+[data-skin="studio"] .screen > .grp:first-child .card { background: var(--brand-soft); }
+[data-skin="studio"] .screen > .grp:first-child .row { border: 0; }
+
+/* 月曆 */
+[data-skin="studio"] .cal-cell .cal-d.sel { background: var(--accent); color: var(--on-accent); }
+[data-skin="studio"] .cal-cell .cal-d.today { box-shadow: inset 0 0 0 2px var(--brand); }
+[data-skin="studio"] .cal-badge.on { background: var(--brand); color: #0a2a26; }
+[data-skin="studio"] .cal-d, [data-skin="studio"] .cal-badge, [data-skin="studio"] .cal-head b { font-family: var(--num); }
+
+/* 體驗中:珊瑚粉,純裝飾 */
+[data-skin="studio"] .cap-pill { color: var(--coral); background: var(--coral-soft); }
+[data-skin="studio"] .cap-pill.blue { color: var(--accent); background: var(--accent-soft); }
+
+/* 空白狀態:圖示放在拱門裡(工作室的拱門玻璃門) */
+[data-skin="studio"] .unavail svg.ic {
+  box-sizing: content-box; padding: 22px 20px 16px; width: 40px; height: 40px;
+  border-radius: 999px 999px 14px 14px; background: var(--brand-soft); color: var(--accent);
+}
+
+/* 分享卡:頂端一排琴鍵、金色細線、奶油紙、數字用圓體 */
+[data-skin="studio"] .sharecard { position: relative; padding-top: 42px; overflow: hidden; border: 1px solid var(--paper-line); }
+[data-skin="studio"] .sharecard::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26px;
+  background: var(--keys) repeat-x; background-size: auto 26px;
+  border-bottom: 2px solid var(--gold);
+}
+[data-skin="studio"] .sharecard .kicker { color: var(--paper-accent); letter-spacing: .06em; }
+[data-skin="studio"] .sharecard .okline { color: #0f7a70; }
+[data-skin="studio"] .sharecard .bigbal, [data-skin="studio"] .sharecard .bigtime,
+[data-skin="studio"] .sharecard .fee b, [data-skin="studio"] .sharecard .when,
+[data-skin="studio"] .sharecard .rno { font-family: var(--num); font-weight: 700; }
+[data-skin="studio"] .sharecard .when, [data-skin="studio"] .sharecard .rno { font-weight: 600; }
+[data-skin="studio"] .sharecard .bigbal { color: #0f7a70; }
+[data-skin="studio"] .sharecard .bigbal.low { color: #d03a2f; }
+[data-skin="studio"] .sharecard .stbl { border-top-color: var(--gold); }
+[data-skin="studio"] .sharecard .sday-h { color: #0f7a70; }
+[data-skin="studio"] .sharecard .sfoot, [data-skin="studio"] .sharecard .signed { border-top-color: var(--paper-line); }
+[data-skin="studio"] .sharecard .accent-line { color: #0f7a70; }
+
+/* 收據與欠堂維持紅;快到期用芥末 */
+[data-skin="studio"] .orange { color: var(--warn); }
+[data-skin="studio"] .sw-btn.teal { background: #0f7a70; }
+[data-skin="studio"] .sw-btn.blue { background: #2f8f84; }
+[data-skin="studio"] .sw-btn.orange { background: #c98612; }
+[data-skin="studio"] .tog input:checked { background: #34b3a3; }
+
+/* 功能教學 */
+.arch-ic {
+  display: grid; place-items: center; width: 64px; height: 72px; margin-bottom: 6px;
+  border-radius: 999px 999px 12px 12px; background: var(--brand-soft, var(--accent-soft)); color: var(--accent);
+}
+.arch-ic svg.ic { width: 30px; height: 30px; stroke-width: 1.6; }
+.guide-hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; padding: 10px 8px 20px; }
+.guide-hero b { font-size: 20px; }
+.guide-hero span { font-size: 13.5px; color: var(--muted); max-width: 26em; }
+.g-row { display: flex; gap: 12px; align-items: center; }
+.g-row > svg.ic { color: var(--accent); width: 22px; height: 22px; }
+.g-steps { margin: 0; padding: 12px 16px 12px 36px; }
+.g-steps li { padding: 5px 0; }
+.g-steps li::marker { color: var(--accent); font-weight: 700; font-family: var(--num, inherit); }
+.nav-l { gap: 6px; }
+
+/* 不分科目的圖案:琴房那面斜切的色塊牆(薄荷、奶油黃、珊瑚、粉紫、芥末)。
+   取代琴鍵——課約不只給音樂老師用,數學老師的回報卡上不該印鋼琴鍵。 */
+:root[data-skin="studio"] {
+  --blocks: linear-gradient(105deg, #9fdcd2 0 24%, #f6e9a8 24% 41%, #f08f9f 41% 57%, #e7c3e0 57% 79%, #e5b04c 79% 100%);
+}
+[data-skin="studio"] .sharecard::before { background: var(--blocks); height: 14px; }
+[data-skin="studio"] .sharecard { padding-top: 30px; }
+[data-skin="studio"] .large-title::after {
+  width: 54px; height: 5px; border-radius: 3px; background: var(--blocks); opacity: 1; filter: none !important;
+}
+
+/* 教過的團班:班名後面的科目 */
+.cap-inline { font-size: 12px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+
+/* 推薦時間:點了的那一個打勾 */
+button.row.tbtn.picked { font-weight: 700; }
+button.row.tbtn.picked::after { content: "✓"; margin-left: auto; color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner">
+    <span class="badge-demo">示範</span>
+    <div>
+      <h1 class="banner-title">課約網頁示範</h1>
+      <p>在下面的手機裡直接按按看。學生與金額<b>全是假資料</b>，不會上傳到任何地方，重新整理就復原。
+        課約已在 <a href="https://apps.apple.com/tw/app/id6839103093?pt=129869390&amp;mt=8&amp;ct=web">App Store</a> 和 <a href="https://play.google.com/store/apps/details?id=tw.tutorledger.app&amp;referrer=utm_source%3Dweb">Google Play</a> 上架，資料只留在老師手機上。</p>
+      <a class="dl-btn" id="appStoreButton" href="https://apps.apple.com/tw/app/id6839103093?pt=129869390&amp;mt=8&amp;ct=web" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11.2M7.4 10.4 12 15l4.6-4.6M5 19.5h14"/></svg>
+        到 App Store 免費下載</a>
+      <a class="dl-btn" id="googlePlayButton" href="https://play.google.com/store/apps/details?id=tw.tutorledger.app&amp;referrer=utm_source%3Dweb" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11.2M7.4 10.4 12 15l4.6-4.6M5 19.5h14"/></svg>
+        到 Google Play 免費下載</a>
+      <p><a href="../">回課約首頁</a></p>
+      <p class="support" id="support">有各種建議或問題，歡迎來信！<br>
+        意見回饋：<a href="mailto:tutorledger.app@gmail.com">tutorledger.app@gmail.com</a></p>
+    </div>
+  </div>
+
+  <div class="phone" id="phone">
+    <div class="navbar">
+      <div class="nav-l" id="navLeft"></div>
+      <div class="nav-c" id="navCenter"></div>
+      <div class="nav-r" id="navRight"></div>
+    </div>
+    <div class="screen" id="screen"></div>
+    <nav class="tabs" id="tabs" aria-label="分頁">
+      <button type="button" data-tab="today" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>今日</button>
+      <button type="button" data-tab="students"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><circle cx="17.2" cy="9" r="2.5"/><path d="M15.6 14.1c3 .2 5.4 2.2 5.4 5"/></svg>學生</button>
+      <button type="button" data-tab="ledger"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.6"/><path d="M9 4.6h6M8.6 10h6.8M8.6 14h6.8M8.6 18h4"/></svg>對帳</button>
+      <button type="button" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg>設定</button>
+    </nav>
+  </div>
+
+  <div class="notes">
+    <h2>這個示範可以做什麼</h2>
+    <ul>
+      <li><b>今日課與簽到</b>：按「簽到」真的會從堂數包扣一堂，剩餘堂數與對帳數字同步變動。請假與老師取消不扣。</li>
+      <li><b>課後回報卡與手寫簽名</b>：一對一課簽到後直接跳出卡片，可以請家長在畫面上簽名。</li>
+      <li><b>課前提醒小卡</b>（今日頁右上角的鈴鐺）：一位學生一張，不做全班總表。</li>
+      <li><b>月曆與待確認清單</b>：過去的日子可以補登；已經過了時間卻沒登記的課會浮上來。</li>
+      <li><b>團班</b>：同時段多位學生一起上，價格跟著班走；班裡有全班總表。</li>
+      <li><b>外聘老師</b>：拆帳（鐘點或比例）、應付與結算，以及傳給老師的課表圖卡。</li>
+      <li><b>堂數包、教材、收據、退費</b>：收據分開記繳費日期與實際收費日期，教材費當月即認列。</li>
+      <li><b>體驗課</b>：不扣堂，以體驗價認列。<b>教過的學生</b>：封存之後歷史紀錄仍在。</li>
+      <li><b>排課衝突與到期提示</b>：部分重疊、同一人被排兩次會警告；快到期或已過期的堂數包會指名道姓列出來。</li>
+      <li><b>淺色、深色都有</b>：App 預設淺色，設定頁可以改成自動（跟隨手機）或深色。分享出去的卡片例外，一律是白紙。</li>
+    </ul>
+    <h2>刻意沒做的事</h2>
+    <ul>
+      <li>不做家長端；學生、家長電話、上課紀錄與金額這些帳本資料不上傳。設計書要求兒少個資全部留在老師手機。</li>
+      <li>分享給家長的卡片<b>不放電話</b>——圖片會被轉傳。電話只在 App 裡看得到。</li>
+      <li>這個網頁的計算是<b>簡化重寫</b>的示範。真正的規則在 App 的核心程式裡，有兩百多條測試守著；
+        網頁版另有一百多條規則測試，但兩邊不共用程式碼。</li>
+      <li>網頁版的匯出是 CSV；App 匯出的是 Excel（最多八張工作表，完整版功能）。</li>
+    </ul>
+    <h2>給試用的你</h2>
+    <ul>
+      <li><b>畫面照 iOS 版排</b>：區塊順序、說明文字、按鈕位置與手勢都對照 App 的原始碼，看到的就是 App 的樣子。</li>
+      <li><b>功能教學</b>：今日頁左上角的問號，每項功能都有步驟清單。</li>
+      <li>放心亂按，壞不了。想從頭來過就到「設定」按「重設示範資料」。</li>
+      <li><b>跟 App 一樣的手勢</b>：今日頁<b>長按</b>學生可以記請假或老師取消；列表<b>左右滑動</b>可以叫出動作——上課紀錄左滑「撤銷」、堂數包右滑「收據」、老師左滑「課表」、團班成員左滑「退班」。用滑鼠的話，按住拖曳也一樣。</li>
+      <li>最想聽的回饋：<b>哪一步讓你猶豫</b>、<b>哪個數字你看不懂</b>、
+        還有<b>你現在是用什麼在記堂數</b>。</li>
+      <li>回饋請寄到 <a href="mailto:tutorledger.app@gmail.com">tutorledger.app@gmail.com</a>，或直接回給傳連結給你的人。這個頁面沒有表單、沒有帳號，也不會記錄你做了什麼。</li>
+    </ul>
+  </div>
+</div>
+
+<div id="sheetHost"></div>
+<div id="toastHost"></div>
+
+<script>
+// 規則層:純函式,不碰畫面。對照 iOS 版的 LedgerCore(括號內是對應的 Swift 函式)。
+//
+// 這是**簡化重寫**的示範,不是共用程式碼。真正的規則在 iOS 版,有 219 條測試守著;
+// 這裡的測試(test/rules.test.js)只確保示範頁自己說的話是對的。
+var R = (function () {
+  "use strict";
+
+  // ---------- 日期 ----------
+  function sod(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function toMin(hhmm) { var p = hhmm.split(":"); return (+p[0]) * 60 + (+p[1]); }
+  function fromMin(m) {
+    m = ((m % 1440) + 1440) % 1440;
+    var h = Math.floor(m / 60), mm = m % 60;
+    return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm;
+  }
+  function atTime(day, hhmm) { var x = sod(day); x.setHours(0, toMin(hhmm), 0, 0); return x; }
+  function monthKey(d) { var m = d.getMonth() + 1; return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m; }
+  function sameMinute(a, b) { return Math.floor(a.getTime() / 60000) === Math.floor(b.getTime() / 60000); }
+  function daysBetween(a, b) { return Math.round((sod(b) - sod(a)) / 86400000); }
+
+  function byId(list, id) {
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  // ---------- 堂數包 ----------
+  function usedLessons(S, pkg) {
+    var n = 0;
+    S.sessions.forEach(function (s) { if (s.packageId === pkg.id && s.status === "attended") n++; });
+    return n;
+  }
+  function remaining(S, pkg) { return Math.max(0, pkg.total - usedLessons(S, pkg)); }
+  function isExpired(pkg, at) { return !!pkg.expires && pkg.expires < at; }
+  function cashDate(pkg) { return pkg.receivedAt || pkg.purchasedAt; }
+
+  /** 已消耗金額。教材費當下就消耗完(書已經給出去了),學費按比例四捨五入。
+   *  (ReportBuilder.consumedAmount) */
+  function consumedAmount(S, pkg) {
+    if (pkg.feeKind === "material") return pkg.paid;
+    var used = usedLessons(S, pkg);
+    if (pkg.total <= 0 || used <= 0) return 0;
+    var capped = Math.min(used, pkg.total);
+    return Math.floor((pkg.paid * capped + Math.floor(pkg.total / 2)) / pkg.total);
+  }
+
+  /** 餘額。已退費 → 結清;過期 → 作廢;其餘可用。沒包可扣的上課是欠堂。(LedgerMath.balance) */
+  function balance(S, studentId, now) {
+    var spendable = 0, forfeited = 0, refunded = 0, owed = 0;
+    S.packages.forEach(function (p) {
+      if (p.studentId !== studentId || p.feeKind !== "tuition") return;
+      var rem = remaining(S, p);
+      if (p.refundedAt) refunded += rem;
+      else if (isExpired(p, now)) forfeited += rem;
+      else spendable += rem;
+    });
+    S.sessions.forEach(function (s) {
+      if (s.studentId === studentId && s.status === "attended" && !s.packageId && s.kind !== "trial") owed++;
+    });
+    return { spendable: spendable, forfeited: forfeited, refunded: refunded, owed: owed, net: spendable - owed };
+  }
+  function balanceText(b) { return b.net >= 0 ? "剩 " + b.net + " 堂" : "欠 " + (-b.net) + " 堂"; }
+  /** 需要提醒續費:淨堂數 ≤ 2。體驗生還沒買包,不算。(LedgerMath.needsRenewalAlert) */
+  function needsRenewal(S, st, now) { return !st.isTrial && balance(S, st.id, now).net <= 2; }
+
+  /** 選要扣的包:未退費、未過期、有餘額。綁這個班的優先,其次通用;綁**別的班**的一律排除。
+   *  同類之中最早到期先扣(無效期排最後),同到期日先買先扣。(selectPackageForDeduction) */
+  function pickPackage(S, studentId, classId, at) {
+    var c = S.packages.filter(function (p) {
+      return p.studentId === studentId && p.feeKind === "tuition" && !p.refundedAt
+        && !isExpired(p, at) && remaining(S, p) > 0
+        && (p.classId === null || p.classId === classId);
+    });
+    c.sort(function (a, b) {
+      var am = (a.classId !== null && a.classId === classId) ? 0 : 1;
+      var bm = (b.classId !== null && b.classId === classId) ? 0 : 1;
+      if (am !== bm) return am - bm;
+      var ae = a.expires ? a.expires.getTime() : Infinity;
+      var be = b.expires ? b.expires.getTime() : Infinity;
+      if (ae !== be) return ae - be;
+      return a.purchasedAt - b.purchasedAt;
+    });
+    return c[0] || null;
+  }
+
+  // ---------- 老師與拆帳 ----------
+  /** 這一堂付老師多少。有指定授課項目(而且是這位老師的)就照那一項,否則照老師的預設拆帳。
+   *  (SDTeacher.payout(itemID:)) */
+  function payoutFor(teacher, price, itemId) {
+    if (!teacher || teacher.isSelf) return 0;
+    var r = itemOf(teacher, itemId) || teacher;
+    if (r.mode === "share") return Math.round(price * r.sharePct / 100);
+    return r.hourly;
+  }
+  /** 老師的某個授課項目;不屬於他(或被刪了)就是 null */
+  function itemOf(teacher, itemId) {
+    if (!teacher || !itemId || !teacher.items) return null;
+    for (var i = 0; i < teacher.items.length; i++) if (teacher.items[i].id === itemId) return teacher.items[i];
+    return null;
+  }
+  function rateText(t) {
+    if (t.isSelf) return "我自己,不拆帳";
+    return t.mode === "share" ? "拆帳 " + t.sharePct + "%" : "鐘點費 NT$" + t.hourly + " / 堂";
+  }
+  function teacherFor(S, teacherId) {
+    if (teacherId) return byId(S.teachers, teacherId);
+    for (var i = 0; i < S.teachers.length; i++) if (S.teachers[i].isSelf) return S.teachers[i];
+    return null;
+  }
+
+  // ---------- 某一天的課 ----------
+  function isMember(m, day) {
+    var d = sod(day);
+    if (d < sod(m.joinedAt)) return false;
+    if (m.leftAt && d > sod(m.leftAt)) return false;
+    return true;
+  }
+
+  /** 把一天攤平成每位學生一筆。團班 × 在籍成員;價格跟著班走;授課老師個別課讀時段、團班讀班。
+   *  (LedgerService.daySpecs) */
+  function daySpecs(S, day) {
+    var dow = day.getDay(), out = [];
+    S.slots.forEach(function (sl) {
+      if (sl.dow !== dow) return;
+      var startMin = toMin(sl.start), endMin = startMin + sl.minutes;
+      if (sl.classId) {
+        var c = byId(S.classes, sl.classId);
+        if (!c || c.archivedAt) return;
+        c.members.forEach(function (m) {
+          if (!isMember(m, day)) return;
+          var st = byId(S.students, m.studentId);
+          if (!st || st.archivedAt) return;
+          out.push({ slotId: sl.id, studentId: st.id, name: st.name, start: sl.start,
+            startMin: startMin, endMin: endMin, classId: c.id, className: c.name,
+            price: c.price, teacherId: c.teacherId || null, teacherItemId: c.teacherItemId || null });
+        });
+      } else {
+        var st = byId(S.students, sl.studentId);
+        if (!st || st.archivedAt) return;
+        out.push({ slotId: sl.id, studentId: st.id, name: st.name, start: sl.start,
+          startMin: startMin, endMin: endMin, classId: null, className: "",
+          price: st.isTrial ? st.trialPrice : st.price, teacherId: sl.teacherId || null,
+          teacherItemId: sl.teacherId ? (sl.teacherItemId || null) : null });
+      }
+    });
+    return out.concat(extraSpecs(S, day, out));
+  }
+
+  /** 不在每週時段上的紀錄:臨時課(補課、加課),以及時段改過時間之後留下的舊紀錄。
+   *  臨時課是單獨一位學生的一堂,不併進班的那一組;算在哪個班記在 chargeClassId,
+   *  簽到時用它決定單價、扣哪個包、付哪位老師。(LedgerService.offSlotSessions) */
+  function extraSpecs(S, day, weekly) {
+    var d0 = sod(day).getTime(), taken = {};
+    weekly.forEach(function (sp) { taken[sp.studentId + "|" + sp.startMin] = true; });
+    var out = [];
+    S.sessions.forEach(function (s) {
+      if (sod(s.at).getTime() !== d0) return;
+      var st = byId(S.students, s.studentId);
+      if (!st || st.archivedAt) return;
+      var startMin = s.at.getHours() * 60 + s.at.getMinutes();
+      if (taken[s.studentId + "|" + startMin]) return;
+      var c = s.classId ? byId(S.classes, s.classId) : null;
+      out.push({ slotId: "x:" + s.id, extraId: s.id, studentId: st.id, name: st.name, start: fromMin(startMin),
+        startMin: startMin, endMin: startMin + (s.minutes || 60), classId: null, className: "",
+        chargeClassId: c ? c.id : null,
+        price: st.isTrial ? st.trialPrice : (c ? c.price : st.price),
+        teacherId: c ? (c.teacherId || null) : (s.teacherId || null),
+        teacherItemId: c ? (c.teacherItemId || null) : (s.teacherItemId || null) });
+    });
+    return out;
+  }
+
+  /** 排一堂臨時課:一筆「預定」的紀錄。同一位學生同一分鐘已經有課(每週時段或另一堂)就不行——
+   *  同一時刻的兩堂會落在同一筆紀錄上,第二堂永遠簽不到。(LedgerService.scheduleExtra) */
+  function scheduleExtra(S, o) {
+    var st = byId(S.students, o.studentId);
+    if (!st) return { error: "noStudent" };
+    var startMin = o.at.getHours() * 60 + o.at.getMinutes();
+    var clash = daySpecs(S, o.at).some(function (sp) {
+      return sp.studentId === o.studentId && sp.startMin === startMin;
+    });
+    if (clash || recordAt(S, o.studentId, o.at)) return { error: "slotTaken" };
+    var c = o.classId ? byId(S.classes, o.classId) : null;
+    var s = { id: newId("s"), studentId: st.id, at: o.at, slotId: null, classId: c ? c.id : null,
+      status: "planned", extra: true, kind: st.isTrial ? "trial" : (o.kind || "makeup"), minutes: o.minutes || 60,
+      price: 0, packageId: null, teacherId: c ? (c.teacherId || null) : (o.teacherId || null),
+      teacherItemId: c ? (c.teacherItemId || null) : (o.teacherItemId || null),
+      payout: 0, signature: null, signer: "" };
+    S.sessions.push(s);
+    return { session: s };
+  }
+  /** 取消臨時課:整筆刪掉。已上課的不行,要先撤銷簽到。調課排出來的那一堂連原本那一堂一起收回。 */
+  function cancelExtra(S, id) {
+    var s = byId(S.sessions, id);
+    if (!s || s.status === "attended") return false;
+    if (s.linkId) return cancelReschedule(S, id);
+    S.sessions = S.sessions.filter(function (x) { return x.id !== id; });
+    return true;
+  }
+
+  /** 單堂調課:原本那一堂記成 rescheduled(不扣、不算請假),新的時間排一堂預定的臨時課,兩筆互相指向。
+   *  每週時段不動。只做個別課。(LedgerService.reschedule) */
+  function reschedule(S, o) {
+    var ex = recordAt(S, o.studentId, o.from);
+    if (ex && ex.status === "attended") return { error: "attendedCannotMove" };
+    if (ex && ex.status === "rescheduled") return { error: "alreadyMoved" };
+    var r = scheduleExtra(S, { studentId: o.studentId, at: o.at, minutes: o.minutes, kind: "regular",
+      teacherId: o.teacherId || null, teacherItemId: o.teacherItemId || null });
+    if (r.error) return r;
+    var orig = ex;
+    if (!orig) {
+      orig = { id: newId("s"), studentId: o.studentId, at: o.from, slotId: o.slotId || null, classId: null,
+        kind: "regular", price: 0, packageId: null, teacherId: o.teacherId || null, payout: 0,
+        signature: null, signer: "" };
+      S.sessions.push(orig);
+    }
+    orig.status = "rescheduled"; orig.packageId = null; orig.price = 0; orig.payout = 0; orig.noShow = false;
+    orig.linkId = r.session.id; r.session.linkId = orig.id;
+    return { session: r.session, original: orig };
+  }
+  /** 取消調課:從哪一半都可以。新的那一堂已上課就不行。(LedgerService.cancelReschedule) */
+  function cancelReschedule(S, id) {
+    var s = byId(S.sessions, id);
+    if (!s) return false;
+    var other = s.linkId ? byId(S.sessions, s.linkId) : null;
+    var orig = s.status === "rescheduled" ? s : other;
+    var pairs = [[orig, s.status === "rescheduled" ? other : s]];
+    // 整班調課:同一班、同一時刻調走的每一位一起收回
+    if (orig && orig.classId) {
+      S.sessions.forEach(function (x) {
+        if (x !== orig && x.status === "rescheduled" && x.classId === orig.classId && sameMinute(x.at, orig.at)) {
+          pairs.push([x, x.linkId ? byId(S.sessions, x.linkId) : null]);
+        }
+      });
+    }
+    if (pairs.some(function (p) { return p[1] && p[1].status === "attended"; })) return false;
+    var drop = [];
+    pairs.forEach(function (p) { if (p[0]) drop.push(p[0]); if (p[1]) drop.push(p[1]); });
+    S.sessions = S.sessions.filter(function (x) { return drop.indexOf(x) < 0; });
+    return true;
+  }
+  /** 整班調課:團班的一堂全班一起移,新的那堂算在班上(班級單價、班的包、班上的老師)。
+   *  有人在新時間有課或已經簽到,整個不做。(LedgerService.rescheduleClass) */
+  function rescheduleClass(S, o) {
+    var c = byId(S.classes, o.classId);
+    if (!c) return { error: "noClass" };
+    var members = c.members.filter(function (m) {
+      var st = byId(S.students, m.studentId);
+      return st && !st.archivedAt && isMember(m, o.from);
+    }).map(function (m) { return m.studentId; });
+    for (var i = 0; i < members.length; i++) {
+      var ex = recordAt(S, members[i], o.from);
+      if (ex && ex.status === "attended") return { error: "memberAttended", name: byId(S.students, members[i]).name };
+      if (ex && ex.status === "rescheduled") return { error: "alreadyMoved" };
+    }
+    var made = [];
+    for (var j = 0; j < members.length; j++) {
+      var r = scheduleExtra(S, { studentId: members[j], at: o.at, minutes: o.minutes, kind: "regular", classId: c.id });
+      if (r.error) {
+        S.sessions = S.sessions.filter(function (x) { return made.indexOf(x) < 0; });
+        return { error: "memberBusy", name: byId(S.students, members[j]).name };
+      }
+      made.push(r.session);
+    }
+    made.forEach(function (n) {
+      var orig = recordAt(S, n.studentId, o.from);
+      if (!orig) {
+        orig = { id: newId("s"), studentId: n.studentId, at: o.from, slotId: null, kind: "regular", price: 0,
+          packageId: null, teacherId: c.teacherId || null, payout: 0, signature: null, signer: "" };
+        S.sessions.push(orig);
+      }
+      orig.status = "rescheduled"; orig.classId = c.id; orig.packageId = null; orig.price = 0; orig.payout = 0;
+      orig.noShow = false; orig.linkId = n.id; n.linkId = orig.id;
+    });
+    return { sessions: made };
+  }
+  /** 推薦空檔:避開這位學生與授課老師當天的其他課,學生平常的時間優先,在所有每週時段的範圍內,
+   *  一天一個、由近到遠最多三個。(SlotSuggestion.suggest / LedgerService.suggestTimes) */
+  function suggest(S, studentIds, teacherId, minutes, from, now, classId) {
+    if (!Array.isArray(studentIds)) studentIds = [studentIds];
+    var live = S.slots.filter(function (sl) {
+      var st = sl.studentId ? byId(S.students, sl.studentId) : null, c = sl.classId ? byId(S.classes, sl.classId) : null;
+      return (st && !st.archivedAt) || (c && !c.archivedAt);
+    });
+    var open = 9 * 60, close = 21 * 60;
+    if (live.length) {
+      open = Math.min.apply(null, live.map(function (sl) { return toMin(sl.start); }));
+      close = Math.max.apply(null, live.map(function (sl) { return toMin(sl.start) + sl.minutes; }));
+    }
+    var mineClasses = S.classes.filter(function (c) {
+      return c.members.some(function (m) { return m.studentId === studentIds[0] && !m.leftAt; });
+    }).map(function (c) { return c.id; });
+    var pref = [];
+    // 整班:這個班平常的時間;個別:學生自己的時段與他上的班
+    S.slots.filter(function (sl) {
+      return classId ? sl.classId === classId : (sl.studentId === studentIds[0] || mineClasses.indexOf(sl.classId) >= 0);
+    })
+      .map(function (sl) { return toMin(sl.start); }).sort(function (a, b) { return a - b; })
+      .forEach(function (m) { if (pref.indexOf(m) < 0) pref.push(m); });
+    var out = [], start = sod(from > now ? from : now);
+    for (var i = 0; i < 14 && out.length < 3; i++) {
+      var day = addDays(start, i);
+      var busy = activeSpecs(S, day).filter(function (sp) {
+        return studentIds.indexOf(sp.studentId) >= 0 || (sp.teacherId || null) === (teacherId || null);
+      });
+      var free = function (s) {
+        var e = s + minutes;
+        if (s < open || e > close) return false;
+        if (atTime(day, fromMin(s)) < now) return false;
+        return !busy.some(function (b) { return Math.max(b.startMin, s) < Math.min(b.endMin, e); });
+      };
+      var pick = null;
+      for (var k = 0; k < pref.length; k++) if (free(pref[k])) { pick = pref[k]; break; }
+      if (pick === null) {
+        var anchor = pref.length ? pref[0] : open, best = null;
+        for (var m = open; m + minutes <= close; m += 30) {
+          if (free(m) && (best === null || Math.abs(m - anchor) < Math.abs(best - anchor))) best = m;
+        }
+        pick = best;
+      }
+      if (pick !== null) out.push(atTime(day, fromMin(pick)));
+    }
+    return out;
+  }
+
+  /** 每週時段上的這一堂已經調到別天 */
+  function movedAway(S, sp, day) {
+    if (sp.extraId) return false;
+    var r = recordAt(S, sp.studentId, atTime(day, sp.start));
+    return !!(r && r.status === "rescheduled");
+  }
+  /** 這天真的要上的課:去掉調走的那幾堂(提醒卡、老師課表、月曆格、下次上課用) */
+  function activeSpecs(S, day) {
+    return daySpecs(S, day).filter(function (sp) { return !movedAway(S, sp, day); });
+  }
+
+  /** 正式的班依班分組;個別課依開始時間分組(同時段 = 一起上)。(LedgerMath.groupLessons) */
+  function groupKey(sp) { return sp.classId ? "c:" + sp.classId : "i:" + sp.startMin; }
+  function groupLessons(specs) {
+    var buckets = {}, order = [];
+    specs.forEach(function (s) {
+      var k = groupKey(s);
+      if (!buckets[k]) { buckets[k] = []; order.push(k); }
+      buckets[k].push(s);
+    });
+    return order.map(function (k) {
+      var e = buckets[k].slice().sort(function (a, b) { return a.name < b.name ? -1 : a.name > b.name ? 1 : 0; });
+      return { key: k, startMin: e[0].startMin, endMin: e[0].endMin, classId: e[0].classId,
+        className: e[0].className, teacherId: e[0].teacherId, entries: e };
+    }).sort(function (a, b) {
+      if (a.startMin !== b.startMin) return a.startMin - b.startMin;
+      return (b.classId ? 1 : 0) - (a.classId ? 1 : 0);
+    });
+  }
+
+  /** 排課衝突。同時段是刻意的(同堂上課、同堂不同價),只抓:部分重疊,以及同一個人被排兩次。
+   *  老師時間完全相同不報;學生即使完全相同也要報(兩堂都扣)。(LedgerMath.scheduleConflicts) */
+  function conflicts(specs) {
+    var v = specs.filter(function (s) { return s.endMin > s.startMin; });
+    var found = {}, list = [];
+    for (var i = 0; i < v.length; i++) {
+      for (var j = i + 1; j < v.length; j++) {
+        var a = v[i], b = v[j], ka = groupKey(a), kb = groupKey(b);
+        if (ka === kb) continue;
+        if (!(Math.max(a.startMin, b.startMin) < Math.min(a.endMin, b.endMin))) continue;
+        var f = a.startMin <= b.startMin ? a : b, s2 = f === a ? b : a;
+        var side = function (x) { return { key: groupKey(x), label: x.classId ? x.className : x.name,
+          startMin: x.startMin, endMin: x.endMin }; };
+        var c = null;
+        if (a.studentId === b.studentId) {
+          c = { kind: "student", studentId: a.studentId, name: a.name, first: side(f), second: side(s2) };
+        } else if ((a.teacherId || null) === (b.teacherId || null)
+                   && !(a.startMin === b.startMin && a.endMin === b.endMin)) {
+          c = { kind: "teacher", teacherId: a.teacherId || null, first: side(f), second: side(s2) };
+        }
+        if (!c) continue;
+        var id = c.kind + ":" + (c.studentId || c.teacherId || "me") + ":" + c.first.key + ":" + c.second.key;
+        if (!found[id]) { found[id] = true; c.id = id; list.push(c); }
+      }
+    }
+    return list.sort(function (x, y) {
+      if (x.first.startMin !== y.first.startMin) return x.first.startMin - y.first.startMin;
+      if (x.kind !== y.kind) return x.kind === "student" ? -1 : 1;
+      return x.id < y.id ? -1 : 1;
+    });
+  }
+
+  // ---------- 紀錄 ----------
+  function recordAt(S, studentId, at) {
+    for (var i = 0; i < S.sessions.length; i++) {
+      var s = S.sessions[i];
+      if (s.studentId === studentId && sameMinute(s.at, at)) return s;
+    }
+    return null;
+  }
+  var seq = 0;
+  function newId(prefix) { seq += 1; return prefix + seq; }
+  /** 還原備份之後呼叫:備份裡的編號可能比目前的流水號大,不往上推的話,新建的資料會撞號。 */
+  function reserveIds(S) {
+    ["students", "teachers", "classes", "slots", "packages", "sessions", "payments"].forEach(function (k) {
+      (S[k] || []).forEach(function (x) {
+        var m = /(\d+)$/.exec(String(x.id));
+        if (m && +m[1] > seq) seq = +m[1];
+      });
+    });
+  }
+
+  /** 簽到。體驗生不扣堂、以體驗價認列;其餘扣一堂,記下當時的單價與應付外聘老師多少。
+   *  noShow = 學生缺席:帳上與上課相同(扣堂、認列、外聘老師照領),只是標成缺席。
+   *  體驗課沒有缺席扣堂(不收費),回傳 null。 */
+  function attend(S, spec, at, noShow) {
+    // 預定的那一筆(臨時課)就地改成已上課;其他已登記過的不重複簽
+    var ex = recordAt(S, spec.studentId, at);
+    if (ex && ex.status !== "planned") return null;
+    var st = byId(S.students, spec.studentId);
+    var trial = !!(st && st.isTrial);
+    if (noShow && trial) return null;
+    var classId = ex ? ex.classId : (spec.classId || null);
+    var pkg = trial ? null : pickPackage(S, spec.studentId, classId, at);
+    var price = trial ? st.trialPrice : spec.price;
+    var teacher = teacherFor(S, spec.teacherId);
+    if (ex) {
+      ex.status = "attended"; ex.price = price; ex.packageId = pkg ? pkg.id : null;
+      ex.teacherId = spec.teacherId || null; ex.payout = payoutFor(teacher, price, spec.teacherItemId);
+      ex.teacherItemId = itemOf(teacher, spec.teacherItemId) ? spec.teacherItemId : null;
+      ex.noShow = !!noShow;
+      if (trial) ex.kind = "trial";
+      return ex;
+    }
+    var s = { id: newId("s"), studentId: spec.studentId, at: at, slotId: spec.slotId || null,
+      classId: classId, status: "attended", kind: trial ? "trial" : "regular",
+      price: price, packageId: pkg ? pkg.id : null, teacherId: spec.teacherId || null,
+      payout: payoutFor(teacher, price, spec.teacherItemId),
+      teacherItemId: itemOf(teacher, spec.teacherItemId) ? spec.teacherItemId : null,
+      signature: null, signer: "", noShow: !!noShow };
+    S.sessions.push(s);
+    return s;
+  }
+  /** 請假 / 老師取消:不扣堂、不認列、不產生應付。記成缺席的那一堂也能改過來(扣堂回補)。 */
+  function mark(S, spec, at, status) {
+    var ex = recordAt(S, spec.studentId, at);
+    if (ex && ex.status === "planned") { ex.status = status; return ex; }
+    if (ex && ex.noShow) {
+      ex.status = status; ex.noShow = false; ex.packageId = null; ex.price = 0; ex.payout = 0;
+      return ex;
+    }
+    if (ex) return null;
+    var s = { id: newId("s"), studentId: spec.studentId, at: at, slotId: spec.slotId || null,
+      classId: spec.classId || null, status: status, kind: "regular", price: 0, packageId: null,
+      teacherId: spec.teacherId || null, payout: 0, signature: null, signer: "" };
+    S.sessions.push(s);
+    return s;
+  }
+  /** 撤銷簽到。臨時課退回「預定」(那一堂還排著);每週時段的課整筆拿掉,回到沒登記的樣子。 */
+  function undo(S, sessionId) {
+    var s = byId(S.sessions, sessionId);
+    if (s && s.extra) {
+      s.status = "planned"; s.packageId = null; s.price = 0; s.payout = 0; s.noShow = false;
+      return;
+    }
+    S.sessions = S.sessions.filter(function (s) { return s.id !== sessionId; });
+  }
+
+  /** 已經過了時間、卻還沒有任何紀錄的課(近 14 天)。外聘老師不裝 App,
+   *  沒有這份清單,漏登的那幾堂會安靜地不見。(LedgerMath.pendingConfirmations) */
+  function pending(S, now) {
+    var out = [], earliest = addDays(now, -14);
+    for (var i = 0; i <= 14; i++) {
+      var day = addDays(sod(now), -i);
+      daySpecs(S, day).forEach(function (sp) {
+        var at = atTime(day, sp.start);
+        if (at > now || at < earliest) return;
+        // 「預定」不算處理過:排好的補課,時間到了仍要有個結果
+        var rec = recordAt(S, sp.studentId, at);
+        if (!rec || rec.status === "planned") out.push({ spec: sp, at: at });
+      });
+    }
+    return out.sort(function (a, b) { return b.at - a.at; });
+  }
+
+  /** 快到期或已過期、而且還有剩餘堂數的包。(LedgerMath.expiringPackages) */
+  function expiring(S, now, within) {
+    within = within === undefined ? 30 : within;
+    var out = [];
+    S.packages.forEach(function (p) {
+      if (!p.expires || p.refundedAt || p.feeKind !== "tuition") return;
+      var rem = remaining(S, p);
+      if (rem <= 0) return;
+      var forfeited = isExpired(p, now), daysLeft = daysBetween(now, p.expires);
+      if (!forfeited && daysLeft > within) return;
+      out.push({ pkg: p, remaining: rem, daysLeft: daysLeft, forfeited: forfeited,
+        deferred: p.paid - consumedAmount(S, p) });
+    });
+    return out.sort(function (a, b) { return a.pkg.expires - b.pkg.expires; });
+  }
+
+  /** 一位老師的課表(nil 代表我自己)。團班算一堂,沒課的日子不出現。(LedgerMath.teacherSchedule) */
+  function teacherSchedule(S, teacherId, from, nDays) {
+    var out = [];
+    for (var i = 0; i < nDays; i++) {
+      var day = addDays(sod(from), i);
+      var mine = activeSpecs(S, day).filter(function (sp) { return (sp.teacherId || null) === (teacherId || null); });
+      if (!mine.length) continue;
+      var lines = groupLessons(mine).map(function (g) {
+        return { startMin: g.startMin, endMin: g.endMin, isClass: !!g.classId,
+          title: g.classId ? g.className : g.entries[0].name,
+          names: g.entries.map(function (e) { return e.name; }) };
+      });
+      out.push({ date: day, lines: lines });
+    }
+    return out;
+  }
+
+  /** 收據編號:年月 + 當月第幾張,例如 202611-003。(ReportBuilder.receiptNumber) */
+  function receiptNumber(S, pkg) {
+    var mk = monthKey(cashDate(pkg));
+    var same = S.packages.filter(function (p) { return monthKey(cashDate(p)) === mk; })
+      .sort(function (a, b) { return (cashDate(a) - cashDate(b)) || (a.id < b.id ? -1 : 1); });
+    var n = same.indexOf(pkg) + 1, ns = String(n);
+    while (ns.length < 3) ns = "0" + ns;
+    return mk.replace("-", "") + "-" + ns;
+  }
+
+  /** 某一天的課量(月曆格)。total 取「應上」與「實際紀錄」較大者——臨時補課會讓紀錄多於預定;
+   *  pending 是還沒處理的那幾堂,有的話徽章用強調色。(DayLoad) */
+  function dayLoad(S, day) {
+    var specs = activeSpecs(S, day), d0 = sod(day).getTime();
+    var recorded = S.sessions.filter(function (s) { return sod(s.at).getTime() === d0 && s.status !== "rescheduled"; }).length;
+    var pend = specs.filter(function (sp) {
+      var r = recordAt(S, sp.studentId, atTime(day, sp.start));
+      return !r || r.status === "planned";
+    }).length;
+    return { scheduled: specs.length, recorded: recorded, total: Math.max(specs.length, recorded), pending: pend };
+  }
+
+  /** 一位學生這個月:上課、請假、消耗了多少錢。(LedgerMath.monthlySummary) */
+  function studentMonth(S, studentId, now) {
+    var mk = monthKey(now), r = { attended: 0, makeups: 0, noShows: 0, leaves: 0, consumed: 0 };
+    S.sessions.forEach(function (s) {
+      if (s.studentId !== studentId || monthKey(s.at) !== mk) return;
+      if (s.status === "attended") {
+        r.attended++; r.consumed += s.price;
+        if (s.kind === "makeup") r.makeups++;
+        if (s.noShow) r.noShows++;
+      }
+      else if (s.status === "leave") r.leaves++;
+    });
+    return r;
+  }
+
+  /** 匯出報表前的摘要:目前狀況與要處理的事。(BusinessReport) */
+  function reportSummary(S, now) {
+    var r = { activeStudents: 0, spendable: 0, owed: 0, totalCollected: 0, liability: 0,
+      expiringSoonLessons: 0, expiringSoonAmount: 0, renewalAlerts: 0, forfeitedLessons: 0, forfeitedAmount: 0 };
+    S.students.forEach(function (st) {
+      if (st.archivedAt) return;
+      r.activeStudents++;
+      var b = balance(S, st.id, now);
+      r.spendable += b.spendable; r.owed += b.owed;
+      if (needsRenewal(S, st, now)) r.renewalAlerts++;
+    });
+    S.packages.forEach(function (p) {
+      r.totalCollected += p.paid;
+      if (p.feeKind !== "tuition" || p.refundedAt) return;
+      var deferred = p.paid - consumedAmount(S, p);
+      if (isExpired(p, now)) { r.forfeitedAmount += deferred; r.forfeitedLessons += remaining(S, p); }
+      else r.liability += deferred;
+    });
+    expiring(S, now, 30).forEach(function (e) {
+      if (e.forfeited) return;
+      r.expiringSoonLessons += e.remaining; r.expiringSoonAmount += e.deferred;
+    });
+    return r;
+  }
+
+  /** 本月對帳。收款用實際收費日期;教材費當月即認列;只有實際上到的課才認列、才產生應付。 */
+  function monthSummary(S, now) {
+    var mk = monthKey(now);
+    var r = { collected: 0, material: 0, lessonIncome: 0, attended: 0, leaves: 0, cancels: 0,
+      trials: 0, trialRevenue: 0, refunds: 0, liability: 0, forfeited: 0, teachers: [], payable: 0 };
+    var taught = {};
+    S.packages.forEach(function (p) {
+      if (monthKey(cashDate(p)) === mk) {
+        r.collected += p.paid;
+        if (p.feeKind === "material") r.material += p.paid;
+      }
+      if (p.refundedAt && monthKey(p.refundedAt) === mk) r.refunds += p.refundedAmount;
+      if (p.feeKind !== "tuition" || p.refundedAt) return;
+      var deferred = p.paid - consumedAmount(S, p);
+      if (isExpired(p, now)) r.forfeited += deferred; else r.liability += deferred;
+    });
+    S.sessions.forEach(function (s) {
+      if (monthKey(s.at) !== mk) return;
+      if (s.status === "attended") {
+        r.attended++; r.lessonIncome += s.price; taught[s.studentId] = true;
+        if (s.kind === "trial") { r.trials++; r.trialRevenue += s.price; }
+      } else if (s.status === "leave") r.leaves++;
+      else if (s.status === "teacherCancel") r.cancels++;
+    });
+    r.studentsTaught = Object.keys(taught).length;
+    // 外聘老師結算:這個月有課或有付款的才列。帶進 = 他上的課認列了多少;價差 = 帶進 − 應付,
+    // 賠錢的班看得出來。(ReportBuilder.settlements)
+    S.teachers.forEach(function (t) {
+      if (t.isSelf) return;
+      var payable = 0, paid = 0, lessons = 0, revenue = 0;
+      S.sessions.forEach(function (s) {
+        if (s.status === "attended" && s.teacherId === t.id && monthKey(s.at) === mk) {
+          payable += s.payout; lessons++; revenue += s.price;
+        }
+      });
+      S.payments.forEach(function (p) { if (p.teacherId === t.id && p.month === mk) paid += p.amount; });
+      if (!lessons && !paid) return;
+      var unpaid = Math.max(0, payable - paid);
+      r.teachers.push({ teacher: t, lessons: lessons, revenue: revenue, payable: payable, paid: paid,
+        unpaid: unpaid, margin: revenue - payable, isSettled: unpaid === 0 });
+      r.payable += payable;
+    });
+    r.recognized = r.lessonIncome + r.material;
+    // 收款多於認列 → 新增預收;少於 → 消化先前的預收
+    r.deferredChange = r.collected - r.recognized;
+    r.net = r.recognized - r.payable;
+    return r;
+  }
+
+  // ---------- 文案(ReportTemplate) ----------
+  function salutation(st) {
+    if (!st.guardianTitle) return st.name + "的家長";
+    if (st.guardianTitle.indexOf(st.name) >= 0) return st.guardianTitle;
+    return st.name + st.guardianTitle;
+  }
+  function signature(teacherName, studio) {
+    if (studio && teacherName) return "— " + studio + " " + teacherName + " 老師";
+    if (studio) return "— " + studio;
+    if (teacherName) return "— " + teacherName + " 老師";
+    return "— 老師";
+  }
+  /** 課前提醒。刻意不含電話與其他學生姓名:一位學生一張,不做總表。 */
+  function reminderText(st, timeText, className, remaining, teacherName, studio) {
+    var what = className ? className : st.subject + "課";
+    var parts = [salutation(st) + "您好：提醒今天 " + timeText + " 有" + what + "，", "請準時上課。"];
+    if (remaining !== null && remaining !== undefined) {
+      if (remaining <= 0) parts.push("目前堂數已用完，方便的話今天一起處理續費。");
+      else if (remaining <= 2) parts.push("上完這堂後剩 " + (remaining - 1) + " 堂，快到期了再麻煩您安排續費。");
+      else parts.push("目前還有 " + remaining + " 堂。");
+    }
+    parts.push(signature(teacherName, studio));
+    return parts.join("");
+  }
+
+  function money(n) {
+    var s = "NT$" + Math.abs(n).toLocaleString("en-US");
+    return n < 0 ? "−" + s : s;   // 負數不印成 NT$-100
+  }
+
+  return {
+    sod: sod, addDays: addDays, toMin: toMin, fromMin: fromMin, atTime: atTime, monthKey: monthKey,
+    daysBetween: daysBetween, byId: byId,
+    usedLessons: usedLessons, remaining: remaining, isExpired: isExpired, cashDate: cashDate,
+    consumedAmount: consumedAmount, balance: balance, balanceText: balanceText, needsRenewal: needsRenewal,
+    pickPackage: pickPackage, payoutFor: payoutFor, rateText: rateText, teacherFor: teacherFor,
+    daySpecs: daySpecs, groupKey: groupKey, groupLessons: groupLessons, conflicts: conflicts,
+    recordAt: recordAt, newId: newId, reserveIds: reserveIds, attend: attend, mark: mark, undo: undo, pending: pending,
+    scheduleExtra: scheduleExtra, cancelExtra: cancelExtra,
+    reschedule: reschedule, cancelReschedule: cancelReschedule, movedAway: movedAway, activeSpecs: activeSpecs,
+    itemOf: itemOf, suggest: suggest, rescheduleClass: rescheduleClass, isMember: isMember,
+    expiring: expiring, teacherSchedule: teacherSchedule, receiptNumber: receiptNumber,
+    monthSummary: monthSummary, dayLoad: dayLoad, studentMonth: studentMonth, reportSummary: reportSummary,
+    salutation: salutation, signature: signature,
+    reminderText: reminderText, money: money
+  };
+})();
+if (typeof module !== "undefined") module.exports = R;
+
+// 畫面與互動。所有計算都呼叫 R(規則層),這裡只負責取資料與排版——
+// 跟 iOS 版「規則在 LedgerCore,App 只做映射」同一個原則。
+//
+// 每個畫面都對照 iOS 版的 SwiftUI 原始碼排:區塊順序、標題、說明文字、按鈕位置、
+// 長按與滑動動作。對應的 View 名稱寫在每段開頭,iOS 版改了畫面要同步這裡時從那裡找。
+(function () {
+  "use strict";
+
+  var NOW = new Date();
+  var T = R.sod(NOW);
+  var S, ui;
+  var WEEK = ["週日", "週一", "週二", "週三", "週四", "週五", "週六"];
+  var TRIAL_PCT = 50;   // 體驗價預設為單堂價的 50%(Entitlement.defaultTrialDiscountPercent)
+
+  // =====================================================================
+  // 種子資料(相對於今天產生,任何一天打開都有內容)
+  // =====================================================================
+  function seed() {
+    var dow = T.getDay();
+    function D(n) { return R.addDays(T, n); }
+    function wd(n) { return ((dow + n) % 7 + 7) % 7; }
+    function inMonth(n) { return R.addDays(T, -Math.min(n, T.getDate() - 1)); }   // 一定落在本月
+    function P(id, sid, total, paid, purchasedAt, extra) {
+      var p = { id: id, studentId: sid, total: total, paid: paid, expires: null, purchasedAt: purchasedAt,
+        receivedAt: null, declaredPaidAt: null, feeKind: "tuition", itemName: "", classId: null,
+        method: "cash", last5: "", refundedAt: null, refundedAmount: 0, receiptSignature: null, receiptSigner: "" };
+      for (var k in extra || {}) p[k] = extra[k];
+      return p;
+    }
+    function St(id, name, subject, price, title, phone, extra) {
+      var s = { id: id, name: name, subject: subject, price: price, guardianTitle: title, phone: phone,
+        note: "", statusNote: "", isTrial: false, trialPrice: 0, archivedAt: null };
+      for (var k in extra || {}) s[k] = extra[k];
+      return s;
+    }
+    var s = {
+      teachers: [
+        { id: "me", name: "我", isSelf: true },
+        { id: "chen", name: "陳老師", mode: "share", sharePct: 50 },
+        { id: "lin", name: "林老師", mode: "hourly", hourly: 500,
+          items: [{ id: "lin-vn", name: "小提琴", mode: "hourly", hourly: 600 }, { id: "lin-th", name: "樂理", mode: "hourly", hourly: 400 }] }
+      ],
+      students: [
+        St("an", "小安", "鋼琴", 800, "媽媽", "0912-345-678",
+          { statusNote: "拜爾 60 首。左手還需要放鬆,節奏穩定。", note: "週三由外婆接送" }),
+        St("kai", "阿凱", "小提琴", 900, "爸爸", "0933-222-111"),
+        St("you", "宥宥", "鋼琴", 600, "媽媽", "0955-666-777"),
+        St("yu", "家瑜", "鋼琴", 600, "媽媽", "0966-888-999"),
+        St("bo", "小柏", "鋼琴", 800, "媽媽", "0977-111-222"),
+        St("qing", "小晴", "鋼琴", 800, "媽媽", "0988-333-444", { isTrial: true, trialPrice: 400 }),
+        St("zhe", "阿哲", "鋼琴", 800, "爸爸", "0910-000-111", { archivedAt: D(-20) })
+      ],
+      classes: [{ id: "kids", name: "兒童鋼琴班", subject: "鋼琴", price: 600, teacherId: "chen",
+        members: [{ studentId: "you", joinedAt: D(-90), leftAt: null }, { studentId: "yu", joinedAt: D(-90), leftAt: null }] }],
+      slots: [
+        { id: "sl-an", dow: wd(0), start: "16:00", minutes: 60, studentId: "an", classId: null, teacherId: null },
+        { id: "sl-kids1", dow: wd(0), start: "17:00", minutes: 60, studentId: null, classId: "kids", teacherId: null },
+        { id: "sl-kai", dow: wd(0), start: "19:00", minutes: 60, studentId: "kai", classId: null, teacherId: "lin", teacherItemId: "lin-vn" },
+        { id: "sl-kids2", dow: wd(2), start: "17:00", minutes: 60, studentId: null, classId: "kids", teacherId: null },
+        { id: "sl-bo", dow: wd(-1), start: "18:00", minutes: 60, studentId: "bo", classId: null, teacherId: null },
+        { id: "sl-qing", dow: wd(1), start: "17:00", minutes: 60, studentId: "qing", classId: null, teacherId: null }
+      ],
+      packages: [
+        P("p-an", "an", 10, 8000, D(-40), { expires: D(45), method: "transfer", last5: "12345", declaredPaidAt: D(-41) }),
+        P("p-an-m", "an", 0, 500, inMonth(3), { feeKind: "material", itemName: "小奏鳴曲集" }),
+        P("p-kai", "kai", 10, 9000, D(-30), { expires: D(18), method: "transfer", last5: "54321" }),
+        P("p-you", "you", 8, 4800, D(-20), { classId: "kids", receivedAt: inMonth(5) }),
+        P("p-yu", "yu", 5, 3000, D(-50), { classId: "kids", method: "transfer", last5: "67890" }),
+        P("p-bo", "bo", 10, 8000, D(-70), { expires: D(-5) }),
+        P("p-zhe", "zhe", 8, 6400, D(-120))
+      ],
+      sessions: [], payments: []
+    };
+    for (var k = 0; k < 8; k++) {   // 阿哲:上完、結束上課的學生
+      R.attend(s, { studentId: "zhe", price: 800, classId: null, teacherId: null, slotId: null },
+        R.atTime(D(-100 + k * 7), "16:00"));
+    }
+    // 過去兩週的紀錄用同一套規則產生,堂數包的剩餘因此自然一致
+    var special = { "bo@-1": "skip", "an@-7": "leave", "you@-5": "teacherCancel",
+                    "yu@-5": "teacherCancel", "qing@-13": "leave" };
+    for (var i = 15; i >= 1; i--) {
+      var d = D(-i);
+      R.daySpecs(s, d).forEach(function (sp) {
+        var how = special[sp.studentId + "@-" + i], at = R.atTime(d, sp.start);
+        if (how === "skip") return;                 // 留一堂沒登記 → 待確認
+        if (how) R.mark(s, sp, at, how); else R.attend(s, sp, at);
+      });
+    }
+    return s;
+  }
+
+  // =====================================================================
+  // 小工具
+  // =====================================================================
+  function $(id) { return document.getElementById(id); }
+  function esc(x) {
+    return String(x === undefined || x === null ? "" : x).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  var money = R.money;
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function dateText(d) { return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日"; }
+  function dateTimeText(d) { return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + hm(d); }
+  function dayTitle(d) { return (d.getMonth() + 1) + "月" + d.getDate() + "日 " + WEEK[d.getDay()]; }
+  function hm(d) { return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+  function range(a, b) { return R.fromMin(a) + "–" + R.fromMin(b); }
+  function iso(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function fromIso(s) { if (!s) return null; var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function isToday(d) { return R.sod(d).getTime() === T.getTime(); }
+  function student(id) { return R.byId(S.students, id); }
+  function klass(id) { return R.byId(S.classes, id); }
+  function teacher(id) { return R.teacherFor(S, id); }
+  function sig() { return R.signature(ui.teacherName, ui.studio); }
+  function attention(b) { return b.net <= 2; }
+  function methodText(p) { return p.method === "transfer" ? "轉帳" + (p.last5 ? "(後五碼 " + p.last5 + ")" : "") : "現金"; }
+  function itemName(p, st) { return p.itemName || (p.feeKind === "material" ? "教材" : st.subject + "堂數包"); }
+
+  var toastTimer = null;
+  function toast(text) {
+    $("toastHost").innerHTML = '<div class="toast">' + esc(text) + "</div>";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { $("toastHost").innerHTML = ""; }, 2600);
+  }
+  function copy(text, selectEl) {
+    function fallback() {
+      if (selectEl) {
+        var r = document.createRange(); r.selectNodeContents(selectEl);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      }
+      toast("已選取文字,請手動複製");
+    }
+    try { navigator.clipboard.writeText(text).then(function () { toast("已複製,貼到 LINE 就好"); }, fallback); }
+    catch (e) { fallback(); }
+  }
+  /** 分享。手機瀏覽器會叫出系統分享(可以直接選 LINE),不支援時改成複製。
+   *  iOS 版分享的是卡片的圖片;網頁版分享文字。 */
+  function share(text, selectEl) {
+    if (navigator.share) {
+      navigator.share({ text: text }).then(function () {}, function (err) {
+        if (err && err.name === "AbortError") return;
+        copy(text, selectEl);
+      });
+    } else copy(text, selectEl);
+  }
+
+  // ---- 圖示(對應 iOS 版的 SF Symbols) ----
+  var ICON = {
+    bell: '<path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+    question: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4"/><path d="M12 17h.01"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    person3: '<circle cx="12" cy="8" r="2.8"/><path d="M7 19c0-2.8 2.2-4.8 5-4.8s5 2 5 4.8"/><circle cx="5.5" cy="9.5" r="2.1"/><path d="M2 18c0-2.1 1.4-3.6 3.5-3.6"/><circle cx="18.5" cy="9.5" r="2.1"/><path d="M22 18c0-2.1-1.4-3.6-3.5-3.6"/>',
+    personClock: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.3 2.7-5.6 6-5.6 1.2 0 2.3.3 3.2.8"/><circle cx="17.5" cy="16.5" r="4"/><path d="M17.5 14.5v2l1.4 1"/>',
+    archive: '<rect x="3" y="4" width="18" height="5" rx="1.2"/><path d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9"/><path d="M10 13h4"/>',
+    chev: '<path d="M9 6l6 6-6 6"/>',
+    share: '<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/>',
+    book: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/>',
+    sign: '<path d="M3 17c3-4 5-9 7-9 1.6 0-1 8 1 8 1.4 0 2.2-3 3.6-3 1.2 0 .8 2 2 2 .8 0 1.6-.6 2.4-1.4"/><path d="M3 21h18"/>',
+    phone: '<path d="M6.5 3.5l3 3-2 2.2a12 12 0 0 0 7.8 7.8l2.2-2 3 3-2.2 2.5A2 2 0 0 1 16.5 21 15 15 0 0 1 3 7.5a2 2 0 0 1 1-1.8z"/>',
+    cup: '<path d="M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v3M12 3v3"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/>',
+    seal: '<path d="M12 2.8l2.2 1.6 2.7-.1.9 2.5 2.2 1.6-.8 2.6.8 2.6-2.2 1.6-.9 2.5-2.7-.1L12 21.2l-2.2-1.6-2.7.1-.9-2.5-2.2-1.6.8-2.6-.8-2.6 2.2-1.6.9-2.5 2.7.1z"/><path d="M8.6 12.2l2.3 2.3 4.5-4.6"/>',
+    belBadge: '<path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/><circle cx="18" cy="6" r="2.4" fill="currentColor"/>',
+    personPlus: '<circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.3 2.7-5.6 6-5.6s6 2.3 6 5.6"/><path d="M19 8v6M16 11h6"/>',
+    warn: '<path d="M12 3.5L2.5 20h19z"/><path d="M12 10v4.5M12 17.2h.01"/>',
+    undo: '<path d="M9 7L4 12l5 5"/><path d="M4 12h10a5 5 0 0 1 0 10h-2"/>',
+    checklist: '<path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"/><path d="M11 6.5h9M11 12.5h9M11 18.5h9"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    drive: '<rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 16.5h.01M12 4v8M8.5 8.5L12 12l3.5-3.5"/>',
+    calplus: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v5.5M9.25 15.25h5.5"/>',
+    hand: '<path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-5-2.7L3 15.5a1.5 1.5 0 0 1 2.4-1.8L8 16"/>',
+    card: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9v6M17.5 9v6"/>',
+    chart: '<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h5"/>',
+    sparkle: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+    bubble: '<path d="M4 5.5h16a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1h-9l-4.5 3.5V17H4a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z"/><path d="M7.5 10h9M7.5 13h6"/>'
+  };
+  function icon(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + ICON[n] + "</svg>"; }
+  function iconBtn(n, label, act, data) {
+    return '<button type="button" class="glass icon-btn" aria-label="' + esc(label) + '" title="' + esc(label) +
+      '" data-act="' + act + '"' + (data || "") + ">" + icon(n) + "</button>";
+  }
+  function textBtn(label, act, data) {
+    return '<button type="button" class="glass text-btn" data-act="' + act + '"' + (data || "") + ">" + esc(label) + "</button>";
+  }
+
+  // ---- iOS 清單的積木 ----
+  /** 一個 Section:header(小字) + 卡片 + footer(小字說明)。 */
+  function group(header, inner, footer) {
+    return '<section class="grp">' + (header ? '<div class="grp-h">' + header + "</div>" : "") +
+      '<div class="card">' + inner + "</div>" + (footer ? '<p class="grp-f">' + footer + "</p>" : "") + "</section>";
+  }
+  /** LabeledContent:左標籤、右值。 */
+  function lc(label, value, opts) {
+    opts = opts || {};
+    return '<div class="row lc' + (opts.dim ? " dim" : "") + '"><span class="k">' + label +
+      (opts.note ? '<span class="note">' + opts.note + "</span>" : "") + '</span><span class="v ' + (opts.cls || "") + '">' +
+      value + "</span></div>";
+  }
+  function navRow(left, right, act, data) {
+    return '<button type="button" class="row link" data-act="' + act + '"' + (data || "") + '><span class="grow">' + left +
+      "</span>" + (right ? '<span class="trail">' + right + "</span>" : "") + '<span class="chev">' + icon("chev") + "</span></button>";
+  }
+  /** 清單裡的按鈕列(「新增堂數包」這種)。 */
+  function rowBtn(label, ic, act, data, cls) {
+    return '<button type="button" class="row tbtn ' + (cls || "") + '" data-act="' + act + '"' + (data || "") + ">" +
+      (ic ? icon(ic) : "") + "<span>" + label + "</span></button>";
+  }
+  /** 可以左右滑動叫出動作的列。lead = 右滑出現(左側),trail = 左滑出現(右側)。 */
+  function swipeRow(body, lead, trail) {
+    return '<div class="swipe">' + (lead ? '<div class="sw-act lead">' + lead + "</div>" : "") +
+      (trail ? '<div class="sw-act trail">' + trail + "</div>" : "") + '<div class="sw-body">' + body + "</div></div>";
+  }
+  function swBtn(label, cls, act, data) {
+    return '<button type="button" class="sw-btn ' + cls + '" data-act="' + act + '"' + (data || "") + ">" + label + "</button>";
+  }
+  function unavailable(ic, title, desc) {
+    return '<div class="unavail">' + icon(ic) + "<b>" + esc(title) + "</b><span>" + desc + "</span></div>";
+  }
+  function seg(items, value, act, extra) {
+    return '<div class="seg" role="group">' + items.map(function (it) {
+      return '<button type="button" data-act="' + act + '" data-v="' + it[0] + '"' + (extra || "") +
+        ' aria-pressed="' + (String(it[0]) === String(value)) + '">' + esc(it[1]) + "</button>";
+    }).join("") + "</div>";
+  }
+
+  // =====================================================================
+  // 導覽
+  // =====================================================================
+  function newUi() {
+    return { tab: "today",
+      stack: { today: [{ v: "today" }], students: [{ v: "students" }], ledger: [{ v: "ledger" }], settings: [{ v: "settings" }] },
+      mode: "today", calMonth: new Date(T.getFullYear(), T.getMonth(), 1), calDay: T,
+      teacherName: (ui && ui.teacherName !== undefined) ? ui.teacherName : "", studio: (ui && ui.studio) || "" };
+  }
+  function cur() { var s = ui.stack[ui.tab]; return s[s.length - 1]; }
+  function push(v, arg) { ui.stack[ui.tab].push({ v: v, arg: arg }); render(true); }
+  function back() { if (ui.stack[ui.tab].length > 1) ui.stack[ui.tab].pop(); render(true); }
+
+  // =====================================================================
+  // 今日課(TodayView、DayLessonsList、MonthCalendarView)
+  // =====================================================================
+  function vToday() {
+    return {
+      title: null,
+      left: iconBtn("checklist", "待確認", "pending") + iconBtn("question", "功能教學", "guide"),
+      center: seg([["today", "今日"], ["month", "月曆"]], ui.mode, "mode"),
+      right: iconBtn("bell", "今日提醒", "reminders") + iconBtn("calplus", "補課或加課", "extra"),
+      html: ui.mode === "month" ? monthView()
+        : group("", '<div class="row lc"><span class="k b">' + dateText(T) + '</span><span class="v b accent">' +
+            WEEK[T.getDay()] + "</span></div>") + dayLessons(T)
+    };
+  }
+
+  function monthView() {
+    var m = ui.calMonth, first = new Date(m.getFullYear(), m.getMonth(), 1);
+    var days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+    var h = '<div class="cal-head"><button type="button" class="plain-icon" data-act="calmove" data-v="-1" aria-label="上個月">‹</button>' +
+      "<b>" + m.getFullYear() + "年" + (m.getMonth() + 1) + "月</b>" +
+      '<button type="button" class="plain-icon" data-act="calmove" data-v="1" aria-label="下個月">›</button></div>' +
+      '<div class="cal-grid">' + ["日", "一", "二", "三", "四", "五", "六"].map(function (w) {
+        return '<span class="cal-w">' + w + "</span>"; }).join("");
+    for (var b = 0; b < first.getDay(); b++) h += "<span></span>";
+    for (var d = 1; d <= days; d++) {
+      var day = new Date(m.getFullYear(), m.getMonth(), d), load = R.dayLoad(S, day);
+      var sel = R.sod(ui.calDay).getTime() === day.getTime();
+      h += '<button type="button" class="cal-cell" data-act="calday" data-day="' + iso(day) + '" aria-label="' + d +
+        (load.total ? " 日," + load.total + " 堂,待處理 " + load.pending + " 堂" : " 日,沒有課") + '">' +
+        '<span class="cal-d' + (sel ? " sel" : isToday(day) ? " today" : "") + '">' + d + "</span>" +
+        (load.total ? '<span class="cal-badge' + (load.pending ? " on" : "") + '">' + load.total + "</span>"
+                    : '<span class="cal-badge empty"></span>') + "</button>";
+    }
+    h += "</div>";
+    return group("", '<div class="cal">' + h + "</div>", '<span class="cal-foot-row"><b class="cal-foot">' + dayTitle(ui.calDay) +
+      '</b><button type="button" class="hdr-btn" data-act="extra" data-day="' + iso(ui.calDay) + '">＋ 這天加課</button></span>') +
+      dayLessons(ui.calDay);
+  }
+
+  function dayLessons(day) {
+    var specs = R.daySpecs(S, day), allows = R.sod(day) <= T;
+    if (!specs.length) return unavailable("cup", "這天沒有排課", "到「學生」頁為學生設定每週時段");
+    var h = "";
+    var cf = R.conflicts(specs.filter(function (sp) { return !R.movedAway(S, sp, day); }));
+    if (cf.length) {
+      h += group('<span class="warn-h">' + icon("warn") + "排課衝突</span>", cf.map(function (c) {
+        var t = c.kind === "student" ? esc(c.name) + " 同時被排了兩堂,簽到會扣兩堂"
+          : (c.teacherId ? "同一位老師被排了兩堂,時間重疊" : "你同時有兩堂課,時間重疊");
+        var a = range(c.first.startMin, c.first.endMin), b = range(c.second.startMin, c.second.endMin);
+        var detail = a === b ? a + " " + esc(c.first.label) + "、" + esc(c.second.label)
+          : a + " " + esc(c.first.label) + "　" + b + " " + esc(c.second.label);
+        return '<div class="row stack"><b class="sm-b">' + t + '</b><span class="cap">' + detail + "</span></div>";
+      }).join(""));
+    }
+    R.groupLessons(specs).forEach(function (g) {
+      var header = "<span>" + R.fromMin(g.startMin) +
+        (g.classId ? ' <span class="accent">· ' + esc(g.className) + "</span>" : "") +
+        (g.entries.length > 1 ? " · " + g.entries.length + " 位一起上" : "") + "</span>" +
+        (g.entries.length > 1 && allows ? '<button type="button" class="hdr-btn" data-act="attendAll" data-day="' + iso(day) +
+          '" data-key="' + esc(g.key) + '">全部簽到</button>' : "");
+      h += group(header, g.entries.map(function (sp) { return lessonRow(day, sp, allows); }).join(""));
+    });
+    return h;
+  }
+
+  /** 一堂課。右邊只有一顆按鈕:沒上 → 簽到;已上 → 回報卡。請假與老師取消在長按選單裡。 */
+  function lessonRow(day, sp, allows) {
+    var st = student(sp.studentId), at = R.atTime(day, sp.start), rec = R.recordAt(S, sp.studentId, at);
+    var b = R.balance(S, sp.studentId, NOW);
+    // 「預定」(排好的臨時課)跟沒登記一樣:還要簽到或請假
+    var open = !rec || rec.status === "planned";
+    var moved = rec && rec.status === "rescheduled";
+    var status = !open ? (rec.status === "attended" ? (rec.noShow ? "缺席(扣堂)" : rec.kind === "trial" ? "試上 ✓" : "已上課 ✓")
+      : moved ? movedText(rec) : rec.status === "leave" ? "請假" : "老師取消") : (allows ? "" : "預定");
+    var data = ' data-day="' + iso(day) + '" data-slot="' + sp.slotId + '" data-sid="' + sp.studentId + '"';
+    // 缺席沒有回報卡可傳(卡上寫的是「今天上課了」)
+    var right = rec && (rec.noShow || moved) ? ""
+      : rec && rec.status === "attended"
+      ? '<button type="button" class="bordered sm" data-act="card" data-sess="' + rec.id + '">回報卡</button>'
+      : (open && allows ? '<button type="button" class="sm" data-act="attend"' + data + ">簽到</button>" : "");
+    // 體驗生還沒買包,堂數必然是 0——紅字「剩 0 堂」會讓人以為該催續費
+    var line = st.isTrial ? "體驗課試上中" : R.balanceText(b), warn = !st.isTrial && attention(b);
+    var absent = rec && (rec.status === "leave" || rec.status === "teacherCancel");
+    // 長按:沒登記 → 請假/取消;請假後 → 安排補課;臨時課還沒上 → 刪除
+    var lp = (open && allows) || (absent && !sp.extraId) || (sp.extraId && rec && rec.status !== "attended") || (rec && rec.noShow)
+      || moved || (!sp.extraId && !sp.classId && !(rec && rec.status === "attended"));
+    var badge = sp.extraId && rec ? ' <span class="cap-pill">' + extraLabel(rec) + "</span>" : "";
+    return '<div class="row lesson"' + (lp ? ' data-lp="1"' + data : "") + '><div class="grow">' +
+      '<div class="nm hl">' + esc(st.name) + badge + '</div><div class="sub' + (warn ? " red" : "") + '">' +
+      range(sp.startMin, sp.endMin) + " · " + line + "</div>" +
+      (status ? '<div class="cap">' + status + "</div>" : "") + "</div>" + right + "</div>";
+  }
+
+  /** 「補課」「加課」,算在班上的再加班名(DayLessonsList.extraLabel) */
+  /** 原本那一堂調到哪裡去了 */
+  function movedText(rec) {
+    var to = rec.linkId ? R.byId(S.sessions, rec.linkId) : null;
+    return to ? "已調到 " + (to.at.getMonth() + 1) + "月" + to.at.getDate() + "日 " + hm(to.at) : "已調課";
+  }
+  function extraLabel(rec) {
+    if (rec.linkId) { var mc = rec.classId ? R.byId(S.classes, rec.classId) : null; return esc(mc ? "調課 · " + mc.name : "調課"); }
+    var k = rec.kind === "makeup" ? "補課" : rec.kind === "trial" ? "臨時體驗課" : "加課";
+    var c = rec.classId ? R.byId(S.classes, rec.classId) : null;
+    return esc(c ? k + " · " + c.name : k);
+  }
+
+  function findSpec(dayIso, slotId, sid) {
+    var day = fromIso(dayIso);
+    var list = R.daySpecs(S, day).filter(function (s) { return s.slotId === slotId && s.studentId === sid; });
+    return list.length ? { day: day, spec: list[0], at: R.atTime(day, list[0].start) } : null;
+  }
+
+  // =====================================================================
+  // 學生(StudentsView、StudentDetailView)
+  // =====================================================================
+  function active() { return S.students.filter(function (s) { return !s.archivedAt; }); }
+  function trialPill() { return ' <span class="cap-pill">體驗中</span>'; }
+
+  function vStudents() {
+    var list = active().slice().sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+    return {
+      title: "學生",
+      right: iconBtn("person3", "團班", "push", ' data-v="classes"') +
+        iconBtn("personClock", "授課老師", "push", ' data-v="teachers"') +
+        iconBtn("archive", "教過的學生", "push", ' data-v="archived"') +
+        iconBtn("plus", "新增", "form", ' data-v="addStudent"'),
+      html: list.length ? group("", list.map(function (st) {
+        var b = R.balance(S, st.id, NOW);
+        return navRow('<span class="nm">' + esc(st.name) + (st.isTrial ? trialPill() : "") + "</span>",
+          '<span class="' + (attention(b) && !st.isTrial ? "red" : "dim") + '">' + (st.isTrial ? "—" : R.balanceText(b)) + "</span>",
+          "push", ' data-v="student" data-arg="' + st.id + '"');
+      }).join("")) : unavailable("person3", "還沒有學生", "按右上角的 + 新增第一位學生。想先看看怎麼用,可以載入示範資料。") +
+        (isEmptyLedger() ? group("", rowBtn("載入示範資料", "sparkle", "demoLoad")) : "")
+    };
+  }
+
+  /** 帳本是空的(教過的學生也算資料)才能載入示範資料 */
+  function isEmptyLedger() { return !S.students.length && !S.classes.length; }
+
+  function myClasses(sid) {
+    return S.classes.filter(function (c) {
+      return !c.archivedAt && c.members.some(function (m) { return m.studentId === sid && !m.leftAt; });
+    });
+  }
+
+  function vStudent(sid) {
+    var st = student(sid), b = R.balance(S, sid, NOW), h = "";
+    h += group("餘額", lc("可用堂數", String(b.spendable)) +
+      (b.owed > 0 ? lc("欠堂", String(b.owed), { cls: "red" }) : "") +
+      (b.forfeited > 0 ? lc("已過期作廢", String(b.forfeited)) : ""));
+
+    // 堂數包提到前面:這是「堂數帳本」最常看也最常改的東西
+    var pk = S.packages.filter(function (p) { return p.studentId === sid; });
+    h += group("收費紀錄", pk.map(function (p) {
+      var line, sub;
+      if (p.feeKind === "material") {
+        line = "教材 · " + money(p.paid);
+        sub = '<span class="cap">' + esc(itemName(p, st)) + " · " + dateText(R.cashDate(p)) + "</span>";
+      } else {
+        line = p.total + " 堂 · " + money(p.paid) + " · 剩 " + R.remaining(S, p);
+        sub = p.refundedAt ? '<span class="cap orange">已退費 ' + money(p.refundedAmount) + " · " + dateText(p.refundedAt) + "</span>"
+          : p.expires ? '<span class="cap' + (R.isExpired(p, NOW) ? " red" : "") + '">' + (R.isExpired(p, NOW) ? "已過期 · " : "效期至 ") +
+            dateText(p.expires) + "</span>" : "";
+      }
+      var body = navRow('<span class="nm">' + line + "</span>" + sub,
+        p.receiptSignature ? '<span class="accent">' + icon("sign") + "</span>" : "", "form", ' data-v="editPackage" data-arg="' + p.id + '"');
+      return swipeRow(body, swBtn("收據", "teal", "receipt", ' data-pkg="' + p.id + '"'), "");
+    }).join("") + rowBtn("新增堂數包", "plus", "form", ' data-v="addPackage" data-arg="' + sid + '"') +
+      rowBtn("新增教材費", "book", "form", ' data-v="addMaterial" data-arg="' + sid + '"'));
+
+    var joined = myClasses(sid);
+    if (joined.length) {
+      h += group("所屬團班", joined.map(function (c) {
+        return lc(esc(c.name), "單堂 " + money(c.price), { cls: "dimv" });
+      }).join(""), "團班課用班級單價認列,不用上面的個別單堂價格。");
+    }
+    if (st.isTrial) {
+      h += group("", lc("狀態", "體驗中") + lc("體驗價", money(st.trialPrice)) +
+        rowBtn("轉為正式學生", "personPlus", "convertTrial", ' data-arg="' + sid + '"'),
+        "體驗中的課以體驗價計費且不扣堂數包。決定報名後轉為正式。");
+    }
+    h += group("學生狀況", st.statusNote ? '<div class="row"><span class="pre">' + esc(st.statusNote) + "</span></div>"
+      : '<div class="row dim">尚未填寫</div>');
+
+    var contact = "";
+    if (!st.guardianTitle && !st.phone && !st.note) contact += '<div class="row dim">尚未填寫</div>';
+    else {
+      if (st.guardianTitle) contact += lc("稱謂", esc(st.guardianTitle));
+      if (st.phone) contact += '<div class="row lc"><span class="k">電話</span><a class="v accent tel" href="tel:' +
+        esc(st.phone.replace(/[^\d+]/g, "")) + '">' + esc(st.phone) + icon("phone") + "</a></div>";
+      if (st.note) contact += '<div class="row stack"><span class="cap">聯絡備註</span><span>' + esc(st.note) + "</span></div>";
+    }
+    contact += lc("回報開頭", esc(R.salutation(st)) + "您好", { dim: true });
+    h += group("常用聯絡人", contact);
+
+    h += group("基本資料", lc("科目", esc(st.subject)) + lc("單堂價格", money(st.price)));
+
+    var slots = S.slots.filter(function (s) { return s.studentId === sid; })
+      .sort(function (a, c) { return (a.dow - c.dow) || (R.toMin(a.start) - R.toMin(c.start)); });
+    h += group("每週時段", slots.length ? slots.map(function (s) {
+      var a = R.toMin(s.start), t = s.teacherId ? teacher(s.teacherId) : null;
+      return lc(WEEK[s.dow], range(a, a + s.minutes) + (t ? " · " + esc(t.name) : "")); }).join("")
+      : '<div class="row dim">尚未設定</div>');
+
+    var ss = S.sessions.filter(function (s) { return s.studentId === sid; }).sort(function (a, c) { return c.at - a.at; });
+    h += group("上課紀錄", ss.length ? ss.map(function (s) {
+      var label = s.status === "attended" ? (s.noShow ? (s.packageId ? "缺席(扣堂)" : "缺席(欠堂)") : s.kind === "trial" ? "試上" : s.kind === "makeup" ? "補課 ✓"
+          : (s.packageId ? "已上課 ✓" : "已上課(欠堂)"))
+        : s.status === "planned" ? (s.at > NOW ? (s.kind === "makeup" ? "預定補課" : "預定") : "未上")
+        : s.status === "rescheduled" ? "調課(改到別天)" : s.status === "leave" ? "請假" : "老師取消";
+      var body = '<div class="row"><span class="grow">' + dateTimeText(s.at) + "</span>" +
+        (s.signature ? '<span class="accent">' + icon("sign") + "</span>" : "") +
+        '<span class="cap' + (s.status === "attended" ? " strong" : "") + '">' + label + "</span></div>";
+      return s.status === "attended" ? swipeRow(body, "", swBtn("撤銷", "orange", "undo", ' data-sess="' + s.id + '"')) : body;
+    }).join("") : '<div class="row dim">還沒有紀錄</div>');
+
+    h += group("", rowBtn("結束上課(移至教過的學生)", "archive", "endTeaching", ' data-arg="' + sid + '"', "coral"),
+      "學生會從名冊與今日頁移到「教過的學生」,堂數包與上課紀錄全部保留,報表仍會計入。真正的刪除只能在「教過的學生」裡執行。");
+    return { title: st.name, right: textBtn("編輯", "form", ' data-v="editStudent" data-arg="' + sid + '"'), html: h };
+  }
+
+  // 教過的學生(PastStudentsView):依「最後上課年份」分組——老師的記憶錨點是教學發生的時間
+  function vArchived() {
+    var list = S.students.filter(function (s) { return s.archivedAt; });
+    if (!list.length) return { title: "教過的學生", html: unavailable("archive", "還沒有教過的學生", "在學生詳情頁選「結束上課」,學生會移到這裡") };
+    var groups = {};
+    list.forEach(function (st) {
+      var att = S.sessions.filter(function (s) { return s.studentId === st.id && s.status === "attended"; });
+      var last = att.reduce(function (a, s) { return !a || s.at > a ? s.at : a; }, null);
+      var y = last ? last.getFullYear() : 0;
+      (groups[y] = groups[y] || []).push({ st: st, n: att.length, last: last,
+        collected: S.packages.filter(function (p) { return p.studentId === st.id; }).reduce(function (a, p) { return a + p.paid; }, 0) });
+    });
+    var h = Object.keys(groups).sort(function (a, b) { return b - a; }).map(function (y) {
+      return group((+y ? y + " 年" : "年份不明") + " · " + groups[y].length + " 位", groups[y].map(function (x) {
+        var body = '<div class="row stack"><span class="nm hl">' + esc(x.st.name) + '</span><span class="cap">上過 ' + x.n +
+          " 堂 · 累計收款 " + money(x.collected) + '</span><span class="cap">' +
+          (x.last ? "最後上課 " + dateText(x.last) : "從未上課 · 結束於 " + dateText(x.st.archivedAt)) + "</span></div>";
+        return swipeRow(body, "", swBtn("永久刪除", "coral", "deleteStudent", ' data-arg="' + x.st.id + '"') +
+          swBtn("恢復", "blue", "restore", ' data-arg="' + x.st.id + '"'));
+      }).join(""));
+    }).join("");
+    return { title: "教過的學生", html: h };
+  }
+
+  // =====================================================================
+  // 團班(ClassesView)與授課老師(TeachersView)
+  // =====================================================================
+  function classSlots(cid) {
+    return S.slots.filter(function (s) { return s.classId === cid; })
+      .sort(function (a, b) { return (a.dow - b.dow) || (R.toMin(a.start) - R.toMin(b.start)); });
+  }
+  function vClasses() {
+    var list = S.classes.filter(function (c) { return !c.archivedAt; });
+    var rows = list.map(function (c) {
+      var time = classSlots(c.id).map(function (s) { return WEEK[s.dow] + " " + s.start; }).join("、");
+      var n = c.members.filter(function (m) { return !m.leftAt; }).length;
+      return navRow('<span class="nm hl">' + esc(c.name) + '</span><span class="cap">' + (time || "尚未排時段") + " · " + n +
+        " 位 · 單堂 " + money(c.price) + "</span>", "", "push", ' data-v="class" data-arg="' + c.id + '"');
+    }).join("");
+    var h = list.length ? "" : unavailable("person3", "還沒有團班", "同一個時段多位學生一起上課時,建一個班比逐一設定時段好管理——價格也統一跟著班走");
+    return { title: "團班", right: iconBtn("archive", "教過的團班", "push", ' data-v="pastClasses"'),
+      html: h + group("", rows + rowBtn("新增團班", "plus", "form", ' data-v="addClass"')) };
+  }
+
+  function vClass(cid) {
+    var c = klass(cid), t = teacher(c.teacherId);
+    var h = group("班級資料", lc("科目", esc(c.subject || "—")) + lc("單堂價格", money(c.price)) +
+      lc("授課老師", esc(t.isSelf ? "我自己" : t.name)) + (t.isSelf ? "" : lc("拆帳", esc(R.rateText(t)))),
+      "這一班每位學生每堂都用這個價認列,與學生自己的個別單價無關。改價只影響之後的課——已上過的課保留當時的價格。");
+    var sl = classSlots(cid);
+    h += group("每週時段", sl.length ? sl.map(function (s) {
+      var a = R.toMin(s.start); return '<div class="row">' + WEEK[s.dow] + " " + range(a, a + s.minutes) + "</div>"; }).join("")
+      : '<div class="row dim">尚未排時段</div>', "要改時間、加一個時段或刪掉,按右上角「編輯」。");
+    var members = c.members.slice().sort(function (a, b) { return student(a.studentId).name < student(b.studentId).name ? -1 : 1; });
+    h += group("成員", members.map(function (m) {
+      var st = student(m.studentId);
+      var body = '<div class="row stack"><span class="nm' + (m.leftAt ? " dim" : "") + '">' + esc(st.name) + '</span><span class="cap">' +
+        (m.leftAt ? "已退班 · " + dateText(m.leftAt) : "加入 " + dateText(m.joinedAt)) + "</span></div>";
+      return swipeRow(body, "", m.leftAt ? swBtn("回班", "blue", "rejoin", ' data-arg="' + cid + '" data-sid="' + st.id + '"')
+        : swBtn("退班", "orange", "leaveClass", ' data-arg="' + cid + '" data-sid="' + st.id + '"'));
+    }).join("") + rowBtn("加入學生", "personPlus", "form", ' data-v="addMember" data-arg="' + cid + '"'),
+      "退班不會刪除任何資料——退班前上掉的課與收款都留著,只是從那天之後不再排課。");
+    h += group("", rowBtn("結束這個團班", "archive", "endClass", ' data-arg="' + cid + '"', "coral"),
+      "班會從團班列表與今日頁移到「教過的團班」,時段、成員名單、上課紀錄與收款全部保留,之後可以恢復。真正的刪除只能在「教過的團班」裡執行。");
+    return { title: c.name, right: textBtn("編輯", "form", ' data-v="editClass" data-arg="' + cid + '"'), html: h };
+  }
+
+  // 教過的團班(PastClassesView):與教過的學生同一套兩階段刪除的第二站
+  function classAttended(cid) {
+    return S.sessions.filter(function (x) { return x.classId === cid && x.status === "attended"; });
+  }
+  function vPastClasses() {
+    var list = S.classes.filter(function (c) { return c.archivedAt; })
+      .sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+    if (!list.length) return { title: "教過的團班", html: unavailable("archive", "還沒有教過的團班", "在團班裡按「結束這個團班」,班會移到這裡") };
+    return { title: "教過的團班", html: group("", list.map(function (c) {
+      var done = classAttended(c.id);
+      var last = done.reduce(function (a, x) { return !a || x.at > a ? x.at : a; }, null);
+      var body = '<div class="row stack"><span class="nm hl">' + esc(c.name) + ' <span class="cap-inline">' + esc(c.subject) +
+        '</span></span><span class="cap">上過 ' + done.length + " 人次 · " + c.members.length + " 位學生待過 · 單堂 " + money(c.price) +
+        '</span><span class="cap">' + (last ? "最後上課 " + dateText(last) : "從未上課 · 結束於 " + dateText(c.archivedAt)) + "</span></div>";
+      return swipeRow(body, "", swBtn("永久刪除", "coral", "deleteClass", ' data-arg="' + c.id + '"') +
+        swBtn("恢復", "blue", "restoreClass", ' data-arg="' + c.id + '"'));
+    }).join("")) };
+  }
+
+  function vTeachers() {
+    var rows = S.teachers.map(function (t) {
+      var body = '<div class="row stack"><span class="nm">' + esc(t.isSelf ? "我自己" : t.name) +
+        (t.isSelf ? ' <span class="cap-pill blue">我</span>' : "") + '</span><span class="cap">' + (t.items && t.items.length
+          ? t.items.map(function (it) { return esc(it.name + " " + R.rateText(it)); }).join("<br>")
+          : esc(R.rateText(t))) + "</span></div>";
+      return swipeRow(body, "", swBtn("課表", "blue", "tcard", ' data-tid="' + t.id + '"'));
+    }).join("");
+    return { title: "授課老師", html: group("", rows + rowBtn("新增老師", "plus", "form", ' data-v="addTeacher"'),
+      "只有實際上到的課才產生應付——請假與老師取消都不算,與「沒上課就沒認列收入」對稱。<br>左滑可以叫出課表,做成圖卡傳給老師——他不裝 App,課表就用這個方式給他。") };
+  }
+
+  // =====================================================================
+  // 對帳(ReconcileView)
+  // =====================================================================
+  function vLedger() {
+    var m = R.monthSummary(S, NOW), label = NOW.getFullYear() + "年" + (NOW.getMonth() + 1) + "月";
+    var h = group(label + " 總計",
+      lc("收款", money(m.collected), { note: "這個月買包的金額" }) +
+      lc("認列收入", money(m.recognized), { note: "這個月上掉的課,真正賺到的" }) +
+      (m.deferredChange ? lc(m.deferredChange > 0 ? "新增預收" : "消化預收", money(Math.abs(m.deferredChange)), { dim: true }) : "") +
+      lc("上課", m.attended + " 堂 · " + m.studentsTaught + " 位學生") +
+      (m.trials ? lc("其中試上", m.trials + " 堂 · " + money(m.trialRevenue)) : "") +
+      (m.material ? lc("其中教材費", money(m.material)) : "") +
+      (m.leaves || m.cancels ? lc("請假 / 老師取消", m.leaves + " / " + m.cancels, { dim: true }) : ""),
+      m.deferredChange > 0 ? "收款多於認列,差額是預收——那是還沒教的課,不是這個月的獲利。"
+        : "含已封存學生的收款。認列收入用每堂課當時的單價計算。");
+
+    if (m.teachers.length) {
+      h += group("應付外聘老師", m.teachers.map(function (s) {
+        return '<div class="row stack"><span class="split"><span class="nm">' + esc(s.teacher.name) + "</span>" +
+          (s.isSettled ? '<span class="green cap">' + icon("check") + "已付清</span>" : '<span class="orange b">' + money(s.unpaid) + "</span>") +
+          '</span><span class="cap">' + s.lessons + " 堂 · 帶進 " + money(s.revenue) + ' · 價差 <span class="' +
+          (s.margin < 0 ? "red" : "") + '">' + money(s.margin) + "</span></span>" +
+          (s.paid ? '<span class="cap">應付 ' + money(s.payable) + " · 已付 " + money(s.paid) + "</span>" : "") +
+          payButtons(s) + "</div>";
+      }).join("") + '<div class="row lc"><span class="k b">本月淨收入</span><span class="v b' + (m.net < 0 ? " red" : "") + '">' +
+        money(m.net) + "</span></div>",
+        "認列收入是全額(與收據對得起來),外聘成本另外列。淨收入 = 認列收入 − 應付。只有實際上到的課才算。");
+    }
+
+    var ex = R.expiring(S, NOW);
+    if (ex.length) {
+      h += group("堂數包即將到期", ex.map(function (e) {
+        var st = student(e.pkg.studentId);
+        var badge = e.forfeited ? (e.daysLeft === 0 ? "已過期" : "過期 " + (-e.daysLeft) + " 天")
+          : (e.daysLeft === 0 ? "今天到期" : "剩 " + e.daysLeft + " 天");
+        return navRow('<span class="nm">' + esc(st.name) + '</span><span class="cap">剩 ' + e.remaining + " 堂 · " + money(e.deferred) +
+          " · 效期至 " + dateText(e.pkg.expires) + "</span>",
+          '<span class="b ' + (e.forfeited ? "red" : "orange") + '">' + badge + "</span>", "openStudent", ' data-arg="' + st.id + '"');
+      }).join(""), "時間過了這些課就作廢。延期、續購或退費都可以,但總得有個了結。");
+    }
+
+    var ren = active().filter(function (st) { return R.needsRenewal(S, st, NOW); });
+    h += group("需要提醒續費", ren.length ? ren.map(function (st) {
+      return lc(esc(st.name), R.balanceText(R.balance(S, st.id, NOW)), { cls: "red" });
+    }).join("") : '<div class="row dim">目前沒有</div>');
+
+    h += group("本月", active().map(function (st) {
+      var x = R.studentMonth(S, st.id, NOW);
+      return '<div class="row stack"><span class="nm hl">' + esc(st.name) + '</span><span class="cap">上課 ' + x.attended +
+        "(含補課 " + x.makeups + (x.noShows ? "、缺席 " + x.noShows : "") + ")· 請假 " + x.leaves + " · 消耗 " + money(x.consumed) + "</span></div>";
+    }).join(""));
+    return { title: "對帳", right: iconBtn("share", "匯出報表", "summary"), html: h };
+  }
+
+  // =====================================================================
+  // 設定(SettingsView)
+  // =====================================================================
+  /** 對帳頁外聘老師那一列的按鈕:還沒付清有「標記已付」,付過有「取消已付」(App 1.0.1) */
+  function payButtons(s) {
+    var b = (s.isSettled ? "" : '<button type="button" class="bordered xs" data-act="pay" data-tid="' + s.teacher.id + '">標記已付 ' +
+      money(s.unpaid) + "</button> ") +
+      (s.paid ? '<button type="button" class="bordered xs" data-act="unpay" data-tid="' + s.teacher.id + '">取消已付</button>' : "");
+    return b ? "<span>" + b + "</span>" : "";
+  }
+  function vSettings() {
+    var theme = document.documentElement.getAttribute("data-theme") || "system";
+    var h = group("老師",
+      '<div class="row frow"><input id="setName" data-input="teacherName" value="' + esc(ui.teacherName) +
+      '" placeholder="姓氏或稱呼(例：王)" maxlength="12" aria-label="姓氏或稱呼"></div>' +
+      '<div class="row frow"><input id="setStudio" data-input="studio" value="' + esc(ui.studio) +
+      '" placeholder="教室名稱(選填)" maxlength="20" aria-label="教室名稱"></div>' +
+      '<div class="row lc dim"><span class="k">回報署名</span><span class="v" id="sigPreview">' + esc(sig()) + "</span></div>");
+    h += group("完整版", lc("狀態", "完整版(示範版全部開放)"),
+      "App 的免費版可以管理 5 位學生、1 個團班。升級完整版(季訂、年訂或買斷)後學生與團班無上限,還有外聘師資與拆帳、匯出 Excel 報表。價格以 App Store 為準。");
+    h += group("AI 課後回報", lc("目前引擎", "範本模式(網頁示範)"),
+      "iOS App 在支援 Apple Intelligence 的 iPhone 上,可以按麥克風說今天的重點,由手機上的 AI 整理成給家長的話;語音與 AI 都不離開手機。網頁示範版只有範本模式。");
+    h += group("資料", rowBtn("備份到「檔案」", "drive", "backup") + rowBtn("從備份還原", "undo", "restorePick") +
+      lc("最近一次備份", ui.lastBackupAt ? dateText(ui.lastBackupAt) + " " + hm(ui.lastBackupAt) : "還沒有備份過") +
+      (isEmptyLedger() ? rowBtn("載入示範資料", "sparkle", "demoLoad")
+        : rowBtn("清除示範資料", "undo", "demoClear", "", "red")) +
+      '<input type="file" id="restoreFile" accept=".json,application/json" hidden>',
+      "資料只存在這支手機裡。備份是一個檔案,存到你選的地方,不經過任何伺服器。網頁示範版會下載一個檔案,只能還原到示範版。");
+    h += group("關於", rowBtn("功能教學", "question", "guide") + lc("版本", "網頁示範版") +
+      '<a class="row link" href="../privacy.html" target="_blank" rel="noopener"><span class="grow">隱私權政策</span><span class="chev">' + icon("chev") + "</span></a>");
+    h += group("網頁示範版", '<div class="row">' + seg([["system", "跟隨系統"], ["light", "淺色"], ["dark", "深色"]], theme, "theme") +
+      "</div>" + rowBtn("重設示範資料", "undo", "reset"),
+      "這一區只有網頁示範版有。App 在設定頁可以選淺色、自動(跟隨手機)或深色,預設淺色;分享出去的卡片一律是白紙。");
+    return { title: "設定", html: h };
+  }
+
+  // =====================================================================
+  // 繪製
+  // =====================================================================
+  var VIEWS = { today: vToday, students: vStudents, student: vStudent, archived: vArchived, classes: vClasses,
+    "class": vClass, pastClasses: vPastClasses, teachers: vTeachers, ledger: vLedger, settings: vSettings };
+  var BACK_TITLE = { students: "學生", classes: "團班", teachers: "授課老師", archived: "教過的學生", pastClasses: "教過的團班" };
+
+  function render(scrollTop) {
+    var stack = ui.stack[ui.tab], c = cur(), view = VIEWS[c.v](c.arg);
+    var prev = stack.length > 1 ? stack[stack.length - 2] : null;
+    var prevTitle = prev ? (BACK_TITLE[prev.v] || (prev.v === "student" ? student(prev.arg).name
+      : prev.v === "class" ? klass(prev.arg).name : "返回")) : "";
+    $("navLeft").innerHTML = prev ? '<button type="button" class="glass back-btn" data-act="back" aria-label="返回' +
+      esc(prevTitle) + '">‹ ' + esc(prevTitle) + "</button>" : (view.left || "");
+    $("navCenter").innerHTML = view.center || "";
+    $("navRight").innerHTML = view.right || "";
+    var scr = $("screen"), y = scr.scrollTop;
+    scr.innerHTML = (view.title ? '<h2 class="large-title">' + esc(view.title) + "</h2>" : "") + view.html;
+    scr.scrollTop = scrollTop ? 0 : y;
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function (b) {
+      b.setAttribute("aria-current", b.getAttribute("data-tab") === ui.tab ? "true" : "false");
+    });
+  }
+
+  // =====================================================================
+  // 面板(sheet)。iOS 的慣例:左上取消、正中標題、右上儲存/完成
+  // =====================================================================
+  function openSheet(o) {
+    function btn(b) {
+      if (!b) return "";
+      return '<button type="' + (b.submit ? "submit" : "button") + '"' + (b.form ? ' form="' + b.form + '"' : "") +
+        ' class="bar-btn' + (b.bold ? " b" : "") + (b.red ? " red" : "") + '"' + (b.act ? ' data-act="' + b.act + '"' : "") +
+        (b.data || "") + ">" + esc(b.label) + "</button>";
+    }
+    $("sheetHost").innerHTML = '<div class="sheet-back" data-backdrop="1"><div class="sheet" role="dialog" aria-label="' + esc(o.title) + '">' +
+      '<div class="sheet-bar"><div class="sb-l">' + btn(o.left) + '</div><div class="sb-t">' + esc(o.title) +
+      '</div><div class="sb-r">' + btn(o.right) + '</div></div><div class="sheet-body">' + o.body + "</div></div></div>";
+    var f = $("sheetHost").querySelector("form"); if (f) updateWhen(f);
+  }
+  function closeSheet() { $("sheetHost").innerHTML = ""; }
+  var DONE = { label: "完成", act: "close", bold: true };
+  var CANCEL = { label: "取消", act: "close" };
+  function primaryBtn(label, act, data) {
+    return '<button type="button" class="glass-pro wide" data-act="' + act + '"' + (data || "") + ">" + icon("share") + esc(label) + "</button>";
+  }
+  function fullBtn(label, ic, act, data, cls) {
+    return '<button type="button" class="bordered wide ' + (cls || "") + '" data-act="' + act + '"' + (data || "") + ">" + icon(ic) + esc(label) + "</button>";
+  }
+
+  // ---- 課後回報卡(ShareCardView) ----
+  function nextLesson(sid, after) {
+    for (var i = 0; i <= 14; i++) {
+      var day = R.addDays(R.sod(after), i);
+      var hit = R.activeSpecs(S, day).filter(function (sp) { return sp.studentId === sid && R.atTime(day, sp.start) > after; })
+        .sort(function (a, b) { return a.startMin - b.startMin; })[0];
+      if (hit) return R.atTime(day, hit.start);
+    }
+    return null;
+  }
+  /** 範本模式的回報(ReportTemplate.render 的「既定進度」版)。iOS 版另有語音 + 裝置端 AI(AppleFMPolisher)。 */
+  function defaultReport(s) {
+    var st = student(s.studentId);
+    return R.salutation(st) + "您好：今天" + (st.subject || "上") + "課練習了既定進度。" + sig();
+  }
+  function balLong(b) { return b.net >= 0 ? "剩餘 " + b.net + " 堂" : "欠 " + (-b.net) + " 堂"; }
+  /** 體驗課看的是這一堂的紀錄,不是學生現在的狀態;體驗課不印堂數(還沒買包,必然是剩餘 0 堂)。 */
+  function reportCardHtml(s) {
+    var st = student(s.studentId), b = R.balance(S, st.id, NOW), nx = nextLesson(st.id, s.at), trial = s.kind === "trial";
+    var slots = S.slots.filter(function (x) { return x.studentId === st.id; });
+    var h = '<div class="sharecard" id="paper"><div class="kicker">' + esc(st.subject) + "課後回報</div>" +
+      '<div class="top"><span class="who">' + esc(st.name) + '</span><span class="when">' + dateText(s.at) + "</span></div>" +
+      '<div class="okline">' + icon("seal") + (trial ? "本日體驗課試上" : "本日已上課") + "</div>" +
+      (trial ? "" : '<div class="bigbal' + (attention(b) ? " low" : "") + '">' + balLong(b) + "</div>") +
+      '<div class="stbl">' +
+      "<div><span>每週時段</span><b>" + (slots.length ? slots.map(function (x) { var a = R.toMin(x.start);
+        return WEEK[x.dow] + " " + range(a, a + x.minutes); }).join("、") : "—") + "</b></div>" +
+      "<div><span>下次上課</span><b>" + (nx ? (nx.getMonth() + 1) + "月" + nx.getDate() + "日 " + hm(nx) : "—") + "</b></div>" +
+      (trial ? "" : "<div><span>可用堂數</span><b>" + b.spendable + " 堂</b></div>" +
+        (b.owed > 0 ? "<div><span>欠堂</span><b>" + b.owed + " 堂</b></div>" : "")) + "</div>" +
+      (s.report !== "" ? '<p class="msg">' + esc(s.report === undefined ? defaultReport(s) : s.report) + "</p>" : "");
+    if (s.signature) {
+      h += '<div class="signed"><div><span class="lbl">簽收</span><img src="' + s.signature + '" alt="家長簽名"></div>' +
+        '<div class="r"><span>' + esc(s.signer) + "</span><span>" + dateTimeText(s.signedAt) + "</span></div></div>";
+    }
+    return h + "</div>";
+  }
+  function openCard(sid) {
+    var s = R.byId(S.sessions, sid);
+    openSheet({ title: "課後回報", right: DONE, body: reportCardHtml(s) +
+      '<div class="field-card"><textarea id="reportText" data-sess="' + s.id + '" rows="3" aria-label="課後短評" placeholder="給家長的話(App 版可以用說的,再由手機上的 AI 整理)">' +
+      esc(s.report === undefined ? defaultReport(s) : s.report) + "</textarea></div>" +
+      (s.signature ? fullBtn("清除簽名", "undo", "clearSig", ' data-sess="' + s.id + '"', "red")
+        : fullBtn("請家長簽名", "sign", "sign", ' data-kind="session" data-id="' + s.id + '"')) +
+      primaryBtn("分享給家長(LINE)", "shareCard", ' data-sess="' + s.id + '"') });
+  }
+
+  // ---- 手寫簽名(SignatureCanvas)。回報卡與收據共用 ----
+  function openSign(kind, id) {
+    var target = kind === "receipt" ? R.byId(S.packages, id) : R.byId(S.sessions, id);
+    var st = student(target.studentId);
+    openSheet({ title: kind === "receipt" ? "簽收" : "家長簽名", left: { label: "取消", act: kind === "receipt" ? "receipt" : "card",
+      data: kind === "receipt" ? ' data-pkg="' + id + '"' : ' data-sess="' + id + '"' },
+      right: { label: "完成", act: "saveSig", bold: true, data: ' data-kind="' + kind + '" data-id="' + id + '"' },
+      body: '<div class="field-card"><input id="signer" value="' + esc(R.salutation(st)) + '" placeholder="簽署人" maxlength="12" aria-label="簽署人"></div>' +
+        '<canvas id="sigPad" class="sigpad" width="900" height="360" aria-label="簽名板"></canvas>' +
+        '<button type="button" class="bordered wide" data-act="padClear">清除重簽</button>' +
+        '<p class="grp-f">簽名板是白紙黑墨,不跟深色模式走:iOS 版修過「深色手機上簽的名,匯出後白紙白字」的問題。</p>' });
+    var cv = $("sigPad"), ctx = cv.getContext("2d"), drawing = false;
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.strokeStyle = "#111"; ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    cv._drawn = false;
+    function pt(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; }
+    cv.addEventListener("pointerdown", function (e) { drawing = true; cv.setPointerCapture(e.pointerId); var p = pt(e); ctx.beginPath(); ctx.moveTo(p[0], p[1]); });
+    cv.addEventListener("pointermove", function (e) { if (!drawing) return; var p = pt(e); ctx.lineTo(p[0], p[1]); ctx.stroke(); cv._drawn = true; });
+    function end() { drawing = false; }
+    cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+  }
+
+  // ---- 今日提醒與課前提醒(ReminderCardView) ----
+  function openReminders() {
+    var seen = {}, list = [];
+    R.activeSpecs(S, T).sort(function (a, b) { return a.startMin - b.startMin; }).forEach(function (sp) {
+      if (seen[sp.studentId]) return; seen[sp.studentId] = true; list.push(sp);
+    });
+    openSheet({ title: "今日提醒", right: DONE, body: list.length ? group("", list.map(function (sp) {
+      return navRow('<span class="nm">' + esc(sp.name) + '</span><span class="cap">' + range(sp.startMin, sp.endMin) +
+        (sp.classId ? " · " + esc(sp.className) : "") + "</span>", "", "reminder", ' data-slot="' + sp.slotId + '" data-sid="' + sp.studentId + '"');
+    }).join(""), "一位學生一張,不做全班總表——一張列出全班的卡送給任一位家長,等於把其他孩子的名字送出去。")
+      : unavailable("bell", "今天沒有課", "沒有排課就不需要提醒") });
+  }
+  function reminderInfo(sid, slotId) {
+    var f = findSpec(iso(T), slotId, sid), st = student(sid), b = R.balance(S, sid, NOW);
+    return { f: f, st: st, b: b, text: R.reminderText(st, range(f.spec.startMin, f.spec.endMin), f.spec.className,
+      st.isTrial ? null : b.net, ui.teacherName, ui.studio) };
+  }
+  function openReminder(sid, slotId) {
+    var x = reminderInfo(sid, slotId);
+    var card = '<div class="sharecard" id="remCard"><div class="top"><span class="who xl">' + esc(x.st.name) + '</span><span class="when">' +
+      dateText(T) + '</span></div><div class="accent-line">' + icon("belBadge") + "今天有課</div>" +
+      '<div class="bigtime">' + range(x.f.spec.startMin, x.f.spec.endMin) + "</div>" +
+      '<div class="stbl"><div><span>科目</span><b>' + esc(x.f.spec.className || x.st.subject) + "</b></div>" +
+      (x.st.isTrial ? "" : "<div><span>可用堂數</span><b>" + (x.b.net > 0 ? x.b.net + " 堂" : R.balanceText(x.b)) + "</b></div>") +
+      '</div><p class="msg">' + esc(x.text) + "</p></div>";
+    openSheet({ title: "課前提醒", left: { label: "‹ 今日提醒", act: "reminders" }, right: DONE,
+      body: card + primaryBtn("分享給家長(LINE)", "shareReminder", ' data-sid="' + sid + '" data-slot="' + slotId + '"') +
+        '<p class="grp-f">只有這位學生的資訊:沒有電話,也沒有同班其他人的名字。</p>' });
+  }
+
+  // ---- 收據(ReceiptView) ----
+  function payee() { return sig().replace("— ", ""); }
+  function receiptText(p) {
+    var st = student(p.studentId);
+    return ["收款收據 " + R.receiptNumber(S, p), "學生:" + st.name, "類別:" + (p.feeKind === "material" ? "教材" : "學費"),
+      "項目:" + itemName(p, st)].concat(p.feeKind === "tuition" ? ["堂數:" + p.total + " 堂", "單堂:" + money(Math.floor(p.paid / p.total))] : [])
+      .concat(["實際收費日期:" + dateText(R.cashDate(p)), "收款方式:" + methodText(p), "費用:" + money(p.paid),
+        "收款人:" + payee()]).join("\n");
+  }
+  function openReceipt(pid) {
+    var p = R.byId(S.packages, pid), st = student(p.studentId);
+    function line(k, v) { return "<div><span>" + k + "</span><b>" + v + "</b></div>"; }
+    var h = '<div class="sharecard receipt" id="rcCard"><div class="top"><span><span class="who">收款收據</span>' +
+      '<span class="rno">' + R.receiptNumber(S, p) + '</span></span><span class="when">' + dateText(R.cashDate(p)) + "</span></div>" +
+      '<div class="stbl">' + line("學生", esc(st.name)) + line("類別", p.feeKind === "material" ? "教材" : "學費") +
+      line("項目", esc(itemName(p, st))) +
+      (p.feeKind === "tuition" ? line("堂數", p.total + " 堂") + line("單堂", money(Math.floor(p.paid / p.total))) +
+        (p.expires ? line("效期至", dateText(p.expires)) : "") : "") + "</div>" +
+      '<div class="stbl">' + (p.declaredPaidAt ? line("繳費日期", dateText(p.declaredPaidAt)) : "") +
+      line("實際收費日期", dateText(R.cashDate(p))) + line("收款方式", esc(methodText(p))) + "</div>" +
+      '<div class="fee"><span>費用</span><b>' + money(p.paid) + "</b></div>" +
+      (p.refundedAt ? '<div class="refund"><span>已退費</span><span>' + money(p.refundedAmount) + " · " + dateText(p.refundedAt) + "</span></div>" : "") +
+      '<div class="signed"><div><span class="lbl">簽收</span>' + (p.receiptSignature ? '<img src="' + p.receiptSignature + '" alt="簽收">' : '<span class="blank"></span>') +
+      (p.receiptSigner ? '<span class="lbl">' + esc(p.receiptSigner) + "</span>" : "") + '</div><div class="r"><span class="lbl">收款人</span><span>' +
+      esc(payee()) + "</span></div></div></div>";
+    openSheet({ title: "收據", right: DONE, body: h +
+      (p.receiptSignature ? fullBtn("清除簽收", "undo", "clearReceiptSig", ' data-pkg="' + p.id + '"', "red")
+        : fullBtn("請學生或家長簽收", "sign", "sign", ' data-kind="receipt" data-id="' + p.id + '"')) +
+      primaryBtn("分享收據", "shareReceipt", ' data-pkg="' + p.id + '"') +
+      '<p class="grp-f">收款月份用實際收費日期:家長 8/31 轉帳、9/1 才入帳,那是九月的收款。繳費日期是家長說的,只是對帳時的線索。</p>' });
+  }
+
+  // ---- 外聘老師課表(TeacherScheduleCardView) ----
+  function teacherCardText(tid, days) {
+    var t = teacher(tid), sch = R.teacherSchedule(S, t.isSelf ? null : t.id, T, days), end = R.addDays(T, days - 1);
+    var out = [(t.isSelf ? "老師" : t.name) + " 的課表(" + dateText(T) + " – " + dateText(end) + ")"];
+    sch.forEach(function (d) {
+      out.push(dayTitle(d.date) + (isToday(d.date) ? "(今天)" : ""));
+      d.lines.forEach(function (l) { out.push("  " + range(l.startMin, l.endMin) + " " + l.title + (l.isClass ? "(" + l.names.join("、") + ")" : "")); });
+    });
+    if (!sch.length) out.push("這段期間沒有排給你的課");
+    out.push("課表如有異動會再通知 " + sig());
+    return out.join("\n");
+  }
+  function openTeacherCard(tid, days) {
+    var t = teacher(tid), sch = R.teacherSchedule(S, t.isSelf ? null : t.id, T, days), end = R.addDays(T, days - 1);
+    var h = '<div class="sharecard"><div class="top"><span class="who">' + esc(t.isSelf ? "老師" : t.name) + ' 的課表</span><span class="when">' +
+      dateText(T) + " – " + dateText(end) + "</span></div>";
+    if (!sch.length) h += '<p class="msg dimp">這段期間沒有排給你的課</p>';
+    sch.forEach(function (d) {
+      h += '<div class="sday"><div class="sday-h">' + (d.date.getMonth() + 1) + "/" + d.date.getDate() + " " + WEEK[d.date.getDay()] +
+        (isToday(d.date) ? "(今天)" : "") + "</div>" + d.lines.map(function (l) {
+          return '<div class="sline"><span class="t">' + range(l.startMin, l.endMin) + "</span><span><b>" + esc(l.title) + "</b>" +
+            (l.isClass ? '<span class="m">' + l.names.map(esc).join("、") + "</span>" : "") + "</span></div>";
+        }).join("") + "</div>";
+    });
+    h += '<div class="sfoot">課表如有異動會再通知 ' + esc(sig()) + "</div></div>";
+    openSheet({ title: "課表", right: DONE, body: h + seg([["7", "7 天"], ["14", "14 天"]], String(days), "tdays", ' data-tid="' + tid + '"') +
+      primaryBtn("分享給老師(LINE)", "shareTeacher", ' data-tid="' + tid + '" data-days="' + days + '"') +
+      '<p class="grp-f">這張卡可以列學生名字——外聘老師本來就要教這些人,這點和家長卡不同。但一樣不放電話,也不印拆帳金額:圖片會被轉傳。</p>' });
+  }
+
+  // ---- 功能教學(GuideView)。文字與 iOS 版 GuideTopics.swift 相同,改一邊要同步另一邊 ----
+  var GUIDE = [
+    { id: "attend", icon: "check", title: "簽到與扣堂", sum: "下課按一下,就從堂數包扣掉一堂。",
+      steps: ["今日頁每位學生右邊有「簽到」,按下去就扣一堂", "一對一的課會直接跳出課後回報卡,可以馬上傳給家長",
+        "團班在時段標題右邊按「全部簽到」,一次簽完整班", "按錯了:到學生頁的「上課紀錄」,往左滑那一筆按「撤銷」"],
+      where: "今日頁" },
+    { id: "leave", icon: "hand", title: "請假、老師取消與缺席", sum: "長按學生就能記請假或老師取消(不扣堂),或學生缺席(扣堂)。",
+      steps: ["在今日頁長按那位學生", "選「學生請假」或「老師取消」:不扣堂、不算收入,也不會產生外聘老師的應付",
+        "學生沒請假也沒來,選「學生缺席」:跟上課一樣扣一堂、外聘老師照領,但不會跳回報卡",
+        "記錯了:再長按一次改成請假,扣掉的那堂會補回來"],
+      where: "今日頁,長按學生" },
+    { id: "card", icon: "bubble", title: "課後回報卡", sum: "一張圖告訴家長:今天上了課、還剩幾堂、下次什麼時候。",
+      steps: ["簽到後自動跳出,已上過的課按「回報卡」可以再打開", "可以修改下方的課後短評", "需要的話按「請家長簽名」,在手機上直接簽",
+        "按「分享給家長」,用 LINE 傳出去"],
+      where: "簽到後,或今日頁的「回報卡」", note: "卡片上不放電話,也不放其他學生的名字——圖片會被轉傳。" },
+    { id: "pending", icon: "checklist", title: "待確認", sum: "時間已經過了、卻還沒登記的課,會自動列在這裡。",
+      steps: ["按左上角的清單圖示", "列出過去 14 天排過、但沒有簽到也沒有記請假的課", "每一筆可以補登:已上課、請假、老師取消或缺席"],
+      where: "今日頁左上角", note: "外聘老師不裝 App,通常上完課用 LINE 跟你說——就在這裡補登,漏掉的課不會安靜地不見。" },
+    { id: "makeup", icon: "calplus", title: "補課與加課", sum: "不在每週時段上的課,排一堂臨時課;簽到時照樣扣堂。",
+      steps: ["學生請假後,在今日頁長按他,選「安排補課…」:學生和班級都已帶好",
+        "或按今日頁右上角的「補課或加課」,自己選學生、日期與時間",
+        "那天它會出現在今日頁與月曆,標著「補課」或「加課」,按「簽到」扣一堂",
+        "學生在上團班的話,可以選「算在」那個班:用班級單價、扣班的堂數包",
+        "不上了:長按那一堂,選「刪除這堂臨時課」"],
+      where: "今日頁右上角,或長按請假的學生",
+      note: "補課與加課都扣堂,分開記是為了對帳頁的「其中補課」。時間過了還沒登記,會進「待確認」。" },
+    { id: "move", icon: "calplus", title: "調課", sum: "只把某一堂移到別的時間,每週時段不變。",
+      steps: ["在今日頁(或月曆的那一天)長按學生,選「調課…」", "選要改到的日期與時間,按「儲存」",
+        "原本那一堂會寫「已調到…」:不扣堂、不算請假", "新的時間那天會出現一堂標著「調課」的課,照常簽到扣堂",
+        "不調了:長按任一堂,選「取消調課」,回到原本的時間",
+        "團班的課:長按班上任一位,選「整班調課…」,全班一起移;新的那堂仍算在班上(班級單價、班的堂數包、班上的老師)"],
+      where: "今日頁或月曆,長按學生",
+      note: "要長期換時間(例如以後都改週五),到學生頁或團班的「編輯」改每週時段。" },
+    { id: "remind", icon: "bell", title: "課前提醒", sum: "上課前傳一張提醒小卡給家長。",
+      steps: ["按今日頁右上角的鈴鐺", "選一位學生,看到他自己的提醒卡", "按「分享給家長」"],
+      where: "今日頁右上角", note: "一位學生一張,不做全班總表:列出全班的卡送給任一位家長,等於把其他孩子的名字送出去。" },
+    { id: "calendar", icon: "calendar", title: "月曆", sum: "看整個月的課,也可以補登過去的課。",
+      steps: ["今日頁上方切換到「月曆」", "日期下面的數字是那天有幾堂課,綠色表示還有沒處理的", "點一個日期,下面列出那天的課,過去的日子可以直接簽到"],
+      where: "今日頁上方的「月曆」" },
+    { id: "package", icon: "card", title: "堂數包與收據", sum: "家長買一包課,就新增一個堂數包;收據隨時可以開。",
+      steps: ["學生頁點進學生,按「新增堂數包」,填堂數、金額與收款日期", "收款日期用實際入帳那天:8/31 轉帳、9/1 才入帳,算九月的收款",
+        "堂數包往右滑出「收據」,可以請家長簽收後分享", "點堂數包可以改有效期,或辦理退費", "書本、教材另外用「新增教材費」,當月就算收入"],
+      where: "學生頁 → 學生" },
+    { id: "class", icon: "person3", title: "團班", sum: "同一個時段好幾位學生一起上,建一個班最省事。",
+      steps: ["學生頁右上角按團班圖示,新增團班", "價格跟著班走:這一班每位學生每堂都用班級單價", "在班裡「加入學生」;有人不上了,往左滑「退班」,以前的紀錄都留著",
+        "要改上課時間或多加一個時段:在班裡按右上角「編輯」",
+        "班不開了:按「結束這個團班」,移到「教過的團班」;真正刪除只能在那裡做,學生的上課紀錄與收款都會保留"],
+      where: "學生頁右上角" },
+    { id: "teacher", icon: "personClock", title: "外聘老師", sum: "請別的老師來上課,拆帳與應付自動算。",
+      steps: ["學生頁右上角按老師圖示,新增老師並選鐘點費或比例拆帳", "在團班的「編輯」,或學生的每週時段(新增或編輯學生)裡,把「授課老師」選成他", "只有實際上到的課才產生應付,請假與老師取消都不算",
+        "對帳頁看本月應付,付了之後按「標記已付」", "老師列往左滑出「課表」,做成圖卡傳給老師"],
+      where: "學生頁右上角" },
+    { id: "trial", icon: "sparkle", title: "體驗課", sum: "還沒報名的學生先試上,不用先買堂數包。",
+      steps: ["新增學生時打開「體驗中」,設定體驗價", "今日頁會顯示「體驗課試上中」;簽到不扣堂,以體驗價算收入", "決定報名後,到學生頁按「轉為正式學生」"],
+      where: "新增學生" },
+    { id: "ledger", icon: "chart", title: "對帳", sum: "月底看這一頁:收了多少、真正賺了多少、誰該續費。",
+      steps: ["「收款」是這個月收到的錢;「認列收入」是這個月上掉的課", "兩者的差額是預收——錢收了、課還沒上,不是這個月的獲利",
+        "下面列出需要提醒續費的學生、快到期的堂數包", "右上角可以匯出報表"],
+      where: "對帳頁", note: "App 匯出的是 Excel(八張工作表);網頁示範版匯出 CSV。" },
+    { id: "backup", icon: "drive", title: "備份與還原", sum: "資料只存在這支手機裡;備份存到 iCloud 雲碟,手機遺失也救得回來。",
+      steps: ["在設定頁的「資料」按備份到「檔案」,存到「iCloud 雲碟」:手機遺失或壞掉時,備份還救得回來",
+        "存到「我的 iPhone」的話,App 會提醒你:那份備份會跟手機一起不見",
+        "用了一週還沒備份過、上次備份超過兩週,或備份不在 iCloud 雲碟,今日頁上方會提醒你",
+        "換手機或資料出問題:在設定頁按「從備份還原」,選那個檔案",
+        "還原會換掉手機上現在的資料;換掉之前,App 會先自動留一份目前資料的備份"],
+      where: "設定頁 →「資料」",
+      note: "備份檔不經過任何伺服器。裡面有家長的電話與收款紀錄,請存在只有你看得到的地方。網頁示範版的備份是下載一個檔案,只能還原到示範版。" },
+    { id: "past", icon: "archive", title: "教過的學生", sum: "學生不上了就「結束上課」,資料全部保留。",
+      steps: ["學生頁最下面按「結束上課」", "學生移到「教過的學生」,依最後上課的年份分組", "往左滑可以「恢復」;真正刪除也只能在這裡做"],
+      where: "學生頁右上角的封存圖示" }
+  ];
+  function guideIcon(n) { return '<span class="arch-ic">' + icon(n) + "</span>"; }
+  function openGuide() {
+    openSheet({ title: "功能教學", right: DONE, body:
+      '<div class="guide-hero">' + guideIcon("question") + "<b>課約怎麼用</b><span>每一項都是一個步驟清單。手勢:長按學生記請假,列表左右滑動叫出更多動作。</span></div>" +
+      group("", GUIDE.map(function (g) {
+        return navRow('<span class="g-row">' + icon(g.icon) + '<span><span class="nm">' + esc(g.title) + '</span><span class="cap">' + esc(g.sum) + "</span></span></span>",
+          "", "guideTopic", ' data-arg="' + g.id + '"');
+      }).join("")) });
+  }
+  function openGuideTopic(id) {
+    var g = GUIDE.filter(function (x) { return x.id === id; })[0];
+    openSheet({ title: g.title, left: { label: "‹ 功能教學", act: "guide" }, right: DONE, body:
+      '<div class="guide-hero">' + guideIcon(g.icon) + "<b>" + esc(g.title) + "</b><span>" + esc(g.sum) + "</span></div>" +
+      group("步驟", '<ol class="g-steps">' + g.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol>") +
+      group("在哪裡", '<div class="row">' + esc(g.where) + "</div>", g.note ? esc(g.note) : "") });
+  }
+
+  // ---- 待確認(PendingConfirmView) ----
+  function openPending() {
+    var pd = R.pending(S, NOW);
+    openSheet({ title: "待確認", right: DONE, body: pd.length ? group("", pd.map(function (p) {
+      var data = ' data-day="' + iso(p.at) + '" data-slot="' + p.spec.slotId + '" data-sid="' + p.spec.studentId + '" data-from="pending"';
+      return '<div class="row stack"><span class="split"><b class="hl">' + esc(p.spec.name) + '</b><span class="cap">' + dateTimeText(p.at) +
+        '</span></span><span class="cap">' + range(p.spec.startMin, p.spec.endMin) + (p.spec.classId ? " · " + esc(p.spec.className) : "") +
+        '</span><span class="btns"><button type="button" class="xs" data-act="attend"' + data + '>已上課</button>' +
+        '<button type="button" class="bordered xs" data-act="leave"' + data + '>請假</button>' +
+        '<button type="button" class="bordered xs" data-act="cancel"' + data + ">老師取消</button>" +
+        (student(p.spec.studentId).isTrial ? "" : '<button type="button" class="bordered xs" data-act="noShow"' + data + ">缺席</button>") +
+        "</span></div>";
+    }).join(""), "外聘老師不裝 App,上完課用 LINE 或口頭回報,再到這裡補登。沒有這份清單,漏登的那幾堂會安靜地不見——月底對帳才發現。")
+      : unavailable("check", "沒有待確認的課", "過去 14 天排的課都已經處理過了") });
+  }
+
+  // ---- 長按選單與確認對話框 ----
+  function openActions(title, msg, items) {
+    $("sheetHost").innerHTML = '<div class="sheet-back" data-backdrop="1"><div class="action-sheet" role="dialog" aria-label="' + esc(title) + '">' +
+      '<div class="as-group">' + (title ? '<div class="as-title"><b>' + esc(title) + "</b>" + (msg ? "<span>" + esc(msg) + "</span>" : "") + "</div>" : "") +
+      items.map(function (it) {
+        return '<button type="button" class="as-btn' + (it.red ? " red" : "") + '" data-act="' + it.act + '"' + (it.data || "") + ">" + esc(it.label) + "</button>";
+      }).join("") + '</div><button type="button" class="as-btn as-cancel" data-act="close">取消</button></div></div>';
+  }
+  function openLessonMenu(row) {
+    var f = findSpec(row.getAttribute("data-day"), row.getAttribute("data-slot"), row.getAttribute("data-sid"));
+    if (!f) return;
+    var data = ' data-day="' + row.getAttribute("data-day") + '" data-slot="' + row.getAttribute("data-slot") + '" data-sid="' + row.getAttribute("data-sid") + '"';
+    var rec = R.recordAt(S, f.spec.studentId, f.at), items = [];
+    if (rec && rec.status === "rescheduled") {
+      // 已經調走的課:只能整個取消調課,回到原本的時間
+      items.push({ label: rec.classId ? "取消整班調課(回到原本時間)" : "取消調課(回到原本時間)", act: "cancelMove",
+        data: ' data-sess="' + rec.id + '"' });
+      return openActions(f.spec.name + " · " + range(f.spec.startMin, f.spec.endMin), movedText(rec), items);
+    }
+    if (!rec || rec.status === "planned" || rec.noShow) {
+      items.push({ label: "學生請假(不扣堂)", act: "leave", data: data },
+                 { label: "老師取消(不扣堂)", act: "cancel", data: data });
+    }
+    // 缺席:帳上等同上課(扣堂)。體驗課不收費,沒有這一項;未來的課還沒發生,也沒有
+    if ((!rec || rec.status === "planned") && !student(f.spec.studentId).isTrial && R.sod(f.day) <= T) {
+      items.push({ label: "學生缺席(扣堂)", act: "noShow", data: data });
+    }
+    if (rec && (rec.status === "leave" || rec.status === "teacherCancel") && !f.spec.extraId) {
+      // 預設排在隔天、同一時間:同一天同一時間就是請假的那一堂,一打開就會撞課
+      var next = R.addDays(R.sod(f.day) > T ? R.sod(f.day) : T, 1);
+      items.push({ label: "安排補課…", act: "extra", data: ' data-sid="' + f.spec.studentId + '" data-day="' + iso(next) +
+        '" data-start="' + f.spec.start + '" data-min="' + (f.spec.endMin - f.spec.startMin) + '" data-cls="' + (f.spec.classId || "") + '"' });
+    }
+    // 整班調課:團班的一堂全班一起移
+    if (!f.spec.extraId && f.spec.classId && !(rec && rec.status === "attended")) {
+      var cnx = R.addDays(R.sod(f.day) > T ? R.sod(f.day) : T, 1);
+      items.push({ label: "整班調課…", act: "moveClass", data: ' data-cid="' + f.spec.classId + '" data-day="' + iso(cnx) +
+        '" data-start="' + f.spec.start + '" data-min="' + (f.spec.endMin - f.spec.startMin) + '" data-from="' + iso(f.day) + '"' });
+    }
+    // 調課:每週時段上的個別課,還沒上
+    if (!f.spec.extraId && !f.spec.classId && !(rec && rec.status === "attended")) {
+      var nx = R.addDays(R.sod(f.day) > T ? R.sod(f.day) : T, 1);
+      items.push({ label: "調課…", act: "move", data: ' data-sid="' + f.spec.studentId + '" data-day="' + iso(nx) +
+        '" data-start="' + f.spec.start + '" data-min="' + (f.spec.endMin - f.spec.startMin) + '" data-from="' + iso(f.day) +
+        '" data-teacher="' + (f.spec.teacherId || "") + '" data-item="' + (f.spec.teacherItemId || "") + '" data-slot="' + f.spec.slotId + '"' });
+    }
+    if (f.spec.extraId && rec && rec.status !== "attended") {
+      items.push(rec.linkId ? { label: "取消調課(回到原本時間)", act: "cancelMove", data: ' data-sess="' + rec.id + '"' }
+        : { label: "刪除這堂臨時課", act: "cancelExtra", red: true, data: ' data-sess="' + rec.id + '"' });
+    }
+    openActions(f.spec.name + " · " + range(f.spec.startMin, f.spec.endMin), "", items);
+  }
+
+  // ---- 補課與加課(ExtraLessonSheet) ----
+  function openExtra(d) {
+    var studs = active(), mine = d.studentId ? classesOf(d.studentId) : S.classes.filter(function (c) { return !c.archivedAt; });
+    var trial = d.studentId && student(d.studentId).isTrial;
+    formSheet("extra", d.kind === "regular" ? "加一堂課" : "安排補課",
+      group("", picker("sid", "學生", [["", "請選擇"]].concat(studs.map(function (x) { return [x.id, x.name]; })), d.studentId || "") +
+        (trial ? lc("類型", "體驗課") : segField("kind", [["makeup", "補課"], ["regular", "加課"]], d.kind || "makeup")),
+        trial ? "體驗中的學生上的是體驗課:不扣堂,以體驗價算收入。" : "補課與加課都會扣一堂。分開記,對帳頁才看得出這個月補了幾堂。") +
+      group("", dateField("date", "日期", iso(d.day || T)) + timeField("start", "開始時間", d.start) +
+        picker("min", "單堂時長", durOpts(), d.minutes || 60)) +
+      (mine.length ? group("", picker("cls", "算在", [["", "個別課"]].concat(mine.map(function (c) { return [c.id, c.name]; })), d.classId || ""),
+        "算在班上:用班級單價、扣這個班的堂數包、由班上的老師授課。") : "") +
+      when("cls=", group("", picker("teacher", "授課老師", teacherOpts(), "me") + itemPickers("teacher", "", null, null))) +
+      studs.map(function (x) { return when("sid=" + x.id, suggestGroup(x.id, null, d.minutes || 60, d.day || T)); }).join(""));
+  }
+  /** 推薦時間(三個空檔,點一下填進日期與時間)。規則在 R.suggest */
+  function suggestGroup(sid, teacherId, minutes, from, cls) {
+    var ids = cls ? cls.members.filter(function (m) { return !m.leftAt; }).map(function (m) { return m.studentId; }) : [sid];
+    var list = R.suggest(S, ids, teacherId, minutes, from, NOW, cls ? cls.id : null);
+    if (!list.length) return "";
+    return group('<span class="warn-h">' + icon("calplus") + "推薦時間</span>", list.map(function (at) {
+      var rel = R.sod(at).getTime() === T.getTime() ? "今天" : R.sod(at).getTime() === R.addDays(T, 1).getTime() ? "明天" : WEEK[at.getDay()];
+      return rowBtn((at.getMonth() + 1) + "月" + at.getDate() + "日(" + rel + ") " + hm(at), "", "pickSuggest",
+        ' data-date="' + iso(at) + '" data-start="' + hm(at) + '"');
+    }).join(""), cls ? "避開全班每一位與班上老師當天的其他課,優先挑這個班平常的時間。點一下就填好,也可以自己改。"
+      : "避開" + esc(student(sid).name) + "與授課老師當天的其他課,優先挑他平常上課的時間。點一下就填好,也可以自己改。");
+  }
+  /** 調課:只移這一堂,每週時段不變(ExtraLessonSheet 的調課模式) */
+  function openMove(d) {
+    var st = student(d.studentId);
+    formSheet("move", "調課",
+      '<input type="hidden" name="sid" value="' + d.studentId + '"><input type="hidden" name="from" value="' + d.from +
+        '"><input type="hidden" name="fromStart" value="' + d.start + '"><input type="hidden" name="slot" value="' + d.slotId + '">' +
+      group("", lc("學生", esc(st.name)) + lc("原本", dateText(d.fromDay) + " " + d.start),
+        "只移這一堂,每週時段不變。原本那一堂不扣堂、不算請假;新的時間照常簽到扣堂。") +
+      group("", dateField("date", "改到", iso(d.day)) + timeField("start", "開始時間", d.start) +
+        picker("min", "單堂時長", durOpts(), d.minutes || 60)) +
+      group("", picker("teacher", "授課老師", teacherOpts(), d.teacherId || "me") +
+        itemPickers("teacher", "", d.teacherId || null, d.teacherItemId || null)) +
+      suggestGroup(d.studentId, d.teacherId || null, d.minutes || 60, d.day));
+  }
+  /** 整班調課(ExtraLessonSheet 的整班模式) */
+  function openMoveClass(d) {
+    var c = klass(d.cid), n = c.members.filter(function (m) { return R.isMember(m, d.fromDay); }).length;
+    formSheet("moveClass", "整班調課",
+      '<input type="hidden" name="cid" value="' + d.cid + '"><input type="hidden" name="from" value="' + d.from +
+        '"><input type="hidden" name="fromStart" value="' + d.start + '">' +
+      group("", lc("團班", esc(c.name)) + lc("成員", n + " 位") + lc("原本", dateText(d.fromDay) + " " + d.start),
+        "全班一起移到新的時間,每週時段不變。原本那一堂不扣堂、不算請假;新的時間照常算在班上:班級單價、扣班的堂數包、由班上的老師上。") +
+      group("", dateField("date", "改到", iso(d.day)) + timeField("start", "開始時間", d.start) +
+        picker("min", "單堂時長", durOpts(), d.minutes || 60)) +
+      suggestGroup(null, c.teacherId || null, d.minutes || 60, d.day, c));
+  }
+  /** 學生目前在上的班 */
+  function classesOf(sid) {
+    return S.classes.filter(function (c) {
+      return !c.archivedAt && c.members.some(function (m) { return m.studentId === sid && !m.leftAt; });
+    });
+  }
+  function nextWholeHour() { return R.fromMin(Math.min(new Date().getHours() + 1, 22) * 60); }
+
+  // ---- 報表摘要(ReportSummarySheet)與匯出 ----
+  function csv() {
+    var rows = [["日期", "時間", "學生", "班級", "狀態", "認列", "授課老師", "應付外聘"]];
+    S.sessions.slice().sort(function (a, b) { return a.at - b.at; }).forEach(function (s) {
+      var st = student(s.studentId), c = s.classId ? klass(s.classId) : null, t = s.teacherId ? teacher(s.teacherId) : null;
+      var status = s.status === "attended" ? (s.noShow ? "缺席(扣堂)" : s.kind === "trial" ? "試上" : s.kind === "makeup" ? "補課" : "已上課")
+        : s.status === "planned" ? "未上" : s.status === "rescheduled" ? "調課(改到別天)" : s.status === "leave" ? "請假" : "老師取消";
+      rows.push([iso(s.at), hm(s.at), st.name, c ? c.name : (s.classId ? "(已刪除的團班)" : ""), status, s.price, t ? t.name : "我", s.payout]);
+    });
+    return rows.map(function (r) { return r.map(function (x) {
+      var v = String(x); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\r\n");
+  }
+  function openSummary() {
+    var m = R.monthSummary(S, NOW), r = R.reportSummary(S, NOW), label = NOW.getFullYear() + "年" + (NOW.getMonth() + 1) + "月";
+    var h = group("本月(" + label + ")", lc("收款", money(m.collected), { note: "這個月買包的金額" }) +
+      lc("認列收入", money(m.recognized), { note: "這個月上掉的課,真正賺到的" }) + lc("上課堂數", m.attended + " 堂"));
+    h += group("目前狀況", lc("在籍學生", r.activeStudents + " 位") + lc("尚未上堂數", r.spendable + " 堂") +
+      (r.owed ? lc("欠堂", r.owed + " 堂", { cls: "red" }) : "") + lc("累計收款", money(r.totalCollected)) +
+      lc("預收未消耗", money(r.liability), { note: "已收錢但課還沒上,這是負債" }));
+    if (r.expiringSoonLessons || r.renewalAlerts) {
+      h += group("要處理", (r.expiringSoonLessons ? lc("30 天內到期", r.expiringSoonLessons + " 堂 · " + money(r.expiringSoonAmount),
+        { cls: "red", note: "這些課沒上完就會作廢,建議主動通知家長" }) : "") +
+        (r.renewalAlerts ? lc("需提醒續費", r.renewalAlerts + " 位", { cls: "red" }) : ""));
+    }
+    if (r.forfeitedLessons) h += group("", lc("已作廢", money(r.forfeitedAmount), { note: r.forfeitedLessons + " 堂因包過期而作廢" }));
+    h += '<textarea class="csv" id="csvText" readonly rows="5" aria-label="CSV 內容">' + esc(csv()) + "</textarea>" +
+      primaryBtn("下載報表(CSV)", "download") + fullBtn("複製 CSV", "book", "copyCsv") +
+      '<p class="grp-f">iOS 版匯出的是 Excel,八張工作表(含外聘老師結算)。網頁版先給 CSV,Excel 也打得開。</p>';
+    openSheet({ title: "報表", right: DONE, body: h });
+  }
+
+  // =====================================================================
+  // 表單(全部是 sheet:左上取消、右上儲存)
+  // =====================================================================
+  function frow(inner) { return '<div class="row frow">' + inner + "</div>"; }
+  function textField(name, ph, value, attrs) {
+    return frow('<input name="' + name + '" placeholder="' + esc(ph) + '" aria-label="' + esc(ph) + '" value="' +
+      esc(value === undefined ? "" : value) + '"' + (attrs || "") + ">");
+  }
+  function areaField(name, ph, value) {
+    return frow('<textarea name="' + name + '" rows="2" placeholder="' + esc(ph) + '" aria-label="' + esc(ph) + '">' + esc(value || "") + "</textarea>");
+  }
+  function stepText(prefix, n, suffix) {
+    return (prefix || "") + (prefix === "NT$" ? Number(n).toLocaleString("en-US") : n) + (suffix || "");
+  }
+  /** Stepper(NumberRow):iOS 的「− ＋」。 */
+  function stepper(name, label, value, min, max, step, prefix, suffix) {
+    return '<div class="row frow stepper" data-stepper="1" data-min="' + min + '" data-max="' + max + '" data-step="' + (step || 1) +
+      '" data-prefix="' + esc(prefix || "") + '" data-suffix="' + esc(suffix || "") + '"><span class="k">' + label +
+      '</span><b class="sv">' + esc(stepText(prefix, value, suffix)) + '</b><input type="hidden" name="' + name + '" value="' + value + '">' +
+      '<span class="steps"><button type="button" data-act="step" data-d="-1" aria-label="' + esc(label) + '減少">−</button>' +
+      '<button type="button" data-act="step" data-d="1" aria-label="' + esc(label) + '增加">＋</button></span></div>';
+  }
+  function toggle(name, label, on) {
+    return '<label class="row frow tog"><span>' + label + '</span><input type="checkbox" role="switch" name="' + name + '"' + (on ? " checked" : "") + "></label>";
+  }
+  function picker(name, label, opts, value) {
+    return '<label class="row frow pick"><span>' + label + '</span><select name="' + name + '">' + opts.map(function (o) {
+      return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(value) ? " selected" : "") + ">" + esc(o[1]) + "</option>";
+    }).join("") + "</select></label>";
+  }
+  function dateField(name, label, value) { return '<label class="row frow pick"><span>' + label + '</span><input type="date" name="' + name + '" value="' + value + '"></label>'; }
+  function timeField(name, label, value) { return '<label class="row frow pick"><span>' + label + '</span><input type="time" name="' + name + '" value="' + value + '"></label>'; }
+  function segField(name, opts, value) {
+    return '<div class="row frow">' + seg(opts, value, "radio", ' data-name="' + name + '"') + '<input type="hidden" name="' + name + '" value="' + value + '"></div>';
+  }
+  /** 依其他欄位顯示 / 隱藏:data-when="欄位" 或 data-when="欄位=值"。 */
+  function when(cond, inner) { return '<div data-when="' + cond + '">' + inner + "</div>"; }
+  function updateWhen(form) {
+    if (!form) return;
+    Array.prototype.forEach.call(form.querySelectorAll("[data-when]"), function (el) {
+      var c = el.getAttribute("data-when").split("="), f = form.elements[c[0]];
+      if (!f) return;
+      var v = f.type === "checkbox" ? f.checked : f.value;
+      el.hidden = c.length > 1 ? String(v) !== c[1] : !v;
+    });
+    var per = form.querySelector("[data-per]");
+    if (per && form.elements.total && form.elements.paid) {
+      var t = +form.elements.total.value, p = +form.elements.paid.value;
+      per.textContent = money(t > 0 ? Math.floor(p / t) : 0);
+    }
+  }
+  function formSheet(id, title, body, saveLabel, left) {
+    openSheet({ title: title, left: left || CANCEL, right: { label: saveLabel || "儲存", submit: true, form: id, bold: true },
+      body: '<form id="' + id + '" data-form="' + id + '" novalidate>' + body + "</form>" });
+  }
+  function weekdayOpts() { return WEEK.map(function (w, i) { return [i, w]; }); }
+  function durOpts() { return [[30, "30 分鐘"], [45, "45 分鐘"], [60, "60 分鐘"], [90, "90 分鐘"], [120, "120 分鐘"]]; }
+  function teacherOpts() { return S.teachers.map(function (t) { return [t.id, t.isSelf ? "我自己" : t.name]; }); }
+  function slotEditor(prefix, sl, withTeacher) {
+    return picker(prefix + "dow", "每週", weekdayOpts(), sl.dow) + timeField(prefix + "start", "開始時間", sl.start) +
+      picker(prefix + "min", "單堂時長", durOpts(), sl.minutes) + (withTeacher ? slotTeacher(prefix, sl) : "");
+  }
+  /** 個別時段的授課老師(SlotTeacherPicker)。還沒有外聘老師時不顯示;團班的老師在班上設定 */
+  function slotTeacher(prefix, sl) {
+    var hired = S.teachers.filter(function (t) { return !t.isSelf && (!t.archivedAt || t.id === sl.teacherId); });
+    if (!hired.length) return "";
+    return picker(prefix + "teacher", "授課老師", [["me", "我自己"]].concat(hired.map(function (t) { return [t.id, t.name]; })),
+      sl.teacherId || "me") + itemPickers(prefix + "teacher", prefix, sl.teacherId, sl.teacherItemId);
+  }
+  function teacherOf(v) { return v && v !== "me" ? v : null; }
+  /** 授課項目選單(TeacherItemPicker):每位有項目的老師各一份,只在選了那位老師時顯示 */
+  function itemPickers(teacherField, prefix, teacherId, itemId) {
+    return S.teachers.filter(function (t) { return !t.isSelf && t.items && t.items.length; }).map(function (t) {
+      return when(teacherField + "=" + t.id, picker(prefix + "item_" + t.id, "授課項目",
+        [["", "不指定(" + R.rateText(t) + ")"]].concat(t.items.map(function (it) { return [it.id, it.name + "・" + R.rateText(it)]; })),
+        t.id === teacherId ? (itemId || "") : ""));
+    }).join("");
+  }
+  /** 讀回選的項目(選了哪位老師,就讀那位老師的那一份) */
+  function itemOfForm(v, teacherField, prefix) {
+    var t = teacherOf(v[teacherField]);
+    return t ? (v[prefix + "item_" + t] || null) : null;
+  }
+  function guardianEditor(st) {
+    return textField("guardian", "稱謂(例：媽媽)", st.guardianTitle) + textField("phone", "電話", st.phone, ' inputmode="tel"') +
+      areaField("note", "備註", st.note);
+  }
+  function paymentEditor(p) {
+    return segField("method", [["cash", "現金"], ["transfer", "轉帳"]], p.method) +
+      when("method=transfer", '<div class="row frow"><span class="k">轉帳後五碼</span><input class="right" name="last5" placeholder="末五碼" aria-label="轉帳後五碼" maxlength="5" inputmode="numeric" value="' +
+        esc(p.last5) + '"></div>') +
+      dateField("received", "實際收費日期", iso(p.receivedAt)) + toggle("hasDeclared", "家長回報繳費日期", !!p.declaredPaidAt) +
+      when("hasDeclared", dateField("declared", "繳費日期", iso(p.declaredPaidAt || T)));
+  }
+
+  var FORMS = {
+    addStudent: function () {
+      formSheet("addStudent", "新增學生",
+        group("基本資料", textField("name", "姓名", "", ' maxlength="12"') + textField("subject", "科目(例：英文、數學)", "") +
+          stepper("price", "單堂價格", 800, 100, 5000, 50, "NT$")) +
+        group("", toggle("trial", "體驗中", false) + when("trial", stepper("trialPrice", "體驗價", 400, 0, 5000, 50, "NT$")),
+          "體驗課以體驗價計費且不扣堂數包。預設為單堂價的 " + TRIAL_PCT + "%,可自訂。") +
+        group("常用聯絡人", guardianEditor({ guardianTitle: "", phone: "", note: "" })) +
+        group("學生狀況", areaField("statusNote", "程度、進度、要注意的地方", "")) +
+        group("每週時段", slotEditor("", { dow: 1, start: "18:00", minutes: 60 }, true),
+          "外聘老師上的課,簽到時依他的拆帳方式算出應付,列在對帳頁。"));
+    },
+    editStudent: function (sid) {
+      var st = student(sid), slots = S.slots.filter(function (s) { return s.studentId === sid; });
+      formSheet("editStudent", "編輯學生",
+        '<input type="hidden" name="sid" value="' + sid + '">' +
+        group("基本資料", textField("name", "姓名", st.name, ' maxlength="12"') + textField("subject", "科目", st.subject) +
+          stepper("price", "單堂價格", st.price, 100, 5000, 50, "NT$"),
+          "改價格只影響之後扣的堂。已上過的課保留當時的價格,過去月份的對帳金額不會變動。") +
+        group("學生狀況", areaField("statusNote", "程度、進度、要注意的地方", st.statusNote)) +
+        group("常用聯絡人", guardianEditor(st)) +
+        slots.map(function (sl, i) {
+          return group("時段 " + (i + 1), slotEditor("s" + i, sl, true) + toggle("s" + i + "del", "刪除這個時段", false));
+        }).join("") +
+        group("", toggle("addSlot", "新增時段", slots.length === 0) + when("addSlot", slotEditor("n", { dow: 1, start: "18:00", minutes: 60 }, true)),
+          "沒有時段的學生不會出現在「今日」頁,但上課紀錄與堂數包都會保留。"));
+    },
+    addPackage: function (sid) { packageForm(sid, "tuition"); },
+    addMaterial: function (sid) { packageForm(sid, "material"); },
+    editPackage: function (pid) {
+      var p = R.byId(S.packages, pid), used = R.usedLessons(S, p);
+      var six = new Date(T); six.setMonth(six.getMonth() + 6);
+      var body = '<input type="hidden" name="pid" value="' + pid + '">';
+      if (p.feeKind === "material") {
+        body += group("教材", textField("item", "品名(例：小奏鳴曲集)", p.itemName) + stepper("paid", "費用", p.paid, 0, 200000, 100, "NT$"));
+      } else {
+        body += group("學費", stepper("total", "堂數", p.total, Math.max(1, used), 200, 1, "", " 堂") +
+          (used ? '<div class="row cap">已上 ' + used + " 堂,不能改到少於 " + Math.max(1, used) + " 堂</div>" : "") +
+          stepper("paid", "金額", p.paid, 0, 200000, 500, "NT$") +
+          '<div class="row lc dim"><span class="k">換算單堂</span><span class="v" data-per="1"></span></div>' +
+          toggle("hasExpiry", "有效期", !!p.expires) + when("hasExpiry", dateField("expires", "到期日", iso(p.expires || six))));
+        body += group("", lc("購買日", dateText(p.purchasedAt)) + lc("目前剩餘", R.remaining(S, p) + " 堂"));
+        body += p.refundedAt
+          ? group("", lc("退費日", dateText(p.refundedAt)) + lc("退還金額", money(p.refundedAmount)) +
+              rowBtn("取消退費", "undo", "unrefund", ' data-pkg="' + pid + '"'), "這個包的剩餘堂數不可用。上課紀錄與已認列的收入不受影響。")
+          : group("", rowBtn("退費", "undo", "form", ' data-v="refund" data-arg="' + pid + '"', "red"),
+              "退還未上完的堂數。金額可自訂——扣手續費或折讓都直接填實際退還的數字。");
+      }
+      formSheet("editPackage", p.feeKind === "material" ? "編輯教材費" : "編輯堂數包", body);
+    },
+    refund: function (pid) {
+      var p = R.byId(S.packages, pid), rem = R.remaining(S, p), sug = p.paid - R.consumedAmount(S, p);
+      formSheet("refund", "退費", '<input type="hidden" name="pid" value="' + pid + '">' +
+        group("", stepper("amount", "退還金額", sug, 0, p.paid, 100, "NT$"),
+          "未上完 " + rem + " 堂,未消耗金額 " + money(sug) + "。實際退多少由你決定——扣手續費或折讓都直接填實際退還的數字。") +
+        group("", toggle("endTeaching", "一併結束上課", false), "把學生移到「教過的學生」。資料保留,之後可恢復。") +
+        group("", lc("累計收款", "不變") + lc("已認列收入", "不變") + lc("預收未消耗", "減少"),
+          "錢確實收過,已教的課也確實賺到;退費只結清還沒教的部分。"),
+        "確認退費", { label: "取消", act: "form", data: ' data-v="editPackage" data-arg="' + pid + '"' });
+    },
+    addClass: function () {
+      formSheet("addClass", "新增團班",
+        group("班級資料", textField("name", "班名(例：週三國中英文班)", "", ' maxlength="16"') + textField("subject", "科目(例：英文、數學)", "") +
+          stepper("price", "單堂價格", 600, 100, 5000, 50, "NT$"), "價格跟著班走:這一班每位學生每堂都用這個價。") +
+        group("每週時段", slotEditor("", { dow: T.getDay(), start: "18:00", minutes: 60 })) +
+        group("", picker("teacher", "授課老師", teacherOpts(), "me") + itemPickers("teacher", "", null, null),
+          "指定外聘老師後,這個班的每一堂都會依他的拆帳方式算出應付,並在對帳頁列出。"));
+    },
+    editClass: function (cid) {
+      var c = klass(cid), slots = classSlots(cid);
+      formSheet("editClass", "編輯團班", '<input type="hidden" name="cid" value="' + cid + '">' +
+        group("班級資料", textField("name", "班名", c.name, ' maxlength="16"') + textField("subject", "科目", c.subject) +
+          stepper("price", "單堂價格", c.price, 100, 5000, 50, "NT$"), "改價只影響之後的課。已上掉的課記的是當時的單價,不會被改寫。") +
+        group("", picker("teacher", "授課老師", teacherOpts(), c.teacherId || "me") +
+          itemPickers("teacher", "", c.teacherId, c.teacherItemId),
+          "指定外聘老師後,這個班的每一堂都會依他的拆帳方式算出應付,並在對帳頁列出。改費率只影響之後的課。") +
+        slots.map(function (sl, i) {
+          return group("時段 " + (i + 1), slotEditor("s" + i, sl) + toggle("s" + i + "del", "刪除這個時段", false));
+        }).join("") +
+        group("", toggle("addSlot", "新增時段", slots.length === 0) + when("addSlot", slotEditor("n", { dow: 0, start: "18:00", minutes: 60 })),
+          "改時段只影響之後的課。已上掉的課記在學生身上,不會因為刪掉時段而消失。"));
+    },
+    addMember: function (cid) {
+      var c = klass(cid), cand = active().filter(function (st) { return !c.members.some(function (m) { return m.studentId === st.id && !m.leftAt; }); });
+      if (!cand.length) {
+        return openSheet({ title: "加入學生", left: CANCEL, body: unavailable("person3", "沒有可加入的學生", "名冊上的學生都已經在這個班裡了") });
+      }
+      // 同 App 1.0.1:可以一次勾選好幾位
+      formSheet("addMember", "加入學生", '<input type="hidden" name="cid" value="' + esc(cid) + '">' +
+        group("", cand.map(function (st) { return toggle("m_" + st.id, esc(st.name), false); }).join(""),
+          "可以一次勾選好幾位,再按右上角的「加入」。"), "加入");
+    },
+    addTeacher: function () {
+      var itemGroup = function (n) {
+        return group("授課項目 " + n, textField("i" + n + "name", "項目名稱(例：英文、數學)", "", ' maxlength="10"') +
+          segField("i" + n + "mode", [["hourly", "鐘點費"], ["share", "比例"]], "hourly") +
+          when("i" + n + "mode=hourly", stepper("i" + n + "hourly", "鐘點費", 600, 0, 5000, 50, "NT$", " / 堂")) +
+          when("i" + n + "mode=share", stepper("i" + n + "share", "比例", 50, 0, 100, 5, "", "%")));
+      };
+      formSheet("addTeacher", "新增老師",
+        group("", textField("name", "姓名(例：陳老師)", "", ' maxlength="10"')) +
+        group("預設拆帳(沒指定項目的課)", segField("mode", [["hourly", "鐘點費"], ["share", "比例"]], "hourly") +
+          when("mode=hourly", stepper("hourly", "鐘點費", 600, 0, 5000, 50, "NT$", " / 堂")) +
+          when("mode=share", stepper("share", "比例", 50, 0, 100, 5, "", "%")),
+          "外聘老師是成年人,姓名留在老師手機即可——不做帳號、不做第二個使用者。") +
+        itemGroup(1) + itemGroup(2) + itemGroup(3) +
+        '<p class="foot">同一位老師教不同科目、談不同費用時填(例:英文鐘點 600、數學鐘點 400),沒填名字的項目不會存。排課時選他上哪一項,應付就照那一項算。App 版可以加更多項。</p>');
+    }
+  };
+
+  function packageForm(sid, kind) {
+    var mat = kind === "material", joined = myClasses(sid);
+    var six = new Date(T); six.setMonth(six.getMonth() + 6);
+    var body = '<input type="hidden" name="sid" value="' + sid + '"><input type="hidden" name="kind" value="' + kind + '">';
+    body += mat
+      ? group("教材", textField("item", "品名(例：小奏鳴曲集)", "", ' maxlength="20"') + stepper("paid", "費用", 300, 0, 200000, 100, "NT$"))
+      : group("學費", stepper("total", "堂數", 10, 1, 200, 1, "", " 堂") + stepper("paid", "金額", 8000, 0, 200000, 500, "NT$") +
+          '<div class="row lc dim"><span class="k">換算單堂</span><span class="v" data-per="1"></span></div>' +
+          toggle("hasExpiry", "有效期", false) + when("hasExpiry", dateField("expires", "到期日", iso(six))));
+    if (!mat && joined.length) {
+      body += group("", picker("classId", "用於", [["", "個別課(通用)"]].concat(joined.map(function (c) { return [c.id, c.name]; })), ""),
+        "綁定班級後,這個包只會被那個班的課扣掉。同時上個別課與團班時,不綁定的話團班課會扣到個別課的包。");
+    }
+    body += group("收款", paymentEditor({ method: "cash", last5: "", receivedAt: T, declaredPaidAt: null }),
+      mat ? "教材費當月直接認列收入,不算預收——書給出去就結清了。" : "學費是預收:收款當下還沒賺到,上完課才逐堂認列。");
+    formSheet("pkg", mat ? "新增教材費" : "新增堂數包", body);
+  }
+
+  function readForm(form) {
+    var v = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name) return;
+      v[el.name] = el.type === "checkbox" ? el.checked : (el.value || "").trim();
+    });
+    return v;
+  }
+  function num(x) { var n = Number(x); return isFinite(n) ? n : 0; }
+
+  function submitForm(form) {
+    var f = form.getAttribute("data-form"), v = readForm(form);
+    if (f === "extra") {
+      if (!v.sid) return toast("請選擇學生");
+      var xd = fromIso(v.date) || T, xs = R.toMin(v.start || "18:00");
+      xd.setHours(Math.floor(xs / 60), xs % 60, 0, 0);
+      if (v.cls && !classesOf(v.sid).some(function (c) { return c.id === v.cls; })) return toast(student(v.sid).name + " 不在這個班");
+      var r = R.scheduleExtra(S, { studentId: v.sid, at: xd, minutes: num(v.min) || 60, kind: v.kind || "makeup",
+        classId: v.cls || null, teacherId: v.cls || v.teacher === "me" ? null : v.teacher,
+        teacherItemId: v.cls ? null : itemOfForm(v, "teacher", "") });
+      if (r.error) return toast(student(v.sid).name + "這個時間已經有一堂課了,請換個時間");
+      closeSheet(); render();
+      return toast("已排好 " + (xd.getMonth() + 1) + "月" + xd.getDate() + "日 " + hm(xd) + " 的" + extraLabel(r.session));
+    }
+    if (f === "move") {
+      var md = fromIso(v.date) || T, ms = R.toMin(v.start || "18:00"), mf = fromIso(v.from), mfs = R.toMin(v.fromStart);
+      md.setHours(Math.floor(ms / 60), ms % 60, 0, 0);
+      mf.setHours(Math.floor(mfs / 60), mfs % 60, 0, 0);
+      var mr = R.reschedule(S, { studentId: v.sid, from: mf, at: md, minutes: num(v.min) || 60, slotId: v.slot,
+        teacherId: v.teacher === "me" ? null : v.teacher, teacherItemId: itemOfForm(v, "teacher", "") });
+      if (mr.error) return toast(mr.error === "slotTaken" ? student(v.sid).name + "這個時間已經有一堂課了,請換個時間"
+        : mr.error === "attendedCannotMove" ? "這一堂已經簽到了,要先撤銷簽到才能調課" : "這一堂已經調過了");
+      closeSheet(); render();
+      return toast("已調到 " + (md.getMonth() + 1) + "月" + md.getDate() + "日 " + hm(md));
+    }
+    if (f === "moveClass") {
+      var cd = fromIso(v.date) || T, cs = R.toMin(v.start || "18:00"), cf = fromIso(v.from), cfs = R.toMin(v.fromStart);
+      cd.setHours(Math.floor(cs / 60), cs % 60, 0, 0);
+      cf.setHours(Math.floor(cfs / 60), cfs % 60, 0, 0);
+      var cr = R.rescheduleClass(S, { classId: v.cid, from: cf, at: cd, minutes: num(v.min) || 60 });
+      if (cr.error) return toast(cr.error === "memberBusy" ? cr.name + "這個時間已經有課了,整班沒辦法移過去"
+        : cr.error === "memberAttended" ? cr.name + "這一堂已經簽到了,要先撤銷簽到" : "這一堂已經調過了");
+      closeSheet(); render();
+      return toast("全班已調到 " + (cd.getMonth() + 1) + "月" + cd.getDate() + "日 " + hm(cd));
+    }
+    if (f === "addMember") {
+      var mc = klass(v.cid), picked = Object.keys(v).filter(function (k) { return k.indexOf("m_") === 0 && v[k]; });
+      if (!picked.length) return toast("請勾選要加入的學生");
+      picked.forEach(function (k) { mc.members.push({ studentId: k.slice(2), joinedAt: T, leftAt: null }); });
+      closeSheet(); render();
+      return toast("已加入 " + picked.length + " 位");
+    }
+    if (f === "addStudent") {
+      if (!v.name) return toast("請輸入姓名");
+      var id = R.newId("st");
+      S.students.push({ id: id, name: v.name, subject: v.subject || "", price: num(v.price), guardianTitle: v.guardian,
+        phone: v.phone, note: v.note, statusNote: v.statusNote, isTrial: !!v.trial, trialPrice: num(v.trialPrice), archivedAt: null });
+      S.slots.push({ id: R.newId("sl"), dow: num(v.dow), start: v.start || "18:00", minutes: num(v.min) || 60,
+        studentId: id, classId: null, teacherId: teacherOf(v.teacher), teacherItemId: itemOfForm(v, "teacher", "") });
+      closeSheet(); ui.stack.students = [{ v: "students" }, { v: "student", arg: id }]; ui.tab = "students"; render(true);
+      toast("已新增 " + v.name);
+    } else if (f === "editStudent") {
+      var st = student(v.sid);
+      if (!v.name) return toast("請輸入姓名");
+      st.name = v.name; st.subject = v.subject; st.price = num(v.price); st.statusNote = v.statusNote;
+      st.guardianTitle = v.guardian; st.phone = v.phone; st.note = v.note;
+      S.slots.filter(function (s) { return s.studentId === v.sid; }).forEach(function (sl, i) {
+        if (v["s" + i + "del"]) { S.slots = S.slots.filter(function (x) { return x !== sl; }); return; }
+        sl.dow = num(v["s" + i + "dow"]); sl.start = v["s" + i + "start"] || sl.start; sl.minutes = num(v["s" + i + "min"]) || sl.minutes;
+        if (v["s" + i + "teacher"] !== undefined) {
+          sl.teacherId = teacherOf(v["s" + i + "teacher"]);
+          sl.teacherItemId = itemOfForm(v, "s" + i + "teacher", "s" + i);
+        }
+      });
+      if (v.addSlot) S.slots.push({ id: R.newId("sl"), dow: num(v.ndow), start: v.nstart || "18:00", minutes: num(v.nmin) || 60,
+        studentId: v.sid, classId: null, teacherId: teacherOf(v.nteacher), teacherItemId: itemOfForm(v, "nteacher", "n") });
+      closeSheet(); render(); toast("已儲存");
+    } else if (f === "pkg") {
+      var mat = v.kind === "material";
+      if (mat && !v.item) return toast("請輸入品名");
+      if (mat && !num(v.paid)) return toast("請輸入費用");
+      var p = { id: R.newId("p"), studentId: v.sid, total: mat ? 0 : Math.max(1, num(v.total)), paid: num(v.paid),
+        expires: !mat && v.hasExpiry && v.expires ? fromIso(v.expires) : null, purchasedAt: fromIso(v.received) || T,
+        receivedAt: fromIso(v.received) || T, declaredPaidAt: v.hasDeclared ? fromIso(v.declared) : null,
+        feeKind: mat ? "material" : "tuition", itemName: mat ? v.item : "", classId: v.classId || null,
+        method: v.method || "cash", last5: v.method === "transfer" ? v.last5 : "", refundedAt: null, refundedAmount: 0,
+        receiptSignature: null, receiptSigner: "" };
+      S.packages.push(p); render(); openReceipt(p.id);   // 剛收錢就把收據給出來,不必再去翻
+    } else if (f === "editPackage") {
+      var ep = R.byId(S.packages, v.pid);
+      if (ep.feeKind === "material") { ep.itemName = v.item; ep.paid = num(v.paid); }
+      else {
+        ep.total = Math.max(R.usedLessons(S, ep), num(v.total)); ep.paid = num(v.paid);
+        ep.expires = v.hasExpiry && v.expires ? fromIso(v.expires) : null;
+      }
+      closeSheet(); render(); toast("已儲存");
+    } else if (f === "refund") {
+      var rp = R.byId(S.packages, v.pid);
+      rp.refundedAt = T; rp.refundedAmount = num(v.amount);
+      if (v.endTeaching) { student(rp.studentId).archivedAt = T; ui.stack.students = [{ v: "students" }]; }
+      closeSheet(); render(true); toast("已退費 " + money(rp.refundedAmount) + (v.endTeaching ? ",並結束上課" : ""));
+    } else if (f === "addClass" || f === "editClass") {
+      if (!v.name) return toast("請輸入班名");
+      var tid = v.teacher === "me" ? null : v.teacher;
+      if (f === "addClass") {
+        var cid = R.newId("c");
+        S.classes.push({ id: cid, name: v.name, subject: v.subject, price: num(v.price), teacherId: tid,
+          teacherItemId: itemOfForm(v, "teacher", ""), members: [] });
+        S.slots.push({ id: R.newId("sl"), dow: num(v.dow), start: v.start || "18:00", minutes: num(v.min) || 60,
+          studentId: null, classId: cid, teacherId: null });
+        closeSheet(); ui.stack.students = [{ v: "students" }, { v: "classes" }, { v: "class", arg: cid }]; render(true);
+        toast("已建立 " + v.name);
+      } else {
+        var c = klass(v.cid); c.name = v.name; c.subject = v.subject; c.price = num(v.price); c.teacherId = tid;
+        c.teacherItemId = itemOfForm(v, "teacher", "");
+        classSlots(v.cid).forEach(function (sl, i) {
+          if (v["s" + i + "del"]) { S.slots = S.slots.filter(function (x) { return x !== sl; }); return; }
+          sl.dow = num(v["s" + i + "dow"]); sl.start = v["s" + i + "start"] || sl.start; sl.minutes = num(v["s" + i + "min"]) || sl.minutes;
+        });
+        if (v.addSlot) S.slots.push({ id: R.newId("sl"), dow: num(v.ndow), start: v.nstart || "18:00", minutes: num(v.nmin) || 60,
+          studentId: null, classId: v.cid, teacherId: null });
+        closeSheet(); render(); toast("已儲存");
+      }
+    } else if (f === "addTeacher") {
+      if (!v.name) return toast("請輸入姓名");
+      var items = [1, 2, 3].filter(function (n) { return v["i" + n + "name"]; }).map(function (n) {
+        return { id: R.newId("ti"), name: v["i" + n + "name"], mode: v["i" + n + "mode"] || "hourly",
+          hourly: num(v["i" + n + "hourly"]), sharePct: num(v["i" + n + "share"]) };
+      });
+      S.teachers.push({ id: R.newId("t"), name: v.name, mode: v.mode, hourly: num(v.hourly), sharePct: num(v.share), items: items });
+      closeSheet(); render(); toast("已新增 " + v.name);
+    }
+  }
+
+  // =====================================================================
+  // 互動
+  // =====================================================================
+  function doAttend(el, after) {
+    var f = findSpec(el.getAttribute("data-day"), el.getAttribute("data-slot"), el.getAttribute("data-sid"));
+    if (!f) return;
+    var s = R.attend(S, f.spec, f.at);
+    if (!s) return toast("這堂已經登記過了");
+    if (s.kind !== "trial" && !s.packageId) toast(student(s.studentId).name + " 沒有可用的堂數包,這堂記為欠堂");
+    render();
+    if (after === "pending") return openPending();
+    // 一對一:點 = 扣堂 + 跳出分享卡。團課用「全部簽到」後再逐一開卡,免得連續彈出多張。
+    if (!f.spec.classId) openCard(s.id);
+  }
+  /** 缺席:扣堂,但不跳回報卡 */
+  function doNoShow(el, after) {
+    var f = findSpec(el.getAttribute("data-day"), el.getAttribute("data-slot"), el.getAttribute("data-sid"));
+    if (!f) return;
+    var s = R.attend(S, f.spec, f.at, true);
+    if (!s) return toast("這堂已經登記過了");
+    render();
+    if (after === "pending") openPending(); else closeSheet();
+    toast(s.packageId ? "已記為缺席,扣一堂" : "已記為缺席,沒有可用的堂數包,記為欠堂");
+  }
+  function doMark(el, status, after) {
+    var f = findSpec(el.getAttribute("data-day"), el.getAttribute("data-slot"), el.getAttribute("data-sid"));
+    if (!f) return;
+    R.mark(S, f.spec, f.at, status);
+    render();
+    if (after === "pending") openPending(); else closeSheet();
+    toast(status === "leave" ? "已記為請假,不扣堂" : "已記為老師取消,不扣堂");
+  }
+
+  // ---- 滑動列(swipeActions)與長按(contextMenu) ----
+  // 手勢結束後瀏覽器還會補一個 click;用旗標吞掉,不然放開手指會誤點到下面的東西。
+  // 旗標在下一次按下時清掉,所以就算那個 click 沒有出現也不會卡住。
+  var drag = null, lp = null, suppressClick = false;
+  function closeSwipes(except) {
+    Array.prototype.forEach.call(document.querySelectorAll(".sw-body"), function (b) {
+      if (b !== except && b._open) { b.style.transform = ""; b._open = 0; }
+    });
+  }
+  document.addEventListener("pointerdown", function (e) {
+    suppressClick = false;
+    var t = e.target.closest ? e.target : null;
+    if (!t) return;
+    var body = t.closest(".sw-body");
+    if (!t.closest(".sw-act")) closeSwipes(body);
+    if (body && body._open) {          // 點已經滑開的列 = 收回去,不觸發列本身
+      body.style.transform = ""; body._open = 0; suppressClick = true; return;
+    }
+    if (body) drag = { body: body, x: e.clientX, y: e.clientY, dx: 0, active: false, id: e.pointerId };
+    var row = t.closest("[data-lp]");
+    if (row && !t.closest("button")) {
+      lp = { x: e.clientX, y: e.clientY, t: setTimeout(function () {
+        lp = null; suppressClick = true; openLessonMenu(row);
+      }, 550) };
+    }
+  });
+  document.addEventListener("pointermove", function (e) {
+    if (lp && (Math.abs(e.clientX - lp.x) > 8 || Math.abs(e.clientY - lp.y) > 8)) { clearTimeout(lp.t); lp = null; }
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.active) {
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { drag.active = true; drag.body.style.transition = "none"; }
+      else if (Math.abs(dy) > 8) { drag = null; return; }
+      else return;
+    }
+    var sw = drag.body.parentNode, lead = sw.querySelector(".sw-act.lead"), trail = sw.querySelector(".sw-act.trail");
+    var x = Math.max(trail ? -trail.offsetWidth : 0, Math.min(lead ? lead.offsetWidth : 0, dx));
+    drag.body.style.transform = x ? "translateX(" + x + "px)" : "";
+    drag.dx = x;
+  });
+  function endDrag() {
+    if (lp) { clearTimeout(lp.t); lp = null; }
+    if (!drag) return;
+    var d = drag; drag = null;
+    if (!d.active) return;
+    d.body.style.transition = "";
+    var sw = d.body.parentNode, lead = sw.querySelector(".sw-act.lead"), trail = sw.querySelector(".sw-act.trail"), snap = 0;
+    if (d.dx > 0 && lead && d.dx > lead.offsetWidth / 2) snap = lead.offsetWidth;
+    if (d.dx < 0 && trail && -d.dx > trail.offsetWidth / 2) snap = -trail.offsetWidth;
+    d.body.style.transform = snap ? "translateX(" + snap + "px)" : "";
+    d.body._open = snap;
+    suppressClick = true;
+  }
+  document.addEventListener("pointerup", endDrag);
+  document.addEventListener("pointercancel", endDrag);
+  document.addEventListener("contextmenu", function (e) {
+    var row = e.target.closest && e.target.closest("[data-lp]");
+    if (row) { e.preventDefault(); if (lp) { clearTimeout(lp.t); lp = null; } suppressClick = true; openLessonMenu(row); }
+  });
+
+  document.addEventListener("click", function (e) {
+    if (suppressClick) { suppressClick = false; e.preventDefault(); e.stopPropagation(); return; }
+    var tab = e.target.closest && e.target.closest("#tabs button");
+    if (tab) {
+      var t = tab.getAttribute("data-tab");
+      if (t === ui.tab) ui.stack[t] = ui.stack[t].slice(0, 1);   // 再點一次目前的分頁 → 回到最上層
+      ui.tab = t; closeSheet(); render(true); return;
+    }
+    if (e.target.getAttribute && e.target.getAttribute("data-backdrop")) { closeSheet(); return; }
+    var b = e.target.closest && e.target.closest("[data-act]");
+    if (!b) return;
+    var act = b.getAttribute("data-act"), arg = b.getAttribute("data-arg");
+    if (b.closest(".sw-act")) closeSwipes(null);
+    switch (act) {
+      case "back": back(); break;
+      case "push": push(b.getAttribute("data-v"), arg); break;
+      case "openStudent": ui.tab = "students"; ui.stack.students = [{ v: "students" }, { v: "student", arg: arg }]; render(true); break;
+      case "mode": ui.mode = b.getAttribute("data-v"); render(true); break;
+      case "calmove": ui.calMonth = new Date(ui.calMonth.getFullYear(), ui.calMonth.getMonth() + Number(b.getAttribute("data-v")), 1); render(); break;
+      case "calday": ui.calDay = fromIso(b.getAttribute("data-day")); render(); break;
+      case "attend": doAttend(b, b.getAttribute("data-from")); break;
+      case "leave": doMark(b, "leave", b.getAttribute("data-from")); break;
+      case "cancel": doMark(b, "teacherCancel", b.getAttribute("data-from")); break;
+      case "noShow": doNoShow(b, b.getAttribute("data-from")); break;
+      case "attendAll":
+        var day = fromIso(b.getAttribute("data-day")), key = b.getAttribute("data-key"), n = 0;
+        R.daySpecs(S, day).forEach(function (sp) { if (R.groupKey(sp) === key && R.attend(S, sp, R.atTime(day, sp.start))) n++; });
+        render(); toast(n ? "已簽到 " + n + " 位" : "這一組都已經登記過了"); break;
+      case "undo": R.undo(S, b.getAttribute("data-sess")); render(); toast("已撤銷"); break;
+      case "extra":
+        openExtra({ studentId: b.getAttribute("data-sid") || "", day: fromIso(b.getAttribute("data-day")) || T,
+          start: b.getAttribute("data-start") || nextWholeHour(), minutes: num(b.getAttribute("data-min")) || 60,
+          kind: "makeup", classId: b.getAttribute("data-cls") || "" });
+        break;
+      case "move":
+        closeSheet();
+        openMove({ studentId: b.getAttribute("data-sid"), day: fromIso(b.getAttribute("data-day")) || T,
+          fromDay: fromIso(b.getAttribute("data-from")), from: b.getAttribute("data-from"),
+          start: b.getAttribute("data-start"), minutes: num(b.getAttribute("data-min")) || 60,
+          teacherId: b.getAttribute("data-teacher") || "", teacherItemId: b.getAttribute("data-item") || "",
+          slotId: b.getAttribute("data-slot") });
+        break;
+      case "pickSuggest":
+        var sf = b.closest("form");
+        if (sf) {
+          sf.elements.date.value = b.getAttribute("data-date"); sf.elements.start.value = b.getAttribute("data-start");
+          Array.prototype.forEach.call(sf.querySelectorAll('[data-act="pickSuggest"]'), function (x) { x.classList.toggle("picked", x === b); });
+        }
+        break;
+      case "moveClass":
+        closeSheet();
+        openMoveClass({ cid: b.getAttribute("data-cid"), day: fromIso(b.getAttribute("data-day")) || T,
+          fromDay: fromIso(b.getAttribute("data-from")), from: b.getAttribute("data-from"),
+          start: b.getAttribute("data-start"), minutes: num(b.getAttribute("data-min")) || 60 });
+        break;
+      case "cancelMove":
+        closeSheet();
+        if (R.cancelReschedule(S, b.getAttribute("data-sess"))) { render(); toast("已取消調課,回到原本的時間"); }
+        else toast("新的那一堂已經上過了,要先到學生頁撤銷簽到");
+        break;
+      case "cancelExtra":
+        closeSheet();
+        if (R.cancelExtra(S, b.getAttribute("data-sess"))) { render(); toast("已刪除這堂臨時課"); }
+        else toast("已上課的不能刪除,要先到學生頁撤銷簽到");
+        break;
+      case "card": openCard(b.getAttribute("data-sess")); break;
+      case "sign": openSign(b.getAttribute("data-kind"), b.getAttribute("data-id")); break;
+      case "padClear":
+        var cv = $("sigPad"), cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height); cv._drawn = false; break;
+      case "saveSig":
+        var pad = $("sigPad"), kind = b.getAttribute("data-kind"), sid = b.getAttribute("data-id");
+        if (!pad._drawn) return toast("請先在白色區域簽名");
+        var signer = $("signer").value.trim();
+        if (kind === "receipt") {
+          var rp = R.byId(S.packages, sid); rp.receiptSignature = pad.toDataURL("image/png"); rp.receiptSigner = signer;
+          render(); openReceipt(sid);
+        } else {
+          var ss = R.byId(S.sessions, sid);
+          ss.signature = pad.toDataURL("image/png"); ss.signer = signer || R.salutation(student(ss.studentId)); ss.signedAt = new Date();
+          render(); openCard(sid);
+        }
+        toast("已簽名"); break;
+      case "clearSig": var cs = R.byId(S.sessions, b.getAttribute("data-sess")); cs.signature = null; cs.signer = ""; render(); openCard(cs.id); break;
+      case "clearReceiptSig": var cr = R.byId(S.packages, b.getAttribute("data-pkg")); cr.receiptSignature = null; cr.receiptSigner = ""; render(); openReceipt(cr.id); break;
+      case "shareCard":
+        var sc = R.byId(S.sessions, b.getAttribute("data-sess")), bal = R.balance(S, sc.studentId, NOW);
+        var txt = sc.report === undefined ? defaultReport(sc) : sc.report;
+        share((txt ? txt : "") + (sc.kind === "trial" ? "" : (txt ? "\n" : "") + balLong(bal)), $("paper")); break;
+      case "reminders": openReminders(); break;
+      case "reminder": openReminder(b.getAttribute("data-sid"), b.getAttribute("data-slot")); break;
+      case "shareReminder": share(reminderInfo(b.getAttribute("data-sid"), b.getAttribute("data-slot")).text, $("remCard")); break;
+      case "receipt": openReceipt(b.getAttribute("data-pkg")); break;
+      case "shareReceipt": share(receiptText(R.byId(S.packages, b.getAttribute("data-pkg"))), $("rcCard")); break;
+      case "tcard": openTeacherCard(b.getAttribute("data-tid"), 7); break;
+      case "tdays": openTeacherCard(b.getAttribute("data-tid"), Number(b.getAttribute("data-v"))); break;
+      case "shareTeacher": share(teacherCardText(b.getAttribute("data-tid"), Number(b.getAttribute("data-days")))); break;
+      case "pending": openPending(); break;
+      case "guide": openGuide(); break;
+      case "guideTopic": openGuideTopic(arg); break;
+      case "pay":
+        var tid = b.getAttribute("data-tid"), row = R.monthSummary(S, NOW).teachers.filter(function (x) { return x.teacher.id === tid; })[0];
+        if (!row) break;
+        S.payments.push({ id: R.newId("pay"), teacherId: tid, amount: row.unpaid, paidAt: NOW, month: R.monthKey(NOW) });
+        render(); toast("已記錄付給" + row.teacher.name + " " + money(row.unpaid)); break;
+      case "unpay":
+        // 同 App 1.0.1:按錯「標記已付」可以取消,一次撤回本月最近一筆
+        var ut = b.getAttribute("data-tid"), mk = R.monthKey(NOW),
+          ups = S.payments.filter(function (p) { return p.teacherId === ut && p.month === mk; });
+        if (!ups.length) break;
+        var last = ups.reduce(function (a, p) { return p.paidAt > a.paidAt ? p : a; });
+        var tn = R.byId(S.teachers, ut).name;
+        openActions("取消已付?", "取消付給" + tn + "的 " + money(last.amount) + "(" + (last.paidAt.getMonth() + 1) + "/" + last.paidAt.getDate() +
+          " 標記)。取消後這筆會回到未付,報表也會跟著改。",
+          [{ label: "取消已付", act: "confirmUnpay", red: true, data: ' data-pid="' + last.id + '"' }]);
+        break;
+      case "confirmUnpay":
+        var upid = b.getAttribute("data-pid");
+        S.payments = S.payments.filter(function (p) { return p.id !== upid; });
+        closeSheet(); render(); toast("已取消,這筆回到未付"); break;
+      case "convertTrial": var tr = student(arg); tr.isTrial = false; render(); toast(tr.name + " 已轉為正式學生"); break;
+      case "endTeaching":
+        openActions("結束上課", "移至「教過的學生」。資料不會刪除,之後可以恢復,也能依年份查回來。",
+          [{ label: "結束上課", act: "confirmEnd", data: ' data-arg="' + arg + '"' }]); break;
+      case "confirmEnd": student(arg).archivedAt = T; ui.stack.students = [{ v: "students" }]; closeSheet(); render(true); toast("已移至「教過的學生」"); break;
+      case "restore": student(arg).archivedAt = null; render(); toast("已恢復"); break;
+      case "deleteStudent":
+        var ds = student(arg);
+        openActions("永久刪除「" + ds.name + "」?", "將一併刪除 " + S.packages.filter(function (p) { return p.studentId === arg; }).length +
+          " 個堂數包、" + S.sessions.filter(function (s) { return s.studentId === arg; }).length + " 筆上課紀錄,以及累計的收款紀錄。無法復原。",
+          [{ label: "永久刪除", act: "confirmDelete", red: true, data: ' data-arg="' + arg + '"' }]); break;
+      case "confirmDelete":
+        S.students = S.students.filter(function (s) { return s.id !== arg; });
+        S.packages = S.packages.filter(function (p) { return p.studentId !== arg; });
+        S.sessions = S.sessions.filter(function (s) { return s.studentId !== arg; });
+        S.slots = S.slots.filter(function (s) { return s.studentId !== arg; });
+        S.classes.forEach(function (c) { c.members = c.members.filter(function (m) { return m.studentId !== arg; }); });
+        closeSheet(); render(); toast("已永久刪除"); break;
+      case "endClass":
+        openActions("結束「" + klass(arg).name + "」?", "移到「教過的團班」。資料不會刪除,之後可以恢復。",
+          [{ label: "結束團班", act: "confirmEndClass", data: ' data-arg="' + arg + '"' }]); break;
+      case "confirmEndClass":
+        klass(arg).archivedAt = T; ui.stack.students = [{ v: "students" }, { v: "classes" }];
+        closeSheet(); render(true); toast("已移至「教過的團班」"); break;
+      case "restoreClass": klass(arg).archivedAt = null; render(); toast("已恢復"); break;
+      case "deleteClass":
+        var dc = klass(arg), bound = S.packages.filter(function (p) { return p.classId === arg; }).length;
+        openActions("永久刪除「" + dc.name + "」?", "班級資料、每週時段與成員名單會刪除,無法復原。學生在這班上過的 " +
+          classAttended(arg).length + " 人次課與收款屬於學生,全部保留,報表照常計入。" +
+          (bound ? "綁定這班的 " + bound + " 筆收費會改成通用,剩下的堂數個別課也能扣。" : ""),
+          [{ label: "永久刪除", act: "confirmDeleteClass", red: true, data: ' data-arg="' + arg + '"' }]); break;
+      case "confirmDeleteClass":
+        S.packages.forEach(function (p) { if (p.classId === arg) p.classId = null; });
+        S.slots = S.slots.filter(function (x) { return x.classId !== arg; });
+        S.classes = S.classes.filter(function (c) { return c.id !== arg; });
+        closeSheet(); render(); toast("已永久刪除"); break;
+      case "leaveClass": klass(arg).members.forEach(function (m) { if (m.studentId === b.getAttribute("data-sid") && !m.leftAt) m.leftAt = T; });
+        render(); toast("已退班,退班前的紀錄都留著"); break;
+      case "rejoin": klass(arg).members.forEach(function (m) { if (m.studentId === b.getAttribute("data-sid")) m.leftAt = null; });
+        render(); toast("已回班"); break;
+      case "joinClass": klass(arg).members.push({ studentId: b.getAttribute("data-sid"), joinedAt: T, leftAt: null });
+        closeSheet(); render(); toast(student(b.getAttribute("data-sid")).name + " 已加入"); break;
+      case "unrefund": var ur = R.byId(S.packages, b.getAttribute("data-pkg")); ur.refundedAt = null; ur.refundedAmount = 0;
+        closeSheet(); render(); toast("已取消退費"); break;
+      case "form": FORMS[b.getAttribute("data-v")](arg); break;
+      case "step":
+        var stp = b.closest("[data-stepper]"), inp = stp.querySelector("input"), step = +stp.getAttribute("data-step");
+        var nv = Math.max(+stp.getAttribute("data-min"), Math.min(+stp.getAttribute("data-max"), +inp.value + step * Number(b.getAttribute("data-d"))));
+        inp.value = nv; stp.querySelector(".sv").textContent = stepText(stp.getAttribute("data-prefix"), nv, stp.getAttribute("data-suffix"));
+        updateWhen(stp.closest("form")); break;
+      case "radio":
+        var grp = b.closest(".seg"), hid = b.closest(".frow").querySelector('input[type="hidden"]');
+        hid.value = b.getAttribute("data-v");
+        Array.prototype.forEach.call(grp.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        updateWhen(b.closest("form")); break;
+      case "summary": openSummary(); break;
+      case "download":
+        try {
+          var blob = new Blob(["﻿" + csv()], { type: "text/csv;charset=utf-8" });
+          var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+          a.download = "課約_上課紀錄_" + R.monthKey(NOW) + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+          toast("如果瀏覽器沒有開始下載,請改用「複製 CSV」");   // 不宣稱成功:有些檢視器不允許網頁下載
+        } catch (err) { toast("這個瀏覽器不允許下載,請改用「複製 CSV」"); }
+        break;
+      case "copyCsv": copy(csv(), $("csvText")); break;
+      case "backup":
+        try {
+          var bk = new Blob([JSON.stringify({ format: BACKUP_FORMAT, version: 1, exportedAt: new Date(),
+            settings: { teacherName: ui.teacherName, studio: ui.studio }, data: S }, null, 1)], { type: "application/json" });
+          var ba = document.createElement("a"); ba.href = URL.createObjectURL(bk);
+          ba.download = "課約示範版備份_" + iso(NOW) + ".json"; document.body.appendChild(ba); ba.click(); ba.remove();
+          ui.lastBackupAt = new Date(); render();
+          toast("如果瀏覽器沒有開始下載,表示這個檢視器不允許網頁下載");
+        } catch (err) { toast("這個瀏覽器不允許下載"); }
+        break;
+      case "restorePick": $("restoreFile").click(); break;
+      // 示範資料(DemoData):空的帳本才能載入;清除後回到空的(App 版只刪示範的那些,
+      // 網頁版全部都是示範資料,所以直接清空)
+      case "demoLoad":
+        if (!isEmptyLedger()) { toast("已經有資料了,示範資料只能載入到空的帳本"); break; }
+        S = seed(); render(true); openActions("已載入示範資料",
+          "7 位學生、1 個團班、2 位外聘老師,以及過去兩週的上課紀錄。試完之後,到「設定」→「資料」按「清除示範資料」就會全部拿掉。",
+          [{ label: "好", act: "close" }]);
+        break;
+      case "demoClear":
+        openActions("清除示範資料?", "網頁示範版會清空全部資料,回到空的帳本。(App 版只刪示範的那些,你自己新增的會留著。)",
+          [{ label: "全部清除", act: "demoClearGo", red: true }]);
+        break;
+      case "demoClearGo":
+        S = { students: [], teachers: [{ id: "me", name: "我", isSelf: true }], classes: [], slots: [],
+              packages: [], sessions: [], payments: [] };
+        closeSheet(); render(true); toast("已清除示範資料");
+        break;
+      case "restoreGo":
+        if (pendingRestore) {
+          S = pendingRestore.data; R.reserveIds(S); ui.teacherName = pendingRestore.settings.teacherName || "";
+          ui.studio = pendingRestore.settings.studio || ""; pendingRestore = null;
+          closeSheet(); render(true); toast("已還原");
+        }
+        break;
+      case "theme":
+        var th = b.getAttribute("data-v");
+        if (th === "system") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", th);
+        render(); break;
+      case "reset": S = seed(); ui = newUi(); closeSheet(); render(true); toast("已重設示範資料"); break;
+      case "close": closeSheet(); break;
+    }
+  });
+
+  document.addEventListener("submit", function (e) {
+    var form = e.target.closest && e.target.closest("form[data-form]");
+    if (!form) return;
+    e.preventDefault();
+    submitForm(form);
+  });
+  document.addEventListener("change", function (e) {
+    if (e.target.id === "restoreFile") return readBackup(e.target);
+    var f = e.target.closest && e.target.closest("form"); if (f) updateWhen(f);
+  });
+
+  // ---- 備份與還原(BackupService)。網頁版:下載 / 讀回一個 JSON 檔 ----
+  var BACKUP_FORMAT = "tutorledger-web-demo-backup", pendingRestore = null;
+  var ISO_DATE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
+  /** 讀檔、驗證,通過才問要不要換掉。壞檔案一律在動資料之前擋下。 */
+  function readBackup(input) {
+    var file = input.files && input.files[0];
+    input.value = "";
+    if (!file) return;
+    file.text().then(function (text) {
+      var o;
+      try { o = JSON.parse(text, function (k, v) { return typeof v === "string" && ISO_DATE.test(v) ? new Date(v) : v; }); }
+      catch (err) { return toast("這不是課約的備份檔"); }
+      if (!o || o.format !== BACKUP_FORMAT) return toast(o && o.format === "tutorledger-backup"
+        ? "這是 App 的備份檔,示範版讀不了" : "這不是課約示範版的備份檔");
+      if (o.version > 1) return toast("這個備份檔比示範版新,讀不了");
+      var d = o.data, keys = ["students", "teachers", "classes", "slots", "packages", "sessions", "payments"];
+      if (!d || keys.some(function (k) { return !Array.isArray(d[k]); })) return toast("備份檔不完整,沒有還原");
+      pendingRestore = { data: d, settings: o.settings || {} };
+      var when = o.exportedAt instanceof Date ? dateText(o.exportedAt) + " " + hm(o.exportedAt) : "";
+      openActions("用這份備份換掉目前的資料?", (when ? "備份時間 " + when + "," : "") + d.students.length + " 位學生、" +
+        d.sessions.length + " 筆上課紀錄。目前的資料會被換掉。",
+        [{ label: "還原", act: "restoreGo", red: true }]);
+    }, function () { toast("讀不到這個檔案"); });
+  }
+  document.addEventListener("input", function (e) {
+    var el = e.target;
+    if (el.id === "reportText") {
+      var s = R.byId(S.sessions, el.getAttribute("data-sess"));
+      s.report = el.value;
+      var paper = $("paper"); if (paper) paper.outerHTML = reportCardHtml(s);
+    } else if (el.getAttribute && el.getAttribute("data-input")) {
+      ui[el.getAttribute("data-input")] = el.value.trim();
+      var p = $("sigPreview"); if (p) p.textContent = sig();
+    } else {
+      var f = el.closest && el.closest("form"); if (f) updateWhen(f);
+    }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+
+  // 配色取自一間音樂教室(對方同意參考):薄荷綠、奶油白、芥末黃、珊瑚粉、色塊條、金線。
+  // 樣式都掛在 data-skin="studio" 底下,原本的藍色是沒有這個屬性時的樣子。
+  document.documentElement.setAttribute("data-skin", "studio");
+  S = seed();
+  ui = newUi();
+  render(true);
+})();
+
+</script>
+</body>
+</html>

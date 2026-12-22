@@ -1,6 +1,6 @@
 """從 src/ 組出單一 HTML。
 
-    python3 build.py                 # 產出 index.html(GitHub Pages 用)
+    python3 build.py                 # 產出 index.html(官方首頁)、demo/index.html(網頁示範)、文章
     python3 build.py fragment.html   # 另外產出不含 <html>/<head> 骨架的片段(claude.ai 會自己包)
 
 規則在 src/rules.js(有測試),畫面在 src/app.js。改完先跑測試:
@@ -27,16 +27,18 @@ GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=tw.tutorledger.app"
 # Google Play 的追蹤:referrer 帶 utm_source=web,Play Console 的「取得使用者」報表看得到
 GOOGLE_PLAY_CTA = GOOGLE_PLAY + "&amp;referrer=utm_source%3Dweb"
 DESC = ("課約是台灣人開發的家教學生管理與堂數帳本 App（iPhone、Android）：學生資料、課表、堂數包一人一頁，下課一鍵扣堂、"
-        "課後回報卡用 LINE 傳給家長、月底收款與認列收入分開對帳。學生資料只存在老師手機。可在網頁先玩示範。")
+        "課後回報卡傳給家長、月底收款與認列收入分開對帳。學生資料只存在老師手機。可在網頁先玩示範。")
 
 css, shell, rules, app = src("style.css"), src("shell.html"), src("rules.js"), src("app.js")
+home = src("home.html").replace("{{APP_STORE}}", APP_STORE_CTA).replace("{{GOOGLE_PLAY}}", GOOGLE_PLAY_CTA)
 
 # 常見問題只寫在 src/faq.json 一個地方:同一份資料產生畫面上的問答與給 Google 的 FAQPage,
 # 兩邊不會說不一樣的話。
 faq = json.loads(src("faq.json"))
-faq_html = '<div class="faq">\n' + "".join(
-    "      <h3>%s</h3>\n      <p>%s</p>\n" % (html.escape(f["q"]), html.escape(f["a"])) for f in faq
-) + "    </div>"
+faq_html = "".join(
+    "    <details%s><summary>%s</summary><p>%s</p></details>\n"
+    % (" open" if i == 0 else "", html.escape(f["q"]), html.escape(f["a"])) for i, f in enumerate(faq)
+)
 
 
 # ---------- 教學文章 ----------
@@ -72,11 +74,11 @@ home_list = '<ul class="article-links">\n'
 for a in articles:
     home_list += '      <li><a href="articles/' + a["slug"] + '.html">' + html.escape(a["title"]) + '</a></li>\n'
 home_list += '      <li><a href="articles/">所有教學文章</a></li>\n    </ul>'
-assert shell.count("<!--ARTICLES-->") == 1
-shell = shell.replace("<!--ARTICLES-->", home_list)
+assert home.count("<!--ARTICLES-->") == 1
+home = home.replace("<!--ARTICLES-->", home_list)
 
-assert shell.count("<!--FAQ-->") == 1
-shell = shell.replace("<!--FAQ-->", faq_html)
+assert home.count("<!--FAQ-->") == 1
+home = home.replace("<!--FAQ-->", faq_html)
 
 # 開發者/網站本身:給搜尋引擎與 AI 助理知道「課約」是誰、怎麼聯絡、App 在哪裡下載
 ORG = {
@@ -87,7 +89,8 @@ ORG = {
     "url": SITE,
     "logo": SITE + "icon-192.png",
     "email": "tutorledger.app@gmail.com",
-    "sameAs": [APP_STORE, GOOGLE_PLAY],
+    "sameAs": [APP_STORE, GOOGLE_PLAY, "https://www.instagram.com/tutorledger.app",
+               "https://www.threads.com/@tutorledger.app"],
 }
 ld = [
     dict({"@context": "https://schema.org"}, **ORG),
@@ -113,8 +116,11 @@ ld = [
         "inLanguage": "zh-Hant-TW",
         "countriesSupported": "TW",
         "url": SITE,
-        "downloadUrl": APP_STORE,
-        "installUrl": APP_STORE,
+        "downloadUrl": [APP_STORE, GOOGLE_PLAY],
+        "installUrl": [APP_STORE, GOOGLE_PLAY],
+        "featureList": ["家教學生管理", "簽到扣堂", "課後回報卡", "請假、補課與調課紀錄", "排課衝突提醒",
+                        "收款與認列收入分開對帳", "收據與退費", "團班", "外聘老師拆帳"],
+        "screenshot": [SITE + "img/" + n + ".jpg" for n in ("today", "report", "reconcile", "students", "month")],
         "image": SITE + "og.jpg",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"},
     },
@@ -157,21 +163,46 @@ def icon_links(prefix):
 
 
 title = "<title>課約｜家教學生管理・堂數帳本 App（台灣人開發）</title>\n"
+demo_title = "<title>網頁示範｜課約 家教堂數帳本</title>\n"
 font = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
         'family=Noto+Sans+TC:wght@400;500;700&family=Quicksand:wght@500;600;700&display=swap">\n')
+# 首頁先用手機內建字型顯示,字型檔晚一點再套,第一屏不用等 Google Fonts
+HOME_FONT_URL = "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap"
+home_font = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+             '<link rel="stylesheet" href="%s" media="print" onload="this.media=\'all\'">\n'
+             '<noscript><link rel="stylesheet" href="%s"></noscript>\n' % (e(HOME_FONT_URL), e(HOME_FONT_URL)))
 style = "<style>\n" + css + "</style>\n"
 body = shell + '\n<script>\n' + rules + "\n" + app + "\n</script>\n"
 
 index = ('<!doctype html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\n'
-         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-         '<style>html,body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);'
-         'padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>\n'
-         + title + icon_links('') + head_meta + font + style + "</head>\n<body>\n" + body + "</body>\n</html>\n")
+         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+         + title + icon_links('') + head_meta + home_font + "<style>\n" + src("home.css") + "</style>\n</head>\n<body>\n"
+         + home + "</body>\n</html>\n")
 io.open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(index)
 print("index.html", len(index.encode("utf-8")), "bytes")
 
+# ---------- 網頁示範 ----------
+DEMO_DESC = "不用下載，直接在網頁上試用課約：簽到扣堂、課後回報卡、月曆、對帳都能按。學生與金額全是假資料，重新整理就復原。"
+demo_meta = ('<meta name="description" content="%s">\n' % e(DEMO_DESC)
+             + '<link rel="canonical" href="%sdemo/">\n' % SITE
+             + '<meta name="apple-itunes-app" content="app-id=6839103093">\n'
+             + '<meta property="og:type" content="website">\n<meta property="og:locale" content="zh_TW">\n'
+             + '<meta property="og:site_name" content="課約">\n<meta property="og:title" content="課約｜網頁示範">\n'
+             + '<meta property="og:description" content="%s">\n' % e(DEMO_DESC)
+             + '<meta property="og:url" content="%sdemo/">\n<meta property="og:image" content="%sog.jpg">\n' % (SITE, SITE)
+             + '<meta name="twitter:card" content="summary_large_image">\n')
+demo = ('<!doctype html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+        '<style>html,body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);'
+        'padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>\n'
+        + demo_title + icon_links('../') + demo_meta + font + style + "</head>\n<body>\n" + body + "</body>\n</html>\n")
+os.makedirs(os.path.join(HERE, "demo"), exist_ok=True)
+io.open(os.path.join(HERE, "demo", "index.html"), "w", encoding="utf-8").write(demo)
+print("demo/index.html", len(demo.encode("utf-8")), "bytes")
+
 if len(sys.argv) > 1:
-    fragment = title + '<meta name="claude:viewport-fit-sides" content="cover">\n' + font + style + body
+    fragment = demo_title + '<meta name="claude:viewport-fit-sides" content="cover">\n' + font + style + body
     io.open(sys.argv[1], "w", encoding="utf-8").write(fragment)
     print(sys.argv[1], len(fragment.encode("utf-8")), "bytes")
 
@@ -210,7 +241,7 @@ CTA += '<p>課約是台灣人開發的家教堂數帳本 App，iPhone、Android 
 CTA += '簽到扣堂、回報家長、月底對帳都能用；學生資料只存在你的手機。</p>\n'
 CTA += '<a class="btn" href="' + APP_STORE_CTA + '">到 App Store 免費下載</a>'
 CTA += '<a class="btn" href="' + GOOGLE_PLAY_CTA + '">到 Google Play 免費下載</a>'
-CTA += '<a class="btn ghost" href="' + UP + '">先玩網頁示範</a>\n</section>\n'
+CTA += '<a class="btn ghost" href="' + UP + 'demo/">先玩網頁示範</a>\n</section>\n'
 
 MAIL = 'tutorledger.app' + '@' + 'gmail.com'
 FOOTER = '<footer>有問題或建議，歡迎來信：<a href="mailto:' + MAIL + '">' + MAIL + '</a>'
@@ -287,7 +318,8 @@ io.open(os.path.join(HERE, "articles", "index.html"), "w", encoding="utf-8").wri
 
 newest = max(a.get("updated", a["date"]) for a in articles)
 pages = list()
-pages.append(("", newest))
+pages.append(("", "2026-12-22"))
+pages.append(("demo/", "2026-12-22"))
 pages.append(("privacy.html", "2026-12-11"))
 pages.append(("articles/", newest))
 for a in articles:

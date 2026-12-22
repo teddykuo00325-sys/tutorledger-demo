@@ -1,8 +1,9 @@
-# 課約 TutorLedger・網頁示範版
+# 課約 TutorLedger・官方網站與網頁示範
 
-給家教老師試用的互動示範:<https://teddykuo00325-sys.github.io/tutorledger-demo/>
+- 官方首頁:<https://teddykuo00325-sys.github.io/tutorledger-demo/>
+- 給家教老師試用的互動示範:<https://teddykuo00325-sys.github.io/tutorledger-demo/demo/>
 
-真正的產品是 iOS 原生 App(另一個 private repo)。這裡**全是假資料**,不上傳任何東西,重新整理就復原。
+真正的產品是 iPhone 與 Android App(另一個 private repo)。示範裡**全是假資料**,不上傳任何東西,重新整理就復原。
 
 ## 結構
 
@@ -10,11 +11,13 @@
 src/rules.js     規則層:扣堂、選包、對帳、衝突、到期、待確認、外聘課表。純函式,不碰畫面
 src/app.js       畫面與互動。所有計算都呼叫 rules.js,這裡只負責取資料與排版
 src/style.css    樣式。色票對齊 iOS 版(BrandPrimary 四種版本),Liquid Glass 外觀
-src/shell.html   頁面外框與說明文字
+src/home.html    官方首頁內容;src/home.css 是首頁樣式
+src/shell.html   網頁示範的外框與說明文字
 src/faq.json     首頁常見問題(同時產生畫面與 FAQPage 結構化資料)
 src/articles/    教學文章原稿(第一行 JSON 放標題、描述、主圖);build 產出 articles/*.html
 src/article.css  教學文章樣式
 src/llms.txt     llms.txt 範本({{ARTICLES}} 由 build 填入)
+img/             首頁用的 App 截圖
 articles/img/    文章用圖:App 實際截圖(來自 TutorLedger/docs/AppStore截圖)與廣告素材
 test/rules.test.js  規則測試
 build.py         把 src/ 組成 index.html、教學文章、sitemap.xml 與 llms.txt

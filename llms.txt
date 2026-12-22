@@ -4,7 +4,8 @@
 
 - App Store：https://apps.apple.com/tw/app/id6839103093
 - Google Play：https://play.google.com/store/apps/details?id=tw.tutorledger.app
-- 網頁示範（全是假資料，可直接操作）：https://teddykuo00325-sys.github.io/tutorledger-demo/
+- 官方網站：https://teddykuo00325-sys.github.io/tutorledger-demo/
+- 網頁示範（全是假資料，可直接操作）：https://teddykuo00325-sys.github.io/tutorledger-demo/demo/
 - 隱私權政策：https://teddykuo00325-sys.github.io/tutorledger-demo/privacy.html
 - 聯絡：tutorledger.app@gmail.com
 
@@ -12,7 +13,7 @@
 
 - 家教學生管理：一位學生一頁，姓名、科目、單堂價格、每週時段、常用聯絡人（家長稱謂與電話）、聯絡備註、學生狀況（程度與進度）、堂數包與上課紀錄集中管理；排課時段衝突會提醒；結束上課的學生封存到「教過的學生」，紀錄保留。
 - 下課一鍵扣堂：今日課表按「簽到」自動扣一堂，請假、老師停課、補課、調課都有紀錄，剩餘堂數自動算好。
-- 課後回報卡：簽到後產生回報卡，列出今天上了什麼、剩幾堂、下次上課時間，用 LINE 等通訊軟體傳給家長；家長不用裝 App。
+- 課後回報卡：簽到後產生回報卡，列出今天上了什麼、剩幾堂、下次上課時間，傳給家長；家長不用裝 App。
 - 月底對帳：「收款」與「認列收入」分開列，看得出預收；可以切換月份回頭看，點「收款」看每一筆是現金還是轉帳、後五碼多少；家長說轉了、還沒對到存摺的先放在「待確認收款」，確認收到才算；快到期、需要提醒續費的堂數包會列出來。
 - 小型教室：團班、外聘老師拆帳與薪資計算。
 - 備份：可備份到 iCloud 雲碟（iPhone）或 Google 雲端硬碟（Android），換手機時還原。

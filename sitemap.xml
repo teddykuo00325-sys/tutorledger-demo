@@ -2,7 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://teddykuo00325-sys.github.io/tutorledger-demo/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://teddykuo00325-sys.github.io/tutorledger-demo/demo/</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://teddykuo00325-sys.github.io/tutorledger-demo/privacy.html</loc>

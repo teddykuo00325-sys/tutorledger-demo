@@ -638,7 +638,7 @@
       '<input type="file" id="restoreFile" accept=".json,application/json" hidden>',
       "資料只存在這支手機裡。備份是一個檔案,存到你選的地方,不經過任何伺服器。網頁示範版會下載一個檔案,只能還原到示範版。");
     h += group("關於", rowBtn("功能教學", "question", "guide") + lc("版本", "網頁示範版") +
-      '<a class="row link" href="privacy.html" target="_blank" rel="noopener"><span class="grow">隱私權政策</span><span class="chev">' + icon("chev") + "</span></a>");
+      '<a class="row link" href="../privacy.html" target="_blank" rel="noopener"><span class="grow">隱私權政策</span><span class="chev">' + icon("chev") + "</span></a>");
     h += group("網頁示範版", '<div class="row">' + seg([["system", "跟隨系統"], ["light", "淺色"], ["dark", "深色"]], theme, "theme") +
       "</div>" + rowBtn("重設示範資料", "undo", "reset"),
       "這一區只有網頁示範版有。App 在設定頁可以選淺色、自動(跟隨手機)或深色,預設淺色;分享出去的卡片一律是白紙。");
