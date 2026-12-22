@@ -23,7 +23,10 @@ SITE = "https://teddykuo00325-sys.github.io/tutorledger-demo/"
 APP_STORE = "https://apps.apple.com/tw/app/id6839103093"
 # 網頁上給人點的按鈕用追蹤連結（ct=web），結構化資料與 llms.txt 維持乾淨網址
 APP_STORE_CTA = APP_STORE + "?pt=129869390&amp;mt=8&amp;ct=web"
-DESC = ("課約是台灣人開發的家教學生管理與堂數帳本 iPhone App：學生資料、課表、堂數包一人一頁，下課一鍵扣堂、"
+GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=tw.tutorledger.app"
+# Google Play 的追蹤:referrer 帶 utm_source=web,Play Console 的「取得使用者」報表看得到
+GOOGLE_PLAY_CTA = GOOGLE_PLAY + "&amp;referrer=utm_source%3Dweb"
+DESC = ("課約是台灣人開發的家教學生管理與堂數帳本 App（iPhone、Android）：學生資料、課表、堂數包一人一頁，下課一鍵扣堂、"
         "課後回報卡用 LINE 傳給家長、月底收款與認列收入分開對帳。學生資料只存在老師手機。可在網頁先玩示範。")
 
 css, shell, rules, app = src("style.css"), src("shell.html"), src("rules.js"), src("app.js")
@@ -84,7 +87,7 @@ ORG = {
     "url": SITE,
     "logo": SITE + "icon-192.png",
     "email": "tutorledger.app@gmail.com",
-    "sameAs": [APP_STORE],
+    "sameAs": [APP_STORE, GOOGLE_PLAY],
 }
 ld = [
     dict({"@context": "https://schema.org"}, **ORG),
@@ -105,7 +108,7 @@ ld = [
         "name": "課約：家教堂數帳本",
         "alternateName": "TutorLedger",
         "description": DESC,
-        "operatingSystem": "iOS",
+        "operatingSystem": "iOS, Android",
         "applicationCategory": "BusinessApplication",
         "inLanguage": "zh-Hant-TW",
         "countriesSupported": "TW",
@@ -203,9 +206,10 @@ def page_head(title, desc, url, image, image_w, image_h, og_type, extra_ld):
 
 UP = '..' + '/'
 CTA = '<section class="cta">\n<h2>下課按一下，堂數、回報、對帳都記好</h2>\n'
-CTA += '<p>課約是台灣人開發的家教堂數帳本 iPhone App。<strong>免費版可以管理 5 位學生</strong>，'
+CTA += '<p>課約是台灣人開發的家教堂數帳本 App，iPhone、Android 都能用。<strong>免費版可以管理 5 位學生</strong>，'
 CTA += '簽到扣堂、回報家長、月底對帳都能用；學生資料只存在你的手機。</p>\n'
 CTA += '<a class="btn" href="' + APP_STORE_CTA + '">到 App Store 免費下載</a>'
+CTA += '<a class="btn" href="' + GOOGLE_PLAY_CTA + '">到 Google Play 免費下載</a>'
 CTA += '<a class="btn ghost" href="' + UP + '">先玩網頁示範</a>\n</section>\n'
 
 MAIL = 'tutorledger.app' + '@' + 'gmail.com'

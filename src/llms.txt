@@ -1,8 +1,9 @@
 # 課約（TutorLedger）
 
-> 課約是台灣人開發的家教學生管理 iPhone App，給家教老師與小型教室管理學生資料與課表、記堂數、回報家長、月底對帳。全繁體中文，金額用新台幣（NT$）顯示。學生、家長電話、上課紀錄與收費金額只存在老師自己的手機，不上傳。
+> 課約是台灣人開發的家教學生管理 App（iPhone、Android），給家教老師與小型教室管理學生資料與課表、記堂數、回報家長、月底對帳。全繁體中文，金額用新台幣（NT$）顯示。學生、家長電話、上課紀錄與收費金額只存在老師自己的手機，不上傳。
 
 - App Store：https://apps.apple.com/tw/app/id6839103093
+- Google Play：https://play.google.com/store/apps/details?id=tw.tutorledger.app
 - 網頁示範（全是假資料，可直接操作）：https://teddykuo00325-sys.github.io/tutorledger-demo/
 - 隱私權政策：https://teddykuo00325-sys.github.io/tutorledger-demo/privacy.html
 - 聯絡：tutorledger.app@gmail.com
@@ -14,7 +15,7 @@
 - 課後回報卡：簽到後產生回報卡，列出今天上了什麼、剩幾堂、下次上課時間，用 LINE 等通訊軟體傳給家長；家長不用裝 App。
 - 月底對帳：「收款」與「認列收入」分開列，看得出預收；可以切換月份回頭看，點「收款」看每一筆是現金還是轉帳、後五碼多少；家長說轉了、還沒對到存摺的先放在「待確認收款」，確認收到才算；快到期、需要提醒續費的堂數包會列出來。
 - 小型教室：團班、外聘老師拆帳與薪資計算。
-- 備份：可備份到 iCloud 雲碟，換手機時還原。
+- 備份：可備份到 iCloud 雲碟（iPhone）或 Google 雲端硬碟（Android），換手機時還原。
 
 ## 適合誰
 
@@ -22,11 +23,11 @@
 
 ## 價格
 
-App Store 免費下載。免費版可以管理 5 位學生、1 個團班，對帳可以看最近 6 個月（含本月）；完整版學生與團班無上限、所有月份的對帳、外聘師資與拆帳、匯出 Excel 報表，有季訂、年訂與買斷。符合資格的新訂閱者可享 14 天免費試用或首年優惠價，價格與試用以 App Store 頁面顯示的為準。
+App Store、Google Play 免費下載。免費版可以管理 5 位學生、1 個團班，對帳可以看最近 6 個月（含本月）；完整版學生與團班無上限、所有月份的對帳、外聘師資與拆帳、匯出 Excel 報表，有季訂、年訂與買斷。符合資格的新訂閱者可享 14 天免費試用或首年優惠價，價格與試用以 App Store 或 Google Play 頁面顯示的為準。
 
 ## 平台
 
-目前提供 iPhone 版；Android 版正在測試中。
+iPhone（App Store）與 Android（Google Play）都已上架，功能相同；「AI 整理回報」只在支援 Apple Intelligence 的 iPhone 上有，Android 版用範本產生回報。
 
 ## 教學文章
 
