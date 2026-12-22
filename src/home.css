@@ -76,6 +76,7 @@ h1 .kw { display: block; font-size: 17px; line-height: 1.6; font-weight: 700; co
 .pair { display: flex; gap: 16px; align-items: flex-start; }
 .pair .phone { flex: 1; min-width: 0; border-width: 5px; border-radius: 30px; }
 .pair .phone + .phone { margin-top: 48px; }
+.log .pair { max-width: 380px; margin-left: auto; }
 
 /* 資料留在手機 */
 .keep { background: var(--deep); color: var(--on-deep); padding: 64px 0; }
@@ -97,6 +98,18 @@ h1 .kw { display: block; font-size: 17px; line-height: 1.6; font-weight: 700; co
 .demo .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 48px; }
 .demo p { margin: 8px 0 22px; }
 
+/* 開發者日誌 */
+.log { padding: 64px 0; border-bottom: 1px solid var(--line); }
+.log .in { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.entries { list-style: none; padding: 0; margin: 24px 0 0; }
+.entries li { display: grid; grid-template-columns: 6em 1fr; gap: 16px; padding: 15px 0; border-top: 1px solid var(--line); }
+.entries time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.log details .entries { margin-top: 0; }
+.log summary { border-top: 1px solid var(--line); font-size: 16px; color: var(--primary); }
+.entries small { display: block; color: var(--slate); font-size: 14px; }
+.entries h3 { font-size: 17px; }
+.entries p { color: var(--slate); font-size: 16px; }
+
 /* 常見問題與文章 */
 .more { padding: 80px 0; }
 .more .in { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 64px; align-items: start; }
@@ -115,12 +128,12 @@ details p { padding: 0 0 18px; color: var(--slate); font-size: 16px; }
 
 @media (max-width: 860px) {
   .top nav a:not(.stay) { display: none; }
-  .hero .in, .daily .in, .keep .in, .more .in { grid-template-columns: minmax(0, 1fr); }
+  .hero .in, .daily .in, .keep .in, .log .in, .more .in { grid-template-columns: minmax(0, 1fr); }
   .hero .in { padding-top: 12px; padding-bottom: 56px; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: 48px; max-width: 460px; }
-  .lesson, .daily, .plans, .more { padding: 60px 0; }
+  .lesson, .daily, .plans, .log, .more { padding: 60px 0; }
   .keep .in { gap: 18px; }
-  .pair { max-width: 420px; }
+  .pair, .log .pair { max-width: 420px; margin-left: 0; }
   .plans .two { grid-template-columns: minmax(0, 1fr); }
   .demo .in { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
@@ -128,5 +141,7 @@ details p { padding: 0 0 18px; color: var(--slate); font-size: 16px; }
   .in { padding-left: 20px; padding-right: 20px; }
   .get .btn { flex: 1 1 100%; text-align: center; }
   .daily dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .entries li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .entries small { display: inline; margin-left: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

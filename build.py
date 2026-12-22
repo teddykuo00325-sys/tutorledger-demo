@@ -40,6 +40,25 @@ faq_html = "".join(
     % (" open" if i == 0 else "", html.escape(f["q"]), html.escape(f["a"])) for i, f in enumerate(faq)
 )
 
+# 開發者日誌也只寫在 src/log.json(新的放最前面):同時產生首頁那一區與 llms.txt。
+log = json.loads(src("log.json"))
+
+
+def log_day(d):
+    y, m, day = d.split("-")
+    return "%d/%d" % (int(m), int(day))
+
+
+log_rows = list(
+    '      <li><div><time datetime="%s">%s</time><small>%s</small></div><div><h3>%s</h3><p>%s</p></div></li>'
+    % (x["date"], log_day(x["date"]), html.escape(x["version"]), html.escape(x["title"]), html.escape(x["text"]))
+    for x in log)
+# 首頁只露出最近 3 則,更早的收起來
+log_html = "    <ol class=\"entries\">\n" + "\n".join(log_rows[:3]) + "\n    </ol>"
+if log_rows[3:]:
+    log_html += ("\n    <details><summary>更早的更新</summary>\n    <ol class=\"entries\">\n"
+                 + "\n".join(log_rows[3:]) + "\n    </ol></details>")
+
 
 # ---------- 教學文章 ----------
 # 每篇是 src/articles/<slug>.html:第一行 <!--{json}--> 放標題、描述、主圖,下面是內文。
@@ -79,6 +98,8 @@ home = home.replace("<!--ARTICLES-->", home_list)
 
 assert home.count("<!--FAQ-->") == 1
 home = home.replace("<!--FAQ-->", faq_html)
+assert home.count("<!--LOG-->") == 1
+home = home.replace("<!--LOG-->", log_html)
 
 # 開發者/網站本身:給搜尋引擎與 AI 助理知道「課約」是誰、怎麼聯絡、App 在哪裡下載
 ORG = {
@@ -118,7 +139,7 @@ ld = [
         "url": SITE,
         "downloadUrl": [APP_STORE, GOOGLE_PLAY],
         "installUrl": [APP_STORE, GOOGLE_PLAY],
-        "featureList": ["家教學生管理", "簽到扣堂", "課後回報卡", "請假、補課與調課紀錄", "排課衝突提醒",
+        "featureList": ["家教學生管理", "簽到扣堂", "課後回報卡", "課表放進手機行事曆", "請假、補課與調課紀錄", "排課衝突提醒",
                         "收款與認列收入分開對帳", "收據與退費", "團班", "外聘老師拆帳"],
         "screenshot": [SITE + "img/" + n + ".jpg" for n in ("today", "report", "reconcile", "students", "month")],
         "image": SITE + "og.jpg",
@@ -334,6 +355,7 @@ io.open(os.path.join(HERE, "sitemap.xml"), "w", encoding="utf-8").write(sitemap)
 article_lines = ""
 for a in articles:
     article_lines += "- [" + a["title"] + "](" + SITE + "articles/" + a["slug"] + ".html)：" + a["description"] + "\n"
-llms = src("llms.txt").replace("{{ARTICLES}}", article_lines)
+llms = src("llms.txt").replace("{{ARTICLES}}", article_lines).replace(
+    "{{LOG}}", "".join("- %s（%s）%s：%s\n" % (x["date"], x["version"], x["title"], x["text"]) for x in log))
 io.open(os.path.join(HERE, "llms.txt"), "w", encoding="utf-8").write(llms)
 print("sitemap.xml", len(pages), "urls; llms.txt", len(articles), "articles")

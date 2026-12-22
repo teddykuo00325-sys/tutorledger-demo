@@ -14,6 +14,7 @@ src/style.css    樣式。色票對齊 iOS 版(BrandPrimary 四種版本),Liquid
 src/home.html    官方首頁內容;src/home.css 是首頁樣式
 src/shell.html   網頁示範的外框與說明文字
 src/faq.json     首頁常見問題(同時產生畫面與 FAQPage 結構化資料)
+src/log.json     開發者日誌(同時產生首頁那一區與 llms.txt;新的放最前面)
 src/articles/    教學文章原稿(第一行 JSON 放標題、描述、主圖);build 產出 articles/*.html
 src/article.css  教學文章樣式
 src/llms.txt     llms.txt 範本({{ARTICLES}} 由 build 填入)
