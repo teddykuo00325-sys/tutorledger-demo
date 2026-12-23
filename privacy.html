@@ -63,6 +63,20 @@
   th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
   th { color: var(--slate); font-weight: 600; white-space: nowrap; }
   tr:last-child td { border-bottom: none; }
+  /* 三欄表格在手機上一列一列直排,不然每欄只剩四個字寬 */
+  @media (max-width: 600px) {
+    .stack tr:first-child { display: none; }
+    .stack tr, .stack td { display: block; }
+    .stack td { border: 0; padding: 0 14px 8px; }
+    .stack td:first-child { padding-top: 14px; font-weight: 700; }
+    .stack td:last-child { padding-bottom: 14px; }
+    .stack tr + tr + tr { border-top: 1px solid var(--line); }
+    .stack td + td::before { display: block; font-size: 13px; color: var(--slate); }
+    .out td:nth-child(2)::before { content: "帶出去的內容"; }
+    .out td:nth-child(3)::before { content: "去哪裡"; }
+    .perm td:nth-child(2)::before { content: "用途"; }
+    .perm td:nth-child(3)::before { content: "資料會不會離開手機"; }
+  }
   a { color: var(--primary); }
   footer { margin-top: 48px; color: var(--slate); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
 </style>
@@ -167,7 +181,7 @@
   <div class="accent" aria-hidden="true">
     <span style="background:#9FDCD2"></span><span style="background:#F6E9A8"></span><span style="background:#F08F9F"></span><span style="background:#E7C3E0"></span><span style="background:#E5B04C"></span>
   </div>
-  <p class="meta">最後更新:2026 年 12 月 22 日　·　生效日期:2026 年 12 月 22 日</p>
+  <p class="meta">最後更新:2026 年 12 月 23 日　·　生效日期:2026 年 12 月 23 日</p>
 
   <p>課約(以下稱「本 App」)是給家教與小型教室老師記帳、排課的 App(iPhone 與 Android 版),由課約開發者(以下稱「我們」)提供。
   本政策說明本 App 會處理哪些資料、資料放在哪裡,以及你依《個人資料保護法》享有的權利。</p>
@@ -197,10 +211,10 @@
   <h2>二、由你決定送出去的資料</h2>
   <p>下列功能會把資料帶出本 App。前四項<strong>每一次都要你自己按下分享或儲存</strong>;「把課表放進行事曆」<strong>預設關閉</strong>,你打開之後,課表有變動會自動更新到你選的行事曆,直到你關閉為止:</p>
   <div class="table-wrap">
-  <table>
+  <table class="stack out">
     <tr><th>功能</th><th>帶出去的內容</th><th>去哪裡</th></tr>
-    <tr><td>課後回報卡、課前提醒、老師課表</td><td>一張圖片:學生姓名、上課日期、回報文字、剩餘堂數等。<strong>不含家長電話</strong></td><td>你在分享選單選的 App(例如 LINE)。送出後依該 App 的隱私政策處理</td></tr>
-    <tr><td>收據</td><td>收據圖片(可含簽名)</td><td>同上</td></tr>
+    <tr><td>課後回報卡、課前提醒、老師課表</td><td>一張圖片:學生姓名、上課日期、回報文字、剩餘堂數等。1.0.9 起,回報卡也可以改傳一段文字。<strong>不含家長電話</strong></td><td>你在分享選單選的 App(例如 LINE)。送出後依該 App 的隱私政策處理</td></tr>
+    <tr><td>收據、學費通知(1.0.9 起)</td><td>圖片或文字(1.0.9 起):學生姓名、日期、堂數與金額,以及你自己寫的附註(例如匯款帳號)。圖片可含簽名</td><td>同上</td></tr>
     <tr><td>匯出報表</td><td>Excel 檔,含學生、上課紀錄與金額</td><td>你選的位置</td></tr>
     <tr><td>備份</td><td>一個檔案,含<strong>全部帳本資料</strong></td><td>你選的位置(建議 iPhone 存 iCloud 雲碟、Android 存 Google 雲端硬碟)</td></tr>
     <tr><td>把課表放進行事曆(1.0.7 起)</td><td>未來 8 週上課的時間、標題,以及一段「由課約自動加入」的說明與辨識用代碼。標題預設只寫科目或團班名稱;你打開「標題寫學生姓名」才會寫學生姓名,打開「也放外聘老師的課」會寫外聘老師的名字。<strong>不含電話、金額與回報內容</strong></td><td>你選的手機行事曆。那個行事曆如果有同步到 iCloud、Google 等帳號,這些內容會跟著上傳到該帳號,依該服務的隱私政策處理</td></tr>
@@ -240,15 +254,16 @@
 
   <h2>四、手機上的權限與裝置端功能</h2>
   <div class="table-wrap">
-  <table>
+  <table class="stack perm">
     <tr><th>權限或功能</th><th>用途</th><th>資料會不會離開手機</th></tr>
     <tr><td>麥克風</td><td>下課後用說的記下課堂重點</td><td>不會</td></tr>
     <tr><td>語音辨識</td><td>把錄音轉成文字。iPhone <strong>只使用裝置端辨識</strong>(iOS 內建),手機不支援時這個功能不會啟用。Android 優先使用手機系統提供的離線辨識;手機沒有離線辨識時(例如部分三星手機),<strong>會先詢問你</strong>,同意後才改用手機內建的語音服務(例如 Google 或三星),這時錄音可能傳到該服務的伺服器辨識,依其隱私權政策處理。你可以選擇改用打字;同意後也可以隨時在 App 的「設定」關閉</td><td>裝置端辨識:不會。<br>Android 改用手機的語音服務時:錄音會交給該服務辨識,不經過我們的伺服器,我們收不到。<br>錄音辨識完 App 即丟棄,不存檔</td></tr>
     <tr><td>AI 整理回報(Apple Intelligence,僅 iPhone)</td><td>把你寫的筆記整理成給家長看的回報,使用 Apple 在手機上執行的語言模型。Android 版目前只提供範本,不使用 AI</td><td>不會。不經過我們或 Apple 的伺服器</td></tr>
     <tr><td>行事曆</td><td>你打開「把課表放進行事曆」後,讀取手機上的行事曆清單讓你選擇,並在你選的行事曆新增、更新或移除本 App 加入的課。為了找出哪些是本 App 加的,會在手機上讀取該行事曆同一段期間的行程;其他行程不會更動,也不會儲存</td><td>不會傳給我們。你選的行事曆如果有同步到雲端,放進去的課會跟著同步(見第二節)</td></tr>
+    <tr><td>通知(1.0.9 起)</td><td>你打開「課前通知」後,在上課前通知你是哪一堂課;有月結的學生時,也可以在月底提醒你結算。通知由手機自己排好。課前通知會寫科目、時間和學生姓名,手機鎖定時也可能看得到,可以在手機的通知設定裡改</td><td>不會。通知不經過伺服器,也不會傳給家長</td></tr>
   </table>
   </div>
-  <p>麥克風與語音辨識只有在你第一次按下錄音時才會詢問,拒絕也不影響其他功能。行事曆只有在你打開「把課表放進行事曆」時才會詢問。你可以隨時到 iPhone 的「設定」→「隱私權與安全性」,或 Android 的「設定」→「應用程式」→「課約」→「權限」關閉。</p>
+  <p>麥克風與語音辨識只有在你第一次按下錄音時才會詢問,拒絕也不影響其他功能。行事曆只有在你打開「把課表放進行事曆」時才會詢問,通知只有在你打開課前通知或月底提醒時才會詢問。你可以隨時到 iPhone 的「設定」→「隱私權與安全性」,或 Android 的「設定」→「應用程式」→「課約」→「權限」關閉。</p>
 
   <h2>五、購買與訂閱</h2>
   <p>完整版的訂閱與買斷,付款由 <strong>Apple 的 App Store</strong> 或 <strong>Google Play</strong> 處理,我們<strong>不會</strong>收到你的信用卡、付款帳號或帳單地址。退款與取消訂閱請透過你購買的商店(Apple 或 Google)辦理。</p>

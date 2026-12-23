@@ -173,6 +173,9 @@ h3 { font-size: 17px; line-height: 1.6; }
 .read th { background: var(--mint); font-weight: 700; }
 .read tr:last-child td { border-bottom: none; }
 .read .table-wrap { overflow-x: auto; }
+/* 四欄以上在手機上左右滑,不把字擠成一行兩三個 */
+.read table:has(th:nth-child(4)) { min-width: 540px; }
+.read table.wide { min-width: 460px; }
 .read figure { margin: 22px 0; text-align: center; }
 .read figure img { max-width: 100%; height: auto; border-radius: 18px; box-shadow: 0 6px 24px rgba(31, 27, 24, .12); }
 .read figure.hero img { width: 420px; }
