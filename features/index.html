@@ -190,6 +190,13 @@ button.chk { cursor: pointer; position: relative; }
 button.chk::after { content: ""; position: absolute; inset: -9px; }
 .chk.soft { background: #D6EFE9; color: #0B4F49; }
 .chk.press { transform: scale(.9); }
+.bar { display: flex; justify-content: space-between; margin: -8px 0 4px; font-size: 14px; font-weight: 600; color: #0F7A70; }
+.bar span { background: #FFF; border-radius: 999px; padding: 5px 14px; box-shadow: 0 2px 8px rgba(31,27,24,.08); }
+.back::before { content: "‹ "; }
+.one .ttl { padding-bottom: 0; }
+.one .hr { margin: 10px 0 5px; font-size: 13px; }
+.one .row { padding: 9px 0; }
+.go::after { content: "›"; color: #A9A9A5; font-size: 20px; line-height: 1; }
 .wait #mCheck { box-shadow: 0 0 0 5px rgba(15,122,112,.18); }
 
 .report { position: absolute; right: 22px; bottom: 44px; width: 270px; background: #FFFDF9; color: #1C1E1E; border-radius: 18px; padding: 24px 18px 18px; box-shadow: var(--shadow); font-size: 14px; line-height: 1.6; overflow: hidden; transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s, visibility .4s; }
@@ -236,6 +243,7 @@ section.band { background: var(--band); }
 /* 卡片 */
 .more .in, .trio .in, .dl .in { padding-top: 88px; padding-bottom: 88px; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.more .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid li, .box { border: 1px solid var(--line); border-radius: 18px; padding: 24px; background: var(--card); }
 .grid p, .for { color: var(--slate); font-size: 15px; line-height: 1.7; }
 .grid h3 { margin-top: 12px; }
@@ -328,7 +336,7 @@ section.band { background: var(--band); }
   .app .view { padding: 26px 9px 0; }
   .app .card { padding: 0 12px; }
   .panel.lists { padding: 6px 22px; }
-  .grid, .cols, .cols.three { grid-template-columns: minmax(0, 1fr); }
+  .grid, .more .grid, .cols, .cols.three { grid-template-columns: minmax(0, 1fr); }
   .trio ul { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .crop img { height: 240px; }
   .ph .in { padding-top: 40px; padding-bottom: 24px; }
@@ -434,6 +442,7 @@ section.band { background: var(--band); }
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3.5-3.500M20 16H6l3.5 3.5"/></svg><h3>請假、補課、調課</h3><p>請假和老師取消不扣堂，補課和調課都留紀錄。排課撞到別的學生會提醒。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/></svg><h3>忘記簽到</h3><p>時間過了還沒登記的課會列在「待確認」，在那裡就能補登。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.500h4"/></svg><h3>續費提醒</h3><p>快到期的堂數包會列出學生姓名，剩 2 堂以下變紅字。</p></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.500h14a1.500 1.500 0 0 1 1.500 1.500v9a1.500 1.500 0 0 1-1.500 1.500h-7l-4 3v-3H5A1.500 1.500 0 0 1 3.500 16V7A1.500 1.500 0 0 1 5 5.500zM8 10h8M8 13.500h5"/></svg><h3>上課通知</h3><p>今日頁按鈴鐺、選學生，就能把上課時間做成提醒小卡傳給家長。老師自己手機的課前通知，會在 1.0.9 版加入。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17l-3-2-3 2-3-2-3 2zM9 8.500h6M9 12.500h6"/></svg><h3>收據與退費</h3><p>繳費日期和實際收費日期分開記，教材費另外列。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.500v4M15.5 3.500v4"/></svg><h3>手機行事曆</h3><p>課表可以放進手機的行事曆，在課約裡改了時間，行事曆會自動更新。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.4-3.3 2.6-5 5.5-5s5.1 1.7 5.5 5M15.5 6.300a3 3 0 0 1 0 5.500M17 14.300c2 .6 3.2 2.2 3.5 4.7"/></svg><h3>團班</h3><p>同一班的學生一次全部簽到，每個人各扣各的堂數。</p></li>
@@ -450,7 +459,7 @@ section.band { background: var(--band); }
 <footer class="foot"><div class="in">
   <div><a class="brand" href="../"><img src="../icon-192.png" alt="" width="30" height="30">課約</a><p>台灣人開發的家教堂數帳本。</p></div>
   <nav aria-label="產品"><b>產品</b><a href="../features/">功能</a><a href="../plans/">方案</a><a href="../get/">下載</a><a href="../demo/">網頁示範</a></nav>
-  <nav aria-label="教學文章"><b>教學文章</b><a href="../articles/tutor-student-management.html">家教學生管理怎麼做？</a><a href="../articles/tutor-lesson-count.html">家教堂數怎麼記？</a><a href="../articles/tuition-receipt.html">家教學費收據怎麼開？</a><a href="../articles/month-end-reconcile.html">家教月底怎麼對帳？</a></nav>
+  <nav aria-label="教學文章"><b>教學文章</b><a href="../articles/tutor-student-management.html">家教學生管理怎麼做？</a><a href="../articles/tutor-leave-rules.html">家教請假規則怎麼訂？</a><a href="../articles/piano-lesson-leave.html">鋼琴課請假、調學費怎麼說？</a><a href="../articles/coach-contract-refund.html">自由教練合約要寫什麼？</a><a href="../articles/beauty-course-refund.html">美容課程退費標準怎麼算？</a><a href="../articles/">全部文章</a></nav>
   <nav aria-label="說明"><b>說明</b><a href="../faq/">常見問題</a><a href="../updates/">更新日誌</a><a href="../privacy.html">隱私權政策</a><a href="mailto:tutorledger.app@gmail.com">寫信給我們</a><a href="https://www.instagram.com/tutorledger.app">Instagram</a><a href="https://www.threads.com/@tutorledger.app">Threads</a></nav>
 </div></footer>
 </body>

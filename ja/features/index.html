@@ -189,6 +189,13 @@ button.chk { cursor: pointer; position: relative; }
 button.chk::after { content: ""; position: absolute; inset: -9px; }
 .chk.soft { background: #D6EFE9; color: #0B4F49; }
 .chk.press { transform: scale(.9); }
+.bar { display: flex; justify-content: space-between; margin: -8px 0 4px; font-size: 14px; font-weight: 600; color: #0F7A70; }
+.bar span { background: #FFF; border-radius: 999px; padding: 5px 14px; box-shadow: 0 2px 8px rgba(31,27,24,.08); }
+.back::before { content: "‹ "; }
+.one .ttl { padding-bottom: 0; }
+.one .hr { margin: 10px 0 5px; font-size: 13px; }
+.one .row { padding: 9px 0; }
+.go::after { content: "›"; color: #A9A9A5; font-size: 20px; line-height: 1; }
 .wait #mCheck { box-shadow: 0 0 0 5px rgba(15,122,112,.18); }
 
 .report { position: absolute; right: 22px; bottom: 44px; width: 270px; background: #FFFDF9; color: #1C1E1E; border-radius: 18px; padding: 24px 18px 18px; box-shadow: var(--shadow); font-size: 14px; line-height: 1.6; overflow: hidden; transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s, visibility .4s; }
@@ -235,6 +242,7 @@ section.band { background: var(--band); }
 /* 卡片 */
 .more .in, .trio .in, .dl .in { padding-top: 88px; padding-bottom: 88px; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.more .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid li, .box { border: 1px solid var(--line); border-radius: 18px; padding: 24px; background: var(--card); }
 .grid p, .for { color: var(--slate); font-size: 15px; line-height: 1.7; }
 .grid h3 { margin-top: 12px; }
@@ -327,7 +335,7 @@ section.band { background: var(--band); }
   .app .view { padding: 26px 9px 0; }
   .app .card { padding: 0 12px; }
   .panel.lists { padding: 6px 22px; }
-  .grid, .cols, .cols.three { grid-template-columns: minmax(0, 1fr); }
+  .grid, .more .grid, .cols, .cols.three { grid-template-columns: minmax(0, 1fr); }
   .trio ul { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .crop img { height: 240px; }
   .ph .in { padding-top: 40px; padding-bottom: 24px; }
@@ -432,6 +440,7 @@ section.band { background: var(--band); }
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3.5-3.500M20 16H6l3.5 3.5"/></svg><h3>欠席、振替、日程変更</h3><p>欠席や先生都合の休みでは回数は減りません。振替と日程変更は記録に残り、ほかの生徒と時間が重なると知らせます。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/></svg><h3>出席の押し忘れ</h3><p>記録のない過去のレッスンは一覧に表示され、そこから登録できます。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.500h4"/></svg><h3>更新のお知らせ</h3><p>期限が近い回数券を生徒の名前つきで表示します。残り2回以下は赤字です。</p></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.500h14a1.500 1.500 0 0 1 1.500 1.500v9a1.500 1.500 0 0 1-1.500 1.500h-7l-4 3v-3H5A1.500 1.500 0 0 1 3.500 16V7A1.500 1.500 0 0 1 5 5.500zM8 10h8M8 13.500h5"/></svg><h3>レッスンのお知らせ</h3><p>ベルを押して生徒を選ぶと、レッスンの日時を書いたカードを保護者に送れます。先生のスマホへの通知は、バージョン1.0.9で追加します。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17l-3-2-3 2-3-2-3 2zM9 8.500h6M9 12.500h6"/></svg><h3>領収書と返金</h3><p>支払日と実際の受取日を分けて記録し、教材費は別に表示します。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.500v4M15.5 3.500v4"/></svg><h3>スマホのカレンダー</h3><p>レッスンの予定をスマホのカレンダーに追加できます。Keyueで時間を変えると、カレンダーも更新されます。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.4-3.3 2.6-5 5.5-5s5.1 1.7 5.5 5M15.5 6.300a3 3 0 0 1 0 5.500M17 14.300c2 .6 3.2 2.2 3.5 4.7"/></svg><h3>グループクラス</h3><p>全員をまとめて出席にでき、残り回数は一人ずつ減ります。</p></li>

@@ -188,6 +188,13 @@ button.chk { cursor: pointer; position: relative; }
 button.chk::after { content: ""; position: absolute; inset: -9px; }
 .chk.soft { background: #D6EFE9; color: #0B4F49; }
 .chk.press { transform: scale(.9); }
+.bar { display: flex; justify-content: space-between; margin: -8px 0 4px; font-size: 14px; font-weight: 600; color: #0F7A70; }
+.bar span { background: #FFF; border-radius: 999px; padding: 5px 14px; box-shadow: 0 2px 8px rgba(31,27,24,.08); }
+.back::before { content: "‹ "; }
+.one .ttl { padding-bottom: 0; }
+.one .hr { margin: 10px 0 5px; font-size: 13px; }
+.one .row { padding: 9px 0; }
+.go::after { content: "›"; color: #A9A9A5; font-size: 20px; line-height: 1; }
 .wait #mCheck { box-shadow: 0 0 0 5px rgba(15,122,112,.18); }
 
 .report { position: absolute; right: 22px; bottom: 44px; width: 270px; background: #FFFDF9; color: #1C1E1E; border-radius: 18px; padding: 24px 18px 18px; box-shadow: var(--shadow); font-size: 14px; line-height: 1.6; overflow: hidden; transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s, visibility .4s; }
@@ -234,6 +241,7 @@ section.band { background: var(--band); }
 /* 卡片 */
 .more .in, .trio .in, .dl .in { padding-top: 88px; padding-bottom: 88px; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.more .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid li, .box { border: 1px solid var(--line); border-radius: 18px; padding: 24px; background: var(--card); }
 .grid p, .for { color: var(--slate); font-size: 15px; line-height: 1.7; }
 .grid h3 { margin-top: 12px; }
@@ -326,7 +334,7 @@ section.band { background: var(--band); }
   .app .view { padding: 26px 9px 0; }
   .app .card { padding: 0 12px; }
   .panel.lists { padding: 6px 22px; }
-  .grid, .cols, .cols.three { grid-template-columns: minmax(0, 1fr); }
+  .grid, .more .grid, .cols, .cols.three { grid-template-columns: minmax(0, 1fr); }
   .trio ul { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .crop img { height: 240px; }
   .ph .in { padding-top: 40px; padding-bottom: 24px; }
@@ -401,14 +409,22 @@ section.band { background: var(--band); }
           <p class="hr">19:00</p>
           <div class="card"><div class="row"><div><b>Kai</b><small>19:00–20:00 · 8 left</small></div><span class="chk">Check in</span></div></div>
         </div>
-        <div class="view" data-view="students" hidden>
-          <p class="ttl">Students</p>
-          <div class="card list">
-            <div class="row"><b>Yoyo</b><small>5 left</small></div>
-            <div class="row"><b>Jiayu</b><small class="low">2 left</small></div>
-            <div class="row"><b>Ming</b><small id="mList">8 left</small></div>
-            <div class="row"><b>Bo</b><small class="low">0 left</small></div>
-            <div class="row"><b>Kai</b><small>8 left</small></div>
+        <div class="view one" data-view="students" hidden>
+          <p class="bar"><span class="back">Students</span><span>Edit</span></p>
+          <p class="ttl">Ming</p>
+          <p class="hr">Balance</p>
+          <div class="card"><div class="row"><span>Lessons left</span><b id="mList">8</b></div></div>
+          <p class="hr">Payments</p>
+          <div class="card">
+            <div class="row go"><div><b>10 for NT$8,000 · 8 left</b><small>Valid until Jan 18, 2027</small></div></div>
+            <div class="row go"><div><b>Books · NT$500</b><small>Sonatina album · Nov 5, 2026</small></div></div>
+          </div>
+          <p class="hr">Progress</p>
+          <div class="card"><div class="row"><span>Beyer 60. Relax left hand.</span></div></div>
+          <p class="hr">Contact</p>
+          <div class="card">
+            <div class="row"><span>Relation</span><i>Mother</i></div>
+            <div class="row"><span>Phone</span><i>0912-345-678</i></div>
           </div>
         </div>
         <div class="view" data-view="books" hidden>
@@ -470,12 +486,12 @@ section.band { background: var(--band); }
   var caps = {
     before: 'Tap “Check in”. One lesson comes off, and the report for the parent is ready.',
     today: 'Ming went from 9 lessons to 8, and the report is ready to send.',
-    students: 'See how many lessons each student has left. Two or fewer shows in red.',
+    students: 'Lessons left, payments, progress and the parent\'s contact details, all on Ming\'s page.',
     books: 'Ming\'s NT$800 lesson now counts as earned.'
   };
   function paint(done) {
     $('mLeft').textContent = '16:00–17:00 · {n} left'.replace('{n}', done ? 8 : 9);
-    $('mList').textContent = '{n} left'.replace('{n}', done ? 8 : 9);
+    $('mList').textContent = done ? 8 : 9;
     $('mIncome').textContent = done ? 'NT$9,500' : 'NT$8,700';
     $('mCount').textContent = '{n}'.replace('{n}', done ? 13 : 12);
     $('mCheck').textContent = done ? 'Checked in' : 'Check in';

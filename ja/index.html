@@ -188,6 +188,13 @@ button.chk { cursor: pointer; position: relative; }
 button.chk::after { content: ""; position: absolute; inset: -9px; }
 .chk.soft { background: #D6EFE9; color: #0B4F49; }
 .chk.press { transform: scale(.9); }
+.bar { display: flex; justify-content: space-between; margin: -8px 0 4px; font-size: 14px; font-weight: 600; color: #0F7A70; }
+.bar span { background: #FFF; border-radius: 999px; padding: 5px 14px; box-shadow: 0 2px 8px rgba(31,27,24,.08); }
+.back::before { content: "‹ "; }
+.one .ttl { padding-bottom: 0; }
+.one .hr { margin: 10px 0 5px; font-size: 13px; }
+.one .row { padding: 9px 0; }
+.go::after { content: "›"; color: #A9A9A5; font-size: 20px; line-height: 1; }
 .wait #mCheck { box-shadow: 0 0 0 5px rgba(15,122,112,.18); }
 
 .report { position: absolute; right: 22px; bottom: 44px; width: 270px; background: #FFFDF9; color: #1C1E1E; border-radius: 18px; padding: 24px 18px 18px; box-shadow: var(--shadow); font-size: 14px; line-height: 1.6; overflow: hidden; transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s, visibility .4s; }
@@ -234,6 +241,7 @@ section.band { background: var(--band); }
 /* 卡片 */
 .more .in, .trio .in, .dl .in { padding-top: 88px; padding-bottom: 88px; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.more .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid li, .box { border: 1px solid var(--line); border-radius: 18px; padding: 24px; background: var(--card); }
 .grid p, .for { color: var(--slate); font-size: 15px; line-height: 1.7; }
 .grid h3 { margin-top: 12px; }
@@ -326,7 +334,7 @@ section.band { background: var(--band); }
   .app .view { padding: 26px 9px 0; }
   .app .card { padding: 0 12px; }
   .panel.lists { padding: 6px 22px; }
-  .grid, .cols, .cols.three { grid-template-columns: minmax(0, 1fr); }
+  .grid, .more .grid, .cols, .cols.three { grid-template-columns: minmax(0, 1fr); }
   .trio ul { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .crop img { height: 240px; }
   .ph .in { padding-top: 40px; padding-bottom: 24px; }
@@ -401,14 +409,22 @@ section.band { background: var(--band); }
           <p class="hr">19:00</p>
           <div class="card"><div class="row"><div><b>阿凱</b><small>19:00–20:00・残り8回</small></div><span class="chk">出席</span></div></div>
         </div>
-        <div class="view" data-view="students" hidden>
-          <p class="ttl">生徒</p>
-          <div class="card list">
-            <div class="row"><b>宥宥</b><small>残り5回</small></div>
-            <div class="row"><b>家瑜</b><small class="low">残り2回</small></div>
-            <div class="row"><b>小明</b><small id="mList">残り8回</small></div>
-            <div class="row"><b>小柏</b><small class="low">残り0回</small></div>
-            <div class="row"><b>阿凱</b><small>残り8回</small></div>
+        <div class="view one" data-view="students" hidden>
+          <p class="bar"><span class="back">生徒</span><span>編集</span></p>
+          <p class="ttl">小明</p>
+          <p class="hr">残り</p>
+          <div class="card"><div class="row"><span>残り回数</span><b id="mList">8</b></div></div>
+          <p class="hr">支払い記録</p>
+          <div class="card">
+            <div class="row go"><div><b>10回・NT$8,000・残り8</b><small>有効期限 2027年1月18日</small></div></div>
+            <div class="row go"><div><b>教材・NT$500</b><small>ソナチネ・2026年11月5日</small></div></div>
+          </div>
+          <p class="hr">学習状況</p>
+          <div class="card"><div class="row"><span>バイエル60番。左手の脱力。</span></div></div>
+          <p class="hr">連絡先</p>
+          <div class="card">
+            <div class="row"><span>続柄</span><i>お母さん</i></div>
+            <div class="row"><span>電話</span><i>0912-345-678</i></div>
           </div>
         </div>
         <div class="view" data-view="books" hidden>
@@ -470,12 +486,12 @@ section.band { background: var(--band); }
   var caps = {
     before: '「出席」を押すと残り回数が1回減り、保護者に送る報告カードもできあがります。',
     today: '小明さんの残り回数が9回から8回になり、報告カードをそのまま保護者に送れます。',
-    students: '生徒ごとの残り回数を一覧で確認できます。残り2回以下は赤字です。',
+    students: '残り回数、支払い、学習状況、保護者の連絡先を、小明のページでまとめて確認できます。',
     books: '小明さんのレッスン1回分、800台湾ドルが売上に加わりました。'
   };
   function paint(done) {
     $('mLeft').textContent = '16:00–17:00・残り{n}回'.replace('{n}', done ? 8 : 9);
-    $('mList').textContent = '残り{n}回'.replace('{n}', done ? 8 : 9);
+    $('mList').textContent = done ? 8 : 9;
     $('mIncome').textContent = done ? 'NT$9,500' : 'NT$8,700';
     $('mCount').textContent = '{n}回'.replace('{n}', done ? 13 : 12);
     $('mCheck').textContent = done ? '出席済み' : '出席';

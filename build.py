@@ -68,7 +68,10 @@ home = home.replace("{{LOG}}", log_list(log_rows[:3]))
 # 每篇是 src/articles/<slug>.html:第一行 <!--{json}--> 放標題、描述、主圖,下面是內文。
 # 產出 articles/<slug>.html、articles/index.html,並更新 sitemap.xml 與 llms.txt。
 
-ARTICLE_ORDER = ["tutor-student-management", "tutor-lesson-count", "tuition-receipt", "month-end-reconcile"]
+ARTICLE_ORDER = ["tutor-student-management", "tutor-lesson-count", "tuition-receipt", "month-end-reconcile",
+                 "tutor-leave-rules", "tutor-fee-methods", "piano-lesson-leave", "talent-class-refund",
+                 "coach-contract-refund", "beauty-course-refund", "nail-booking-rules"]
+ARTICLE_GROUPS = ["堂數、收據、對帳", "家教", "音樂、才藝", "健身、瑜珈、游泳", "美容、美甲"]
 ACCENT = ('<div class="accent" aria-hidden="true"><span style="background:#9FDCD2"></span>'
           '<span style="background:#F6E9A8"></span><span style="background:#F08F9F"></span>'
           '<span style="background:#E7C3E0"></span><span style="background:#E5B04C"></span></div>')
@@ -85,6 +88,8 @@ def load_articles():
         assert m, name
         meta = json.loads(m.group(1))
         meta["body"] = raw[m.end():]
+        meta.setdefault("group", ARTICLE_GROUPS[0])
+        assert meta["group"] in ARTICLE_GROUPS, name
         found[meta["slug"]] = meta
     assert sorted(found) == sorted(ARTICLE_ORDER), sorted(found)
     return [found[s] for s in ARTICLE_ORDER]
@@ -169,7 +174,9 @@ def site_part(name, up, here="", lang="zh", notice=True):
         page = here if here in SHARED else ""
         langs += '<a href="%s" lang="%s"%s>%s</a>' % ((up + ("" if c == "zh" else c + "/") + page) or "./", LANGS[c]["html"],
                                                      ' aria-current="true"' if c == lang else "", "{{%s}}" % c)
-    reads = "".join('<a href="{{UP}}articles/%s.html">%s</a>' % (a["slug"], html.escape(a["short"])) for a in articles)
+    reads = "".join('<a href="{{UP}}articles/%s.html">%s</a>' % (a["slug"], html.escape(a["short"]))
+                    for a in (next(x for x in articles if x["group"] == g) for g in ARTICLE_GROUPS))
+    reads += '<a href="{{UP}}articles/">全部文章</a>'
     text = src(name)
     if not notice:
         text = re.sub(r"<!--NOTICE-->.*?<!--/NOTICE-->", "", text, flags=re.S)
@@ -451,7 +458,7 @@ for a in articles:
     ld_crumbs["itemListElement"].append(crumb(1, "課約", SITE))
     ld_crumbs["itemListElement"].append(crumb(2, "教學文章", SITE + "articles/"))
     ld_crumbs["itemListElement"].append(crumb(3, a["short"], url))
-    others = list(x for x in articles if x is not a)
+    others = sorted((x for x in articles if x is not a), key=lambda x: x["group"] != a["group"])[:4]  # 同類的先列
     page = page_head(a["title"] + "｜課約", a["description"], url, image, 720, 900, "article",
                      list((ld_article, ld_crumbs)))
     page += '<nav class="crumbs"><a href="' + UP + '">課約</a> &rsaquo; <a href="./">教學文章</a></nav>\n'
@@ -467,7 +474,7 @@ for a in articles:
     print("articles/" + a["slug"] + ".html", len(page.encode("utf-8")), "bytes")
 
 
-idx_desc = "給家教老師與小型教室的實用教學：家教學生管理、堂數怎麼記、學費收據怎麼開、月底怎麼對帳。"
+idx_desc = "給家教、音樂才藝老師、教練和美業的文章：請假規則、收費方式、退費計算、學費收據和月底對帳，附範本和算好的例子。"
 ld_index = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "家教教學文章",
             "description": idx_desc, "url": SITE + "articles/", "inLanguage": "zh-Hant-TW",
             "isPartOf": {"@id": SITE + "#website"},
@@ -476,11 +483,13 @@ ld_index = {"@context": "https://schema.org", "@type": "CollectionPage", "name":
                  "url": SITE + "articles/" + a["slug"] + ".html"} for i, a in enumerate(articles)]}}
 ld_index_crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList",
                    "itemListElement": [crumb(1, "課約", SITE), crumb(2, "教學文章", SITE + "articles/")]}
-index_page = page_head("家教教學文章｜課約", idx_desc, SITE + "articles/", SITE + "og.jpg", 1200, 628,
+index_page = page_head("教學文章：請假、收費、退費的範本與算法｜課約", idx_desc, SITE + "articles/", SITE + "og.jpg", 1200, 628,
                        "website", list((ld_index, ld_index_crumbs)))
 index_page += '<nav class="crumbs"><a href="' + UP + '">課約</a> &rsaquo; 教學文章</nav>\n'
-index_page += '<h1>家教教學文章</h1>\n' + ACCENT + '\n<p class="meta">' + idx_desc + '</p>\n'
-index_page += list_cards(articles) + CTA + FOOTER
+index_page += '<h1>教學文章</h1>\n' + ACCENT + '\n<p class="meta">' + idx_desc + '</p>\n'
+for g in ARTICLE_GROUPS:
+    index_page += '<h2>' + g + '</h2>\n' + list_cards(list(a for a in articles if a["group"] == g))
+index_page += CTA + FOOTER
 io.open(os.path.join(HERE, "articles", "index.html"), "w", encoding="utf-8").write(index_page)
 
 newest = max(a.get("updated", a["date"]) for a in articles)

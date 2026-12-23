@@ -27,14 +27,22 @@
           <p class="hr">19:00</p>
           <div class="card"><div class="row"><div><b>阿凱</b><small>19:00–20:00 · 剩 8 堂</small></div><span class="chk">簽到</span></div></div>
         </div>
-        <div class="view" data-view="students" hidden>
-          <p class="ttl">學生</p>
-          <div class="card list">
-            <div class="row"><b>宥宥</b><small>剩 5 堂</small></div>
-            <div class="row"><b>家瑜</b><small class="low">剩 2 堂</small></div>
-            <div class="row"><b>小明</b><small id="mList">剩 8 堂</small></div>
-            <div class="row"><b>小柏</b><small class="low">剩 0 堂</small></div>
-            <div class="row"><b>阿凱</b><small>剩 8 堂</small></div>
+        <div class="view one" data-view="students" hidden>
+          <p class="bar"><span class="back">學生</span><span>編輯</span></p>
+          <p class="ttl">小明</p>
+          <p class="hr">餘額</p>
+          <div class="card"><div class="row"><span>可用堂數</span><b id="mList">8</b></div></div>
+          <p class="hr">收費紀錄</p>
+          <div class="card">
+            <div class="row go"><div><b>10 堂 · NT$8,000 · 剩 8</b><small>效期至 2027年1月18日</small></div></div>
+            <div class="row go"><div><b>教材 · NT$500</b><small>小奏鳴曲集 · 2026年11月5日</small></div></div>
+          </div>
+          <p class="hr">學生狀況</p>
+          <div class="card"><div class="row"><span>拜爾 60 首，左手還需要放鬆。</span></div></div>
+          <p class="hr">常用聯絡人</p>
+          <div class="card">
+            <div class="row"><span>稱謂</span><i>媽媽</i></div>
+            <div class="row"><span>電話</span><i>0912-345-678</i></div>
           </div>
         </div>
         <div class="view" data-view="books" hidden>
@@ -100,12 +108,12 @@
   var caps = {
     before: '按「簽到」，堂數少一堂，給家長的回報卡也做好了。',
     today: '小明從 9 堂變成 8 堂，回報卡可以直接傳給家長。',
-    students: '每位學生剩幾堂都在這裡，剩 2 堂以下是紅字。',
+    students: '小明還有幾堂、繳了什麼、學到哪裡、怎麼聯絡家長，都在這一頁。',
     books: '小明這堂課 800 元，已經算進認列收入。'
   };
   function paint(done) {
     $('mLeft').textContent = '16:00–17:00 · 剩 {n} 堂'.replace('{n}', done ? 8 : 9);
-    $('mList').textContent = '剩 {n} 堂'.replace('{n}', done ? 8 : 9);
+    $('mList').textContent = done ? 8 : 9;
     $('mIncome').textContent = done ? 'NT$9,500' : 'NT$8,700';
     $('mCount').textContent = '{n} 堂'.replace('{n}', done ? 13 : 12);
     $('mCheck').textContent = done ? '已簽到' : '簽到';

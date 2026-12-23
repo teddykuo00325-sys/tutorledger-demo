@@ -190,6 +190,13 @@ button.chk { cursor: pointer; position: relative; }
 button.chk::after { content: ""; position: absolute; inset: -9px; }
 .chk.soft { background: #D6EFE9; color: #0B4F49; }
 .chk.press { transform: scale(.9); }
+.bar { display: flex; justify-content: space-between; margin: -8px 0 4px; font-size: 14px; font-weight: 600; color: #0F7A70; }
+.bar span { background: #FFF; border-radius: 999px; padding: 5px 14px; box-shadow: 0 2px 8px rgba(31,27,24,.08); }
+.back::before { content: "‹ "; }
+.one .ttl { padding-bottom: 0; }
+.one .hr { margin: 10px 0 5px; font-size: 13px; }
+.one .row { padding: 9px 0; }
+.go::after { content: "›"; color: #A9A9A5; font-size: 20px; line-height: 1; }
 .wait #mCheck { box-shadow: 0 0 0 5px rgba(15,122,112,.18); }
 
 .report { position: absolute; right: 22px; bottom: 44px; width: 270px; background: #FFFDF9; color: #1C1E1E; border-radius: 18px; padding: 24px 18px 18px; box-shadow: var(--shadow); font-size: 14px; line-height: 1.6; overflow: hidden; transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s, visibility .4s; }
@@ -236,6 +243,7 @@ section.band { background: var(--band); }
 /* 卡片 */
 .more .in, .trio .in, .dl .in { padding-top: 88px; padding-bottom: 88px; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.more .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid li, .box { border: 1px solid var(--line); border-radius: 18px; padding: 24px; background: var(--card); }
 .grid p, .for { color: var(--slate); font-size: 15px; line-height: 1.7; }
 .grid h3 { margin-top: 12px; }
@@ -328,7 +336,7 @@ section.band { background: var(--band); }
   .app .view { padding: 26px 9px 0; }
   .app .card { padding: 0 12px; }
   .panel.lists { padding: 6px 22px; }
-  .grid, .cols, .cols.three { grid-template-columns: minmax(0, 1fr); }
+  .grid, .more .grid, .cols, .cols.three { grid-template-columns: minmax(0, 1fr); }
   .trio ul { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .crop img { height: 240px; }
   .ph .in { padding-top: 40px; padding-bottom: 24px; }
