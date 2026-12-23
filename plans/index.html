@@ -11,14 +11,14 @@
 <link rel="alternate" hreflang="en" href="https://keyueapp.com/en/plans/">
 <link rel="alternate" hreflang="ja" href="https://keyueapp.com/ja/plans/">
 <link rel="alternate" hreflang="x-default" href="https://keyueapp.com/en/plans/">
-<meta name="description" content="課約免費版可以管理 5 位學生、1 個團班，簽到扣堂和課後回報卡都能用。完整版不限學生數，可以看所有月份的對帳、算外聘老師拆帳、匯出 Excel。">
+<meta name="description" content="課約免費版可以管理 5 位學生、1 個團班，簽到扣堂和課後回報卡都能用。完整版不限學生數，季訂 NT$599、年訂 NT$1,880、買斷 NT$2,490。">
 <link rel="canonical" href="https://keyueapp.com/plans/">
 <meta name="apple-itunes-app" content="app-id=6839103093">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="課約">
 <meta property="og:title" content="免費版和完整版差在哪｜課約 家教堂數帳本 App">
-<meta property="og:description" content="課約免費版可以管理 5 位學生、1 個團班，簽到扣堂和課後回報卡都能用。完整版不限學生數，可以看所有月份的對帳、算外聘老師拆帳、匯出 Excel。">
+<meta property="og:description" content="課約免費版可以管理 5 位學生、1 個團班，簽到扣堂和課後回報卡都能用。完整版不限學生數，季訂 NT$599、年訂 NT$1,880、買斷 NT$2,490。">
 <meta property="og:url" content="https://keyueapp.com/plans/">
 <meta property="og:image" content="https://keyueapp.com/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -278,6 +278,19 @@ section.band { background: var(--band); }
 .news .entries li:first-child { padding-top: 6px; }
 .news .entries li:last-child { border-bottom: 0; }
 
+/* 首頁的方案摘要、方案頁的價格 */
+.brief .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 64px; padding-top: 72px; padding-bottom: 72px; }
+.brief .lede, .brief .link { margin-top: 12px; }
+.brief h3 { font-size: 20px; }
+.brief h3 + p { margin-top: 6px; color: var(--slate); font-size: 16px; }
+.cost { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 16px; color: var(--slate); }
+.cost b { color: var(--ink); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.price { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0 12px; }
+.price li { border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: var(--card); }
+.price h3 { font-size: 16px; }
+.price p { color: var(--slate); font-size: 15px; line-height: 1.6; }
+.price .amt { color: var(--ink); font-size: 26px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; }
+
 /* 首頁三個重點 */
 /* 三大功能這一區用墨綠底,淺色截圖才跳得出來;跟公告列同一個綠 */
 .trio { --ink: #FFFFFF; --slate: #C9DEDA; --primary: #9FE0D6; --line: transparent; background: #0C4F49; color: var(--ink); }
@@ -315,7 +328,7 @@ section.band { background: var(--band); }
   .hero .in, .split .in, .flip .in { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .hero .in { padding-top: 40px; padding-bottom: 64px; }
   .split .in, .more .in, .trio .in, .dl .in, .news .in { padding-top: 64px; padding-bottom: 64px; }
-  .news .in { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .news .in, .brief .in { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .flip .txt { order: 0; }
   .stage { max-width: 600px; margin: 0 auto; }
   .grid, .cols.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -349,6 +362,8 @@ section.band { background: var(--band); }
   .grid h3 { margin: 0; }
   .grid p { grid-column: 2; }
   .scan { display: none; }
+  .price { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .price li { padding: 16px 20px; }
   .entries li { grid-template-columns: 72px minmax(0, 1fr); }
 }
 </style>
@@ -401,6 +416,13 @@ section.band { background: var(--band); }
       <tr><th scope="row">匯出 Excel 報表</th><td><span aria-label="沒有">–</span></td><td><span class="yes" role="img" aria-label="有"></span></td></tr>
     </tbody>
   </table></div>
+  <h2 id="price">完整版價格</h2>
+  <ul class="price">
+    <li><h3>季訂</h3><p class="amt">NT$599</p><p>每 3 個月自動續訂，平均每月約 NT$200</p></li>
+    <li><h3>年訂</h3><p class="amt">NT$1,880</p><p>每年自動續訂，平均每月約 NT$157</p></li>
+    <li><h3>買斷</h3><p class="amt">NT$2,490</p><p>一次付清，不用續訂</p></li>
+  </ul>
+  <p class="small">三種都是同一個完整版，功能一樣。以上是台灣的價格。</p>
   <h2>怎麼升級</h2>
   <p>先下載免費版，在 App 裡選季訂、年訂或買斷。付款由 App Store 或 Google Play 處理，要取消訂閱也在同一個地方。</p>
   <p>符合資格的新訂閱者可享 14 天免費試用或首年優惠價，價格與試用以 App Store 或 Google Play 頁面顯示的為準。</p>

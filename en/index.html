@@ -276,6 +276,19 @@ section.band { background: var(--band); }
 .news .entries li:first-child { padding-top: 6px; }
 .news .entries li:last-child { border-bottom: 0; }
 
+/* 首頁的方案摘要、方案頁的價格 */
+.brief .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 64px; padding-top: 72px; padding-bottom: 72px; }
+.brief .lede, .brief .link { margin-top: 12px; }
+.brief h3 { font-size: 20px; }
+.brief h3 + p { margin-top: 6px; color: var(--slate); font-size: 16px; }
+.cost { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 16px; color: var(--slate); }
+.cost b { color: var(--ink); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.price { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 20px 0 12px; }
+.price li { border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: var(--card); }
+.price h3 { font-size: 16px; }
+.price p { color: var(--slate); font-size: 15px; line-height: 1.6; }
+.price .amt { color: var(--ink); font-size: 26px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums; }
+
 /* 首頁三個重點 */
 /* 三大功能這一區用墨綠底,淺色截圖才跳得出來;跟公告列同一個綠 */
 .trio { --ink: #FFFFFF; --slate: #C9DEDA; --primary: #9FE0D6; --line: transparent; background: #0C4F49; color: var(--ink); }
@@ -313,7 +326,7 @@ section.band { background: var(--band); }
   .hero .in, .split .in, .flip .in { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .hero .in { padding-top: 40px; padding-bottom: 64px; }
   .split .in, .more .in, .trio .in, .dl .in, .news .in { padding-top: 64px; padding-bottom: 64px; }
-  .news .in { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .news .in, .brief .in { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .flip .txt { order: 0; }
   .stage { max-width: 600px; margin: 0 auto; }
   .grid, .cols.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -347,6 +360,8 @@ section.band { background: var(--band); }
   .grid h3 { margin: 0; }
   .grid p { grid-column: 2; }
   .scan { display: none; }
+  .price { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .price li { padding: 16px 20px; }
   .entries li { grid-template-columns: 72px minmax(0, 1fr); }
 }
 </style>
@@ -465,6 +480,8 @@ section.band { background: var(--band); }
   </ul>
   <p class="link"><a href="features/">See all features</a></p>
 </div></section>
+
+
 
 
 

@@ -361,11 +361,15 @@ CTA += '<a class="btn ghost" href="' + UP + 'demo/">先玩網頁示範</a>\n</se
 FOOTER = '</main>\n' + site_part("footer.html", UP) + '</body>\n</html>\n'
 
 
-def list_cards(items):
+def list_cards(items, dated=False):
     out = ''
     for a in items:
         out += '<a class="list-card" href="' + a["slug"] + '.html"><strong>' + e(a["title"])
-        out += '</strong><span>' + e(a["description"]) + '</span></a>\n'
+        out += '</strong><span>' + e(a["description"]) + '</span>'
+        if dated:
+            day = a.get("updated", a["date"])
+            out += '<time datetime="' + day + '">更新日期 ' + day.replace("-", "/") + '</time>'
+        out += '</a>\n'
     return out
 
 
@@ -404,7 +408,7 @@ write_page("features", "家教學生管理功能：簽到扣堂、課後回報�
            "課約的功能：下課簽到自動扣堂、課後回報卡傳給家長、月底收款與認列收入分開對帳，還有請假補課調課、收據、團班與外聘老師拆帳。",
            src("pages/features.html"))
 write_page("plans", "免費版和完整版差在哪｜課約 家教堂數帳本 App", "方案",
-           "課約免費版可以管理 5 位學生、1 個團班，簽到扣堂和課後回報卡都能用。完整版不限學生數，可以看所有月份的對帳、算外聘老師拆帳、匯出 Excel。",
+           "課約免費版可以管理 5 位學生、1 個團班，簽到扣堂和課後回報卡都能用。完整版不限學生數，季訂 NT$599、年訂 NT$1,880、買斷 NT$2,490。",
            src("pages/plans.html"))
 write_page("faq", "常見問題：費用、學生資料、換手機、對帳｜課約", "常見問題",
            "課約要錢嗎、學生資料會不會上傳、家長要不要裝 App、從 iPhone 換到 Android 資料怎麼帶、月底對帳怎麼算，13 個常見問題的回答。".replace("13", str(len(faq))),
@@ -488,7 +492,7 @@ index_page = page_head("教學文章：請假、收費、退費的範本與算�
 index_page += '<nav class="crumbs"><a href="' + UP + '">課約</a> &rsaquo; 教學文章</nav>\n'
 index_page += '<h1>教學文章</h1>\n' + ACCENT + '\n<p class="meta">' + idx_desc + '</p>\n'
 for g in ARTICLE_GROUPS:
-    index_page += '<h2>' + g + '</h2>\n' + list_cards(list(a for a in articles if a["group"] == g))
+    index_page += '<h2>' + g + '</h2>\n' + list_cards([a for a in articles if a["group"] == g], dated=True)
 index_page += CTA + FOOTER
 io.open(os.path.join(HERE, "articles", "index.html"), "w", encoding="utf-8").write(index_page)
 
@@ -501,7 +505,8 @@ for code in ("en/", "ja/"):
     for slug in SHARED:
         pages.append((code + slug, "2026-12-23"))
 pages.append(("demo/", "2026-12-22"))
-pages.append(("privacy.html", "2026-12-11"))
+updated = re.search(r"最後更新:(\d+) 年 (\d+) 月 (\d+) 日", privacy)  # 跟頁面上寫的同一天,不會漏改
+pages.append(("privacy.html", "%s-%02d-%02d" % (updated.group(1), int(updated.group(2)), int(updated.group(3)))))
 pages.append(("articles/", newest))
 for a in articles:
     pages.append(("articles/" + a["slug"] + ".html", a.get("updated", a["date"])))
