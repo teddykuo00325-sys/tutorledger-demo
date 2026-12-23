@@ -104,6 +104,13 @@ LANGS = {"zh": {"label": "中文", "og": "zh_TW", "html": "zh-Hant"}}
 for code in ("en", "ja"):
     LANGS[code] = dict(json.loads(src("i18n/" + code + ".json")), html=code)
 SHARED = ("", "features/", "plans/", "faq/")  # 三種語言都有的頁
+PRIVACY = ("zh", "en")  # 隱私權政策有哪些語言。日文頁先連到中文版
+
+
+def has_page(page, lang):
+    return page in SHARED or (page == "privacy.html" and lang in PRIVACY)
+
+
 CJK = re.compile("[\u3400-\u9fff]")
 
 
@@ -142,9 +149,10 @@ def lang_url(code, page):
 
 
 def alternates(page):
-    if page not in SHARED:
+    langs = [c for c in LANGS if has_page(page, c)]
+    if not langs:
         return ""
-    out = "".join('<link rel="alternate" hreflang="%s" href="%s">\n' % (LANGS[c]["html"], lang_url(c, page)) for c in LANGS)
+    out = "".join('<link rel="alternate" hreflang="%s" href="%s">\n' % (LANGS[c]["html"], lang_url(c, page)) for c in langs)
     return out + '<link rel="alternate" hreflang="x-default" href="%s">\n' % lang_url("en", page)
 
 
@@ -157,6 +165,7 @@ def fill(text, up, lang="zh"):
     root = up if lang == "zh" else up[3:]
     get = up + "get/" if lang == "zh" else (root or "") + "#download"
     return (text.replace("{{UP}}", up).replace("{{L}}", root).replace("{{GET}}", get)
+            .replace("{{PRIVACY}}", (root if lang in PRIVACY else up) + "privacy.html")
             .replace("{{HOME}}", root or "./").replace("{{NOTICE}}", up + "updates/" if lang == "zh" else root + "faq/"))
 
 
@@ -171,7 +180,7 @@ def site_part(name, up, here="", lang="zh", notice=True):
                                                   ' aria-current="page"' if p == here else "", t)
     langs = ""
     for c in LANGS:
-        page = here if here in SHARED else ""
+        page = here if has_page(here, c) else ""
         langs += '<a href="%s" lang="%s"%s>%s</a>' % ((up + ("" if c == "zh" else c + "/") + page) or "./", LANGS[c]["html"],
                                                      ' aria-current="true"' if c == lang else "", "{{%s}}" % c)
     reads = "".join('<a href="{{UP}}articles/%s.html">%s</a>' % (a["slug"], html.escape(a["short"]))
@@ -284,13 +293,24 @@ os.makedirs(os.path.join(HERE, "get"), exist_ok=True)
 io.open(os.path.join(HERE, "get", "index.html"), "w", encoding="utf-8").write(get_page)
 
 # ---------- 隱私權政策 ----------
-# privacy.html 的內文直接手寫在檔案裡;這裡只換掉兩段標記中間的上方列,內文不動。
-privacy = io.open(os.path.join(HERE, "privacy.html"), encoding="utf-8").read()
-for tag, part in (("BAR-CSS", "<style>\n" + src("bar.css") + "</style>\n"), ("BAR", site_part("header.html", "", "privacy.html", notice=False))):
-    a, z = "<!--%s-->\n" % tag, "<!--/%s-->\n" % tag
-    assert privacy.count(a) == 1 and privacy.count(z) == 1, tag
-    privacy = privacy[:privacy.index(a) + len(a)] + part + privacy[privacy.index(z):]
-io.open(os.path.join(HERE, "privacy.html"), "w", encoding="utf-8").write(privacy)
+# privacy.html、en/privacy.html 的內文直接手寫在檔案裡;這裡只換掉標記中間的上方列和語言連結,內文不動。
+# 中文是原稿:中文改了,英文要一起改(下面會比對「最後更新」是同一天)。
+policy = {}
+for code in PRIVACY:
+    out = "" if code == "zh" else code + "/"
+    text = io.open(os.path.join(HERE, out + "privacy.html"), encoding="utf-8").read()
+    bar = site_part("header.html", "../" * out.count("/"), "privacy.html", code, notice=False)
+    bar = bar.replace('href="#download"', 'href="./#download"')  # 下載區在這個語言的首頁
+    for tag, part in (("BAR-CSS", "<style>\n" + src("bar.css") + "</style>\n"), ("BAR", bar), ("LANGS", alternates("privacy.html"))):
+        a, z = "<!--%s-->\n" % tag, "<!--/%s-->\n" % tag
+        assert text.count(a) == 1 and text.count(z) == 1, (code, tag)
+        text = text[:text.index(a) + len(a)] + part + text[text.index(z):]
+    io.open(os.path.join(HERE, out + "privacy.html"), "w", encoding="utf-8").write(text)
+    policy[code] = text
+y, m, d = map(int, re.search(r"最後更新:(\d+) 年 (\d+) 月 (\d+) 日", policy["zh"]).groups())
+policy_day = "%d-%02d-%02d" % (y, m, d)
+MONTHS = "January February March April May June July August September October November December".split()
+assert "Last updated: %s %d, %d" % (MONTHS[m - 1], d, y) in policy["en"], "英文隱私權政策的日期跟中文不一樣"
 
 # ---------- 網頁示範 ----------
 DEMO_DESC = "不用下載，直接在網頁上試用課約：簽到扣堂、課後回報卡、月曆、對帳都能按。學生與金額全是假資料，重新整理就復原。"
@@ -505,8 +525,8 @@ for code in ("en/", "ja/"):
     for slug in SHARED:
         pages.append((code + slug, "2026-12-23"))
 pages.append(("demo/", "2026-12-22"))
-updated = re.search(r"最後更新:(\d+) 年 (\d+) 月 (\d+) 日", privacy)  # 跟頁面上寫的同一天,不會漏改
-pages.append(("privacy.html", "%s-%02d-%02d" % (updated.group(1), int(updated.group(2)), int(updated.group(3)))))
+for code in PRIVACY:
+    pages.append((("" if code == "zh" else code + "/") + "privacy.html", policy_day))
 pages.append(("articles/", newest))
 for a in articles:
     pages.append(("articles/" + a["slug"] + ".html", a.get("updated", a["date"])))
