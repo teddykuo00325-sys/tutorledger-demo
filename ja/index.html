@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyue（課約）｜家庭教師・個人教室のレッスン管理アプリ</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="alternate" hreflang="zh-Hant" href="https://keyueapp.com/">
+<link rel="alternate" hreflang="en" href="https://keyueapp.com/en/">
+<link rel="alternate" hreflang="ja" href="https://keyueapp.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://keyueapp.com/en/">
+<meta name="description" content="前払いレッスンの残り回数、保護者へのレッスン報告、月末の集計をまとめて管理するアプリです。生徒5人まで無料。現在の表示は繁体字中国語、配信は台湾のみです。">
+<link rel="canonical" href="https://keyueapp.com/ja/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Keyue">
+<meta property="og:title" content="Keyue（課約）｜家庭教師・個人教室のレッスン管理アプリ">
+<meta property="og:description" content="前払いレッスンの残り回数、保護者へのレッスン報告、月末の集計をまとめて管理するアプリです。生徒5人まで無料。現在の表示は繁体字中国語、配信は台湾のみです。">
+<meta property="og:url" content="https://keyueapp.com/ja/">
+<meta property="og:image" content="https://keyueapp.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* 全站上方列:公告、品牌、選單、語言、網頁示範、下載。首頁、內頁、文章、隱私權政策、網頁示範共用。
+   類別都用 sb- 開頭,不會跟各頁樣式打架。窄的時候選單在第二排,往下滑只留選單那一排。 */
+.notice, .sitebar { font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+.notice:lang(ja), .sitebar:lang(ja) { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; }
+.notice { position: relative; padding: 9px 52px; background: #0C4F49; color: #F3FAF8; font-size: 15px; text-align: center; }
+.notice a { color: inherit; text-decoration: none; font-weight: 500; }
+.notice a::after { content: " \2192"; }
+.notice a:hover { text-decoration: underline; }
+.notice button { position: absolute; right: 8px; top: 50%; width: 36px; height: 36px; margin-top: -18px; padding: 0; border: 0; background: none; color: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.notice a:focus-visible, .notice button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 6px; }
+.sitebar {
+  --sb-bg: rgba(250,246,239,.92); --sb-ink: #1F1B18; --sb-soft: #645C53; --sb-line: #E5DDD0; --sb-main: #0C6F66; --sb-on: #FFFFFF; --sb-card: #FFFFFF; --sb-tint: #F1EADF;
+  position: sticky; top: 0; z-index: 10; background: var(--sb-bg); border-bottom: 1px solid var(--sb-line);
+  -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px);
+}
+@media (prefers-color-scheme: dark) {
+  .sitebar { --sb-bg: rgba(17,19,19,.9); --sb-ink: #EEF1F0; --sb-soft: #A5ACAB; --sb-line: #303636; --sb-main: #5CC4B8; --sb-on: #0D2623; --sb-card: #202424; --sb-tint: #2A3030; }
+}
+.sb-in { max-width: 1160px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 28px; height: 64px; }
+.sitebar a { text-decoration: none; white-space: nowrap; }
+.sitebar a:focus-visible { outline: 3px solid var(--sb-main); outline-offset: 2px; border-radius: 8px; }
+.sb-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; color: var(--sb-ink); margin-right: auto; }
+.sb-brand img { display: block; border-radius: 8px; }
+.sb-nav { display: flex; align-self: stretch; gap: 28px; margin: 0; padding: 0; }
+.sb-nav a { display: flex; align-items: center; color: var(--sb-soft); font-weight: 500; }
+.sb-nav a:hover { color: var(--sb-ink); }
+.sb-nav a[aria-current] { color: var(--sb-ink); font-weight: 600; box-shadow: inset 0 -3px var(--sb-main); }
+.sb-lang { position: relative; padding-left: 24px; }
+.sb-lang::before { content: ""; position: absolute; left: 0; top: 50%; height: 18px; margin-top: -9px; border-left: 1px solid var(--sb-line); }
+.sb-lang summary { display: flex; align-items: center; gap: 6px; height: 40px; list-style: none; cursor: pointer; color: var(--sb-soft); font-weight: 500; white-space: nowrap; }
+.sb-lang summary::-webkit-details-marker { display: none; }
+.sb-lang summary:hover, .sb-lang[open] summary { color: var(--sb-ink); }
+.sb-lang summary:focus-visible { outline: 3px solid var(--sb-main); outline-offset: 2px; border-radius: 8px; }
+.sb-lang svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.sb-lang summary::after { content: ""; width: 6px; height: 6px; margin: -3px 2px 0; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
+.sb-lang div { position: absolute; right: 0; top: 48px; min-width: 156px; padding: 6px; border: 1px solid var(--sb-line); border-radius: 14px; background: var(--sb-card); box-shadow: 0 14px 36px rgba(30, 24, 16, .16); }
+.sb-lang div a { display: block; padding: 9px 12px 9px 34px; border-radius: 9px; color: var(--sb-ink); position: relative; }
+.sb-lang div a:hover { background: var(--sb-tint); }
+.sb-lang div a[aria-current]::before { content: ""; position: absolute; left: 14px; top: 13px; width: 5px; height: 10px; border: solid var(--sb-main); border-width: 0 2px 2px 0; transform: rotate(42deg); }
+.sb-demo { padding: 7px 18px; border: 1px solid var(--sb-line); border-radius: 999px; background: var(--sb-card); color: var(--sb-ink); font-weight: 600; }
+.sb-demo:hover { border-color: var(--sb-soft); }
+.sb-get { padding: 8px 20px; border-radius: 999px; background: var(--sb-main); color: var(--sb-on); font-weight: 600; }
+.sb-demo + .sb-get { margin-left: -14px; }
+.sb-nav .sb-row { display: none; }
+@media (max-width: 860px) {
+  .notice { font-size: 14px; padding: 8px 44px 8px 16px; text-align: left; }
+  .notice:lang(zh) a { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sitebar { top: -56px; }
+  .sb-in { flex-wrap: wrap; height: auto; padding: 0 16px; gap: 0; }
+  .sb-brand, .sb-get, .sb-lang { margin-top: 8px; }
+  .sb-brand { height: 40px; }
+  .sb-demo { display: none; }
+  .sb-lang { padding: 0; margin-right: 16px; }
+  .sb-lang::before { display: none; }
+  .sb-demo + .sb-get { margin-left: 0; }
+  .sb-nav { order: 3; flex: 1 0 100%; height: 48px; margin-top: 8px; gap: 0; justify-content: space-between; font-size: 15px; }
+  .sb-nav a { padding: 0 4px; }
+  .sb-nav .sb-row { display: flex; }
+}
+@media (max-width: 350px) { .sb-in { padding: 0 10px; } .sb-nav { font-size: 14px; } }
+/* 全站共用:配色、字級、按鈕、上方列、頁尾。米白、淺駝交錯,卡片用白色,一段講一件事;墨綠只用在按鈕、連結和標籤。
+   五色斜切只出現在回報卡上,跟 App 裡的回報卡一樣。 */
+:root {
+  --bg: #FAF6EF; --band: #F1EADF; --card: #FFFFFF; --ink: #1F1B18; --slate: #645C53;
+  --primary: #0C6F66; --on-primary: #FFFFFF; --hover: #095A53; --line: #E5DDD0; --mint: #D6EFE9; --bezel: #1C1E1E;
+  --shadow: 0 1px 2px rgba(20,40,38,.06), 0 18px 44px rgba(20,40,38,.13);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111313; --band: #191C1C; --card: #202424; --ink: #EEF1F0; --slate: #A5ACAB;
+    --primary: #5CC4B8; --on-primary: #0D2623; --hover: #7AD3C8; --line: #303636; --mint: #1D3834; --bezel: #4A5150;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 44px rgba(0,0,0,.45);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip;
+  font: 17px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+body:lang(ja) { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; word-break: auto-phrase; }
+.in { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.slim { max-width: 808px; }
+a { color: var(--primary); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 8px; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { text-wrap: balance; font-weight: 600; }
+p, li, dd { text-wrap: pretty; }
+h1 { font-size: clamp(36px, 4.3vw, 50px); line-height: 1.24; }
+h2 { font-size: clamp(25px, 2.7vw, 32px); line-height: 1.4; }
+h3 { font-size: 17px; line-height: 1.6; }
+.nb { display: inline-block; }
+.kw { display: block; font-size: 17px; line-height: 1.5; color: var(--primary); margin-bottom: 10px; }
+.tag { font-size: 15px; font-weight: 600; color: var(--primary); margin-bottom: 4px; }
+.small { font-size: 15px; line-height: 1.75; color: var(--slate); }
+.link { font-weight: 600; font-size: 16px; }
+.link a { text-decoration: none; display: inline-block; padding: 8px 0; }
+.link a::after { content: " \2192"; }
+.link a:hover { text-decoration: underline; }
+
+/* 頁尾的品牌、按鈕 */
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; color: var(--ink); text-decoration: none; }
+.brand img { border-radius: 8px; display: block; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 26px; border-radius: 999px; background: var(--primary); color: var(--on-primary); border: 1px solid transparent; font: inherit; font-weight: 600; line-height: 1.4; text-decoration: none; transition: background .15s; }
+.btn:hover { background: var(--hover); }
+.btn.ghost { background: var(--card); color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { background: var(--band); }
+.btn.small { min-height: 38px; padding: 6px 18px; font-size: 15px; color: var(--on-primary); }
+.btn.full { width: 100%; }
+
+.foot { background: var(--band); font-size: 15px; border-top: 1px solid var(--line); }
+.foot .in { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 32px; padding-top: 48px; padding-bottom: 56px; }
+.foot p { margin-top: 10px; color: var(--slate); }
+.foot nav b { font-weight: 600; }
+.foot nav a { display: block; padding: 5px 0; color: var(--slate); text-decoration: none; }
+.foot nav a:hover { color: var(--ink); text-decoration: underline; }
+
+@media (max-width: 960px) {
+      .foot .in { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .foot .in > div { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .in { padding-left: 20px; padding-right: 20px; }
+  .foot .in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+/* 首頁和功能、方案、常見問題、更新日誌的版面。共用樣式在 site.css */
+/* 第一屏 */
+.hero .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: 56px; align-items: center; padding-top: 64px; padding-bottom: 88px; }
+.sub { margin-top: 18px; font-size: 19px; line-height: 1.7; color: var(--slate); }
+.ticks { display: grid; gap: 10px; }
+.ticks li { position: relative; padding-left: 28px; line-height: 1.6; }
+.ticks li::before { content: ""; position: absolute; left: 4px; top: .42em; width: 6px; height: 11px; border: solid var(--primary); border-width: 0 2px 2px 0; transform: rotate(42deg); }
+.hero .ticks { margin-top: 24px; }
+.hero h1:lang(ja) { font-size: clamp(32px, 3.6vw, 44px); }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.need { margin-top: 14px; font-size: 15px; color: var(--slate); }
+
+.stage { position: relative; height: 560px; border-radius: 28px; background: radial-gradient(120% 90% at 70% 10%, var(--mint), var(--band) 70%); overflow: hidden; }
+.phone { background: var(--bezel); border-radius: 36px; padding: 7px; box-shadow: var(--shadow); }
+.phone img { display: block; width: 100%; height: auto; border-radius: 30px; }
+.app { position: absolute; left: 24px; top: 40px; width: 292px; height: 580px; color: #1C1E1E; transition: left .45s cubic-bezier(.2,.8,.2,1), transform .45s cubic-bezier(.2,.8,.2,1); }
+.solo .app { left: 50%; transform: translateX(-50%); }
+.app .view { height: 100%; border-radius: 30px; background: #FBF8F3; padding: 30px 14px 0; font-size: 15px; line-height: 1.5; }
+.app .view[hidden] { display: none; }
+.day { display: flex; justify-content: space-between; background: #D6EFE9; border-radius: 999px; padding: 9px 16px; }
+.day span { color: #0F7A70; font-weight: 600; }
+.day b, .row b { font-weight: 600; }
+.ttl { font-size: 25px; font-weight: 600; padding: 4px 6px 12px; }
+.hr { margin: 16px 0 6px; padding-left: 14px; font-size: 14px; color: #6B6B6B; }
+.hr em { font-style: normal; font-weight: 600; color: #0F7A70; }
+.card { background: #FFF; border-radius: 18px; padding: 0 14px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 0; }
+.row + .row { border-top: 1px solid #ECECEA; }
+.row small { display: block; font-size: 13px; color: #6B6B6B; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row small.low { color: #C6322F; }
+.row i { font-style: normal; color: #555; font-variant-numeric: tabular-nums; }
+.chk { flex: none; min-width: 58px; padding: 5px 12px; border: 0; border-radius: 999px; background: #0F7A70; color: #FFF; font: inherit; font-size: 14px; text-align: center; transition: transform .2s, background .2s; }
+button.chk { cursor: pointer; position: relative; }
+button.chk::after { content: ""; position: absolute; inset: -9px; }
+.chk.soft { background: #D6EFE9; color: #0B4F49; }
+.chk.press { transform: scale(.9); }
+.wait #mCheck { box-shadow: 0 0 0 5px rgba(15,122,112,.18); }
+
+.report { position: absolute; right: 22px; bottom: 44px; width: 270px; background: #FFFDF9; color: #1C1E1E; border-radius: 18px; padding: 24px 18px 18px; box-shadow: var(--shadow); font-size: 14px; line-height: 1.6; overflow: hidden; transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s, visibility .4s; }
+.wait .report, .solo .report { transform: translateY(36px); opacity: 0; visibility: hidden; }
+.stripe { position: absolute; left: 0; right: 0; top: 0; height: 9px; background: linear-gradient(115deg, #9FDCD2 24%, #F6E9A8 24% 41%, #F08F9F 41% 57%, #E7C3E0 57% 78%, #E5B04C 78%); }
+.report .k { font-size: 13px; font-weight: 600; color: #0F7A70; }
+.report .n { display: flex; justify-content: space-between; align-items: baseline; }
+.report .n b { font-size: 18px; font-weight: 600; }
+.report .n span, .report dt { color: #6B6B6B; }
+.report .ok { color: #1B7F3B; }
+.report .big { font-size: 25px; font-weight: 700; color: #0F7A70; line-height: 1.4; }
+.report dl { margin: 8px 0; padding: 8px 0; border: solid #ECECEA; border-width: 1px 0; }
+.report dl div { display: flex; justify-content: space-between; }
+.pills { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+.pills button { min-height: 44px; padding: 6px 20px; border: 0; border-radius: 999px; background: var(--card); color: var(--slate); font: inherit; font-size: 15px; cursor: pointer; }
+.pills button:hover { color: var(--ink); }
+.pills button[aria-pressed=true] { background: var(--mint); color: var(--primary); font-weight: 600; }
+.cap { margin-top: 10px; text-align: center; font-size: 15px; color: var(--slate); min-height: 27px; }
+
+.note-lang { margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--slate); }
+.cap + .note-lang { text-align: center; }
+.chk { white-space: nowrap; }
+
+/* 一段一個功能 */
+section.band { background: var(--band); }
+.split .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 64px; align-items: center; padding-top: 88px; padding-bottom: 88px; }
+.flip .txt { order: 2; }
+.flip .in { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.txt .lede { margin-top: 12px; }
+.txt .ticks { margin-top: 20px; color: var(--slate); font-size: 16px; }
+.txt .small { margin-top: 20px; }
+.txt .link { margin-top: 12px; }
+.panel { background: var(--band); border-radius: 24px; }
+.band .panel { background: var(--card); }
+.panel.two { height: 520px; overflow: hidden; display: flex; justify-content: center; gap: 28px; padding: 44px 28px 0; }
+.panel.two .phone { flex: 0 1 262px; height: max-content; }
+.panel.two .phone + .phone { margin-top: 56px; }
+.panel.lists { padding: 12px 32px; }
+.panel.lists > div { padding: 22px 0; }
+.panel.lists > div + div { border-top: 1px solid var(--line); }
+.panel.lists ul { margin-top: 6px; color: var(--slate); font-size: 16px; }
+.panel.lists li { padding: 3px 0; }
+
+/* 卡片 */
+.more .in, .trio .in, .dl .in { padding-top: 88px; padding-bottom: 88px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.grid li, .box { border: 1px solid var(--line); border-radius: 18px; padding: 24px; background: var(--card); }
+.grid p, .for { color: var(--slate); font-size: 15px; line-height: 1.7; }
+.grid h3 { margin-top: 12px; }
+.ic, .os { width: 26px; height: 26px; fill: none; stroke: var(--primary); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.cols.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cols + .small { margin-top: 20px; max-width: 46em; }
+.box { padding: 28px; }
+.box h3 { font-size: 20px; display: flex; align-items: center; gap: 8px; }
+.box .ticks { margin-top: 18px; font-size: 16px; }
+.box .btn { margin-top: 20px; }
+.scan { display: flex; align-items: center; gap: 20px; }
+.scan img { background: #FFF; border-radius: 12px; border: 1px solid var(--line); flex: none; }
+
+/* 問答、文章、日誌 */
+.qa details { border-bottom: 1px solid var(--line); }
+.qa details > summary { list-style: none; cursor: pointer; position: relative; padding: 16px 36px 16px 0; font-weight: 600; }
+.qa details > summary::-webkit-details-marker { display: none; }
+.qa details > summary::after { content: ""; position: absolute; right: 6px; top: 26px; width: 8px; height: 8px; border: solid var(--slate); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.qa details[open] > summary::after { transform: translateY(4px) rotate(225deg); }
+.qa details > p { padding: 0 36px 20px 0; color: var(--slate); }
+.entries { margin-top: 12px; }
+.entries li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.entries time { display: block; font-weight: 600; }
+.entries small { color: var(--slate); font-size: 14px; }
+.entries p { color: var(--slate); font-size: 16px; }
+
+/* 首頁三個重點 */
+/* 三大功能這一區用墨綠底,淺色截圖才跳得出來;跟公告列同一個綠 */
+.trio { --ink: #FFFFFF; --slate: #C9DEDA; --primary: #9FE0D6; --line: transparent; background: #0C4F49; color: var(--ink); }
+.trio ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 32px 0 24px; }
+.trio li a { display: block; color: var(--ink); text-decoration: none; }
+.trio li b { display: block; font-size: 19px; font-weight: 600; margin-top: 16px; }
+.trio li b::after { content: " \2192"; color: var(--primary); }
+.trio li span:last-child { display: block; color: var(--slate); font-size: 16px; }
+.crop { display: block; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); }
+.crop img { display: block; width: 100%; height: 300px; object-fit: cover; transition: transform .3s; }
+.trio li a:hover .crop img { transform: scale(1.02); }
+
+/* 內頁 */
+.ph .in { padding-top: 72px; padding-bottom: 40px; }
+.ph h1 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.3; }
+.ph .slim h1 + .sub { max-width: 34em; }
+.ph h2 { font-size: 24px; margin: 48px 0 8px; }
+.ph h2 ~ p { margin-bottom: 12px; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.jump a { padding: 8px 16px; border-radius: 999px; background: var(--card); color: var(--ink); text-decoration: none; font-size: 15px; }
+.jump a:hover { background: var(--mint); }
+.qa, .entries { margin-top: 28px; }
+.scroll { overflow-x: auto; margin-top: 32px; }
+.scroll table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.scroll th, .scroll td { padding: 14px 12px; border-bottom: 1px solid var(--line); text-align: center; font-weight: 400; }
+.scroll thead th { font-weight: 600; font-size: 18px; }
+.scroll tbody th { text-align: left; padding-left: 0; }
+.scroll td:last-child, .scroll th[scope=col]:last-child { background: var(--band); }
+.yes { display: inline-block; width: 7px; height: 13px; border: solid var(--primary); border-width: 0 2px 2px 0; transform: rotate(42deg); }
+.end { background: var(--band); margin-top: 56px; }
+.end .in { padding-top: 64px; padding-bottom: 64px; text-align: center; }
+.end .acts { justify-content: center; margin-top: 20px; }
+
+@media (max-width: 960px) {
+  .hero .in, .split .in, .flip .in { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .hero .in { padding-top: 40px; padding-bottom: 64px; }
+  .split .in, .more .in, .trio .in, .dl .in { padding-top: 64px; padding-bottom: 64px; }
+  .flip .txt { order: 0; }
+  .stage { max-width: 600px; margin: 0 auto; }
+  .grid, .cols.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .sub { font-size: 18px; }
+  .acts .btn { flex: 1 1 140px; padding: 10px 12px; }
+  .acts:lang(en) .btn, .acts:lang(ja) .btn { flex-basis: 100%; }
+  .stage { height: 540px; }
+  .app { left: 16px; top: 20px; width: 268px; }
+  .report { right: 14px; bottom: 18px; width: 236px; padding: 20px 14px 14px; font-size: 13px; }
+  .report .msg { display: none; }
+  .report .big { font-size: 22px; }
+  .panel.two { height: 400px; padding: 28px 16px 0; gap: 14px; }
+  .phone { border-radius: 26px; padding: 5px; }
+  .phone img { border-radius: 21px; }
+  .app, .app .view { border-radius: 32px; }
+  .app .view { padding: 26px 9px 0; }
+  .app .card { padding: 0 12px; }
+  .panel.lists { padding: 6px 22px; }
+  .grid, .cols, .cols.three { grid-template-columns: minmax(0, 1fr); }
+  .trio ul { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .crop img { height: 240px; }
+  .ph .in { padding-top: 40px; padding-bottom: 24px; }
+  .scroll table { font-size: 15px; table-layout: fixed; }
+  .scroll thead td { width: 42%; }
+  .scroll thead th { font-size: 16px; white-space: nowrap; }
+  .scroll th, .scroll td { padding: 12px 6px; }
+  .grid { gap: 0; }
+  .grid li { border-width: 0 0 1px; border-radius: 0; padding: 20px 0; background: none; display: grid; grid-template-columns: 26px 1fr; gap: 2px 14px; }
+  .grid h3 { margin: 0; }
+  .grid p { grid-column: 2; }
+  .scan { display: none; }
+  .entries li { grid-template-columns: 72px minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="notice"><a href="faq/">現在、アプリの表示は繁体字中国語のみ、配信は台湾のみです</a><button type="button" aria-label="お知らせを閉じる">&times;</button></div>
+<header class="sitebar"><div class="sb-in">
+  <a class="sb-brand" href="./"><img src="../icon-192.png" alt="" width="30" height="30">Keyue</a>
+  <nav class="sb-nav" aria-label="メインメニュー">
+    <a href="features/">機能</a>
+    <a href="plans/">プラン</a>
+    <a href="faq/">よくある質問</a>
+    <a class="sb-row" href="../demo/">Webデモ</a>
+  </nav>
+  <details class="sb-lang">
+    <summary aria-label="言語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.7 5.1 3.7 8.5s-1.2 6.2-3.7 8.5c-2.5-2.3-3.7-5.1-3.7-8.5S9.5 5.8 12 3.5z"/></svg>日本語</summary>
+    <div><a href="../" lang="zh-Hant">中文</a><a href="../en/" lang="en">English</a><a href="../ja/" lang="ja" aria-current="true">日本語</a></div>
+  </details>
+  <a class="sb-demo" href="../demo/">Webデモ</a>
+  <a class="sb-get" href="#download">ダウンロード</a>
+</div></header>
+<script>
+(function () {
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.0.8';
+  function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
+  if (n) {
+    if (seen()) n.remove();
+    else n.querySelector('button').onclick = function () { seen('1'); n.remove(); };
+  }
+  document.addEventListener('click', function (e) { if (!d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+})();
+</script>
+<main>
+<section class="hero"><div class="in">
+  <div class="intro">
+    <h1><span class="kw">Keyue（課約）：家庭教師と個人教室のレッスン管理アプリ</span> <span class="nb">レッスン後に押すだけ。</span><span class="nb">残り回数がすぐわかる</span></h1>
+    <p class="sub">家庭教師と小さな教室のためのアプリです。保護者にはレッスン報告カードを送れます。月末には、入金額と実施済みレッスン分の売上を分けて確認できます。</p>
+    <ul class="ticks">
+      <li>生徒の情報は自分のスマホにだけ保存</li>
+      <li>アカウント登録は不要。保護者のアプリも不要</li>
+      <li>無料版は生徒5人、グループクラス1つまで</li>
+    </ul>
+    <p class="acts"><a class="btn" id="mainGet" href="#download">無料でダウンロード</a><a class="btn ghost" href="../demo/">Webデモを試す（中国語）</a></p>
+    <p class="need">台湾で開発しています。現在、アプリの表示は繁体字中国語のみ、配信は台湾のみです（iPhone・Android）。</p>
+  </div>
+
+  <div class="play" id="play">
+    <div class="stage">
+      <div class="phone app">
+        <div class="view" data-view="today">
+          <p class="day"><b>2026年11月26日</b><span>木曜</span></p>
+          <p class="hr">16:00</p>
+          <div class="card"><div class="row"><div><b>小明</b><small id="mLeft">16:00–17:00・残り8回</small></div><button type="button" class="chk soft" id="mCheck">出席済み</button></div></div>
+          <p class="hr">17:00 · <em>キッズピアノ</em></p>
+          <div class="card">
+            <div class="row"><div><b>宥宥</b><small>17:00–18:00・残り5回</small></div><span class="chk">出席</span></div>
+            <div class="row"><div><b>家瑜</b><small class="low">17:00–18:00・残り2回</small></div><span class="chk">出席</span></div>
+          </div>
+          <p class="hr">19:00</p>
+          <div class="card"><div class="row"><div><b>阿凱</b><small>19:00–20:00・残り8回</small></div><span class="chk">出席</span></div></div>
+        </div>
+        <div class="view" data-view="students" hidden>
+          <p class="ttl">生徒</p>
+          <div class="card list">
+            <div class="row"><b>宥宥</b><small>残り5回</small></div>
+            <div class="row"><b>家瑜</b><small class="low">残り2回</small></div>
+            <div class="row"><b>小明</b><small id="mList">残り8回</small></div>
+            <div class="row"><b>小柏</b><small class="low">残り0回</small></div>
+            <div class="row"><b>阿凱</b><small>残り8回</small></div>
+          </div>
+        </div>
+        <div class="view" data-view="books" hidden>
+          <p class="ttl">月次集計</p>
+          <p class="hr">2026年11月 合計</p>
+          <div class="card list">
+            <div class="row"><div><b>入金</b><small>今月購入された回数分</small></div><i>NT$5,300</i></div>
+            <div class="row"><div><b>実施分の売上</b><small>今月実施したレッスン分</small></div><i id="mIncome">NT$9,500</i></div>
+            <div class="row"><b>レッスン</b><i id="mCount">13回</i></div>
+          </div>
+        </div>
+      </div>
+      <div class="report" id="report">
+        <i class="stripe" aria-hidden="true"></i>
+        <p class="k">ピアノレッスン報告</p>
+        <p class="n"><b>小明</b><span>11月26日</span></p>
+        <p class="ok">本日出席</p>
+        <p class="big">残り8回</p>
+        <dl><div><dt>毎週の時間</dt><dd>木曜 16:00–17:00</dd></div><div><dt>次回</dt><dd>12月3日 16:00</dd></div></dl>
+        <p class="msg">小明さんのお母さまへ。今日は新しい曲の最初の8小節がなめらかに弾けるようになり、左手のリズムもずいぶん安定しました。</p>
+      </div>
+    </div>
+    <div class="pills" role="group" aria-label="サンプル画面の切り替え">
+      <button type="button" data-go="today" aria-pressed="true">出席</button>
+      <button type="button" data-go="students" aria-pressed="false">生徒</button>
+      <button type="button" data-go="books" aria-pressed="false">月次集計</button>
+    </div>
+    <p class="cap" id="cap" aria-live="polite">「出席」を押すと残り回数が1回減り、保護者に送る報告カードもできあがります。</p><p class="note-lang">このサンプルはページ用に翻訳したものです。実際のアプリは繁体字中国語で表示されます。</p>
+  </div>
+</div></section>
+
+<section class="trio" id="features"><div class="in">
+  <h2>出席、報告、集計をひとつのアプリで</h2>
+  <ul>
+    <li><a href="features/#checkin"><span class="crop"><img src="../img/today.jpg" loading="lazy" style="object-position:0 25%" width="680" height="1478" alt="今日のレッスン一覧：小明さん、16:00～17:00、残り9回"></span><b>出席で残り回数を更新</b><span>レッスン後に押すだけで、残り回数を自動で計算します。</span></a></li>
+    <li><a href="features/#report"><span class="crop"><img src="../img/report.jpg" loading="lazy" style="object-position:0 30.5%" width="680" height="1478" alt="レッスン報告カード：残り8回、毎週の時間、次回の日時、保護者へのメッセージ"></span><b>レッスン報告カード</b><span>今日の内容と残り回数を、1枚の画像にして保護者へ送れます。</span></a></li>
+    <li><a href="features/#reconcile"><span class="crop"><img src="../img/reconcile.jpg" loading="lazy" style="object-position:0 32%" width="680" height="1478" alt="月次集計：11月の入金5,300台湾ドル、実施分の売上9,500台湾ドル、レッスン13回"></span><b>月末の集計</b><span>受け取った金額と、実施済みレッスン分の売上を分けて計算します。</span></a></li>
+  </ul>
+  <p class="link"><a href="features/">すべての機能を見る</a></p>
+</div></section>
+
+<section class="dl band" id="download"><div class="in">
+  <h2>Keyueをダウンロード</h2>
+  <div class="cols three">
+    <div class="box"><h3><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.5 5h3"/></svg>iPhone版</h3><p class="for">iOS 17以降。iPadでも使えます</p><a class="btn full" id="appStoreButton" href="https://apps.apple.com/tw/app/id6839103093?pt=129869390&amp;mt=8&amp;ct=web">App Store（台湾）</a></div>
+    <div class="box"><h3><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="1.8"/><path d="M12 5h.01"/></svg>Android版</h3><p class="for">Android 7.0以降</p><a class="btn full" id="googlePlayButton" href="https://play.google.com/store/apps/details?id=tw.tutorledger.app&amp;referrer=utm_source%3Dweb">Google Play（台湾）</a></div>
+    <div class="box scan"><img src="../img/qr.svg" loading="lazy" width="132" height="132" alt="KeyueをダウンロードするQRコード"><div><h3>スマホで読み取り</h3><p class="for">お使いのスマホのストアが開きます</p></div></div>
+  </div>
+  <p class="small">ダウンロードできるのは、台湾のApp StoreまたはGoogle Playを利用できる方です。AIによる報告文の作成にはApple Intelligence対応のiPhoneが必要で、Android版はテンプレートを使います。</p>
+</div></section>
+
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, play = $('play'), touched = false;
+  var views = play.querySelectorAll('.view'), pills = play.querySelectorAll('.pills button');
+  var caps = {
+    before: '「出席」を押すと残り回数が1回減り、保護者に送る報告カードもできあがります。',
+    today: '小明さんの残り回数が9回から8回になり、報告カードをそのまま保護者に送れます。',
+    students: '生徒ごとの残り回数を一覧で確認できます。残り2回以下は赤字です。',
+    books: '小明さんのレッスン1回分、800台湾ドルが売上に加わりました。'
+  };
+  function paint(done) {
+    $('mLeft').textContent = '16:00–17:00・残り{n}回'.replace('{n}', done ? 8 : 9);
+    $('mList').textContent = '残り{n}回'.replace('{n}', done ? 8 : 9);
+    $('mIncome').textContent = done ? 'NT$9,500' : 'NT$8,700';
+    $('mCount').textContent = '{n}回'.replace('{n}', done ? 13 : 12);
+    $('mCheck').textContent = done ? '出席済み' : '出席';
+    $('mCheck').classList.toggle('soft', done);
+    play.classList.toggle('wait', !done);
+  }
+  function go(name) {
+    views.forEach(function (v) { v.hidden = v.dataset.view !== name; });
+    play.classList.toggle('solo', name !== 'today');
+    pills.forEach(function (t) { t.setAttribute('aria-pressed', String(t.dataset.go === name)); });
+  }
+  function check() { paint(true); $('cap').textContent = caps.today; }
+  $('mCheck').onclick = function () { touched = true; if (play.classList.contains('wait')) check(); };
+  pills.forEach(function (t) {
+    t.onclick = function () {
+      touched = true; go(t.dataset.go);
+      if (t.dataset.go === 'today') { paint(false); $('cap').textContent = caps.before; }
+      else { paint(true); $('cap').textContent = caps[t.dataset.go]; }
+    };
+  });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    paint(false);
+    setTimeout(function () {
+      if (touched) return;
+      $('mCheck').classList.add('press');
+      setTimeout(function () { $('mCheck').classList.remove('press'); if (!touched) check(); }, 260);
+    }, 1400);
+  }
+  var u = navigator.userAgent, store = /android/i.test(u) ? 'googlePlayButton' : /iPhone|iPad|iPod/.test(u) ? 'appStoreButton' : '';
+  if (store && /^zh/.test(document.documentElement.lang)) $('mainGet').href = $(store).href;
+  var moved = { '#faq': 'faq/', '#plans': 'plans/', '#log': 'updates/' }[location.hash];
+  if (moved) location.replace(moved);
+})();
+</script>
+</main>
+<footer class="foot"><div class="in">
+  <div><a class="brand" href="./"><img src="../icon-192.png" alt="" width="30" height="30">Keyue</a><p>台湾で開発している、レッスン管理アプリです。</p></div>
+  <nav aria-label="製品"><b>製品</b><a href="features/">機能</a><a href="plans/">プラン</a><a href="#download">ダウンロード</a><a href="../demo/">Webデモ</a></nav>
+  
+  <nav aria-label="ヘルプ"><b>ヘルプ</b><a href="faq/">よくある質問</a><a href="../privacy.html">プライバシーポリシー（中国語）</a><a href="mailto:tutorledger.app@gmail.com">メールで問い合わせ</a><a href="https://www.instagram.com/tutorledger.app">Instagram</a><a href="https://www.threads.com/@tutorledger.app">Threads</a></nav>
+</div></footer>
+</body>
+</html>

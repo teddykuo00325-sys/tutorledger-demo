@@ -5,6 +5,12 @@
 - App Store：https://apps.apple.com/tw/app/id6839103093
 - Google Play：https://play.google.com/store/apps/details?id=tw.tutorledger.app
 - 官方網站：https://keyueapp.com/
+- 功能：https://keyueapp.com/features/
+- 免費版與完整版：https://keyueapp.com/plans/
+- 常見問題：https://keyueapp.com/faq/
+- 更新日誌：https://keyueapp.com/updates/
+- English：https://keyueapp.com/en/ （介紹頁；App 目前只有繁體中文介面，只在台灣上架）
+- 日本語：https://keyueapp.com/ja/ （同上）
 - 網頁示範（全是假資料，可直接操作）：https://keyueapp.com/demo/
 - 隱私權政策：https://keyueapp.com/privacy.html
 - 聯絡：tutorledger.app@gmail.com
@@ -31,7 +37,7 @@ App Store、Google Play 免費下載。免費版可以管理 5 位學生、1 個
 
 iPhone（App Store）與 Android（Google Play）都已上架，功能相同；「AI 整理回報」只在支援 Apple Intelligence 的 iPhone 上有，Android 版用範本產生回報。
 
-## 開發者日誌
+## 更新日誌
 
 - 2026-12-22（1.0.8）早期用戶的免費期到 2027/1/6：到期後沒有升級，也可以繼續用免費版，資料都會留著。
 - 2026-12-22（1.0.7）課表可以放進手機行事曆：課表有變動會自動更新。行事曆有可能跟別人共用，所以標題預設只寫科目，不寫學生姓名。回報卡也能換顏色了。

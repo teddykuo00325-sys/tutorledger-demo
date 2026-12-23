@@ -1,58 +1,45 @@
-/* 教學文章:沿用隱私權政策頁的暖白配色,一欄好讀 */
-:root {
-  --bg: #FBF8F3; --card: #FFFFFF; --ink: #1F1B18; --slate: #6B6259;
-  --primary: #0F7A70; --line: #E8E1D6; --mint: #D6EFE9;
-}
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #141210; --card: #1F1C19; --ink: #F2EDE6; --slate: #B3A99E;
-          --primary: #5CC4B8; --line: #36302A; --mint: #1E3833; }
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font: 17px/1.85 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
-  -webkit-text-size-adjust: 100%;
-}
-main { max-width: 720px; margin: 0 auto; padding: 20px 18px 64px; }
-nav.crumbs { font-size: 14px; color: var(--slate); margin-bottom: 18px; }
-nav.crumbs a { color: var(--primary); text-decoration: none; font-weight: 600; }
-h1 { font-size: 28px; line-height: 1.35; margin: 0 0 6px; }
-.accent { display: flex; width: 54px; height: 5px; border-radius: 3px; overflow: hidden; margin: 12px 0 14px; }
-.accent span { flex: 1; }
-.meta { color: var(--slate); font-size: 14px; margin: 0 0 22px; }
-.lead { font-size: 18px; }
-h2 { font-size: 21px; line-height: 1.4; margin: 40px 0 10px; color: var(--primary); }
-h3 { font-size: 17px; margin: 24px 0 6px; }
-p, li { margin: 0 0 12px; }
-ul, ol { padding-left: 1.3em; margin: 0 0 14px; }
-a { color: var(--primary); font-weight: 600; text-underline-offset: 2px; }
-strong { font-weight: 700; }
-.note { background: var(--mint); border-radius: 16px; padding: 14px 18px; margin: 18px 0; }
-.note p:last-child, .note ul:last-child { margin-bottom: 0; }
-table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; font-size: 15px; margin: 8px 0 18px; }
-th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { background: var(--mint); font-weight: 700; }
-tr:last-child td { border-bottom: none; }
-.table-wrap { overflow-x: auto; }
-figure { margin: 22px 0; text-align: center; }
-figure img { max-width: 100%; height: auto; border-radius: 18px; box-shadow: 0 6px 24px rgba(31, 27, 24, .12); }
-figure.hero img { width: 420px; }
-figure.shot img { width: 300px; border-radius: 28px; border: 1px solid var(--line); }
-figure.pair { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-figure.pair img { width: 240px; border-radius: 24px; border: 1px solid var(--line); }
-figcaption { font-size: 14px; color: var(--slate); margin-top: 8px; flex-basis: 100%; }
-.cta { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; margin: 40px 0 10px; }
-.cta h2 { margin-top: 0; }
-.cta .btn {
+/* 教學文章內文。共用樣式在 site.css */
+.read { max-width: 760px; margin: 0 auto; padding: 32px 20px 72px; line-height: 1.85; }
+.read nav.crumbs { font-size: 14px; color: var(--slate); margin-bottom: 18px; }
+.read nav.crumbs a { color: var(--primary); text-decoration: none; font-weight: 600; }
+.read h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.35; margin: 0 0 6px; }
+.read .accent { display: flex; width: 54px; height: 5px; border-radius: 3px; overflow: hidden; margin: 12px 0 14px; }
+.read .accent span { flex: 1; }
+.read .meta { color: var(--slate); font-size: 14px; margin: 0 0 22px; }
+.read .lead { font-size: 18px; }
+.read h2 { font-size: 23px; line-height: 1.4; margin: 44px 0 10px; }
+.read h3 { font-size: 17px; margin: 24px 0 6px; }
+.read p, .read li { margin: 0 0 12px; }
+.read ul, .read ol { padding-left: 1.3em; margin: 0 0 14px; }
+.read a { color: var(--primary); font-weight: 600; text-underline-offset: 2px; }
+.read strong { font-weight: 700; }
+.read .note { background: var(--mint); border-radius: 16px; padding: 14px 18px; margin: 18px 0; }
+.read .note p:last-child, .read .note ul:last-child { margin-bottom: 0; }
+.read table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; font-size: 15px; margin: 8px 0 18px; }
+.read th, .read td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.read th { background: var(--mint); font-weight: 700; }
+.read tr:last-child td { border-bottom: none; }
+.read .table-wrap { overflow-x: auto; }
+.read figure { margin: 22px 0; text-align: center; }
+.read figure img { max-width: 100%; height: auto; border-radius: 18px; box-shadow: 0 6px 24px rgba(31, 27, 24, .12); }
+.read figure.hero img { width: 420px; }
+.read figure.shot img { width: 300px; border-radius: 28px; border: 1px solid var(--line); }
+.read figure.pair { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.read figure.pair img { width: 240px; border-radius: 24px; border: 1px solid var(--line); }
+.read figcaption { font-size: 14px; color: var(--slate); margin-top: 8px; flex-basis: 100%; }
+.read .cta { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; margin: 40px 0 10px; }
+.read .cta h2 { margin-top: 0; }
+.read .cta .btn {
   display: inline-flex; align-items: center; gap: 8px; margin: 6px 10px 6px 0;
-  padding: 11px 20px; border-radius: 999px; background: var(--primary); color: #fff;
+  padding: 11px 20px; border-radius: 999px; background: var(--primary); color: var(--on-primary);
   text-decoration: none; font-weight: 700;
 }
-.cta .btn.ghost { background: var(--mint); color: var(--primary); }
-.related { margin-top: 30px; }
-.related h2 { font-size: 18px; }
-footer { margin-top: 48px; color: var(--slate); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
-footer a { font-weight: 600; }
-.list-card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; margin: 0 0 12px; text-decoration: none; color: var(--ink); }
-.list-card strong { color: var(--primary); display: block; font-size: 18px; }
-.list-card span { color: var(--slate); font-size: 15px; font-weight: 400; }
+.read .cta .btn.ghost { background: var(--mint); color: var(--primary); }
+.read .related { margin-top: 30px; }
+.read .related h2 { font-size: 18px; }
+.read .list-card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; margin: 0 0 12px; text-decoration: none; color: var(--ink); }
+.read .list-card strong { color: var(--primary); display: block; font-size: 18px; }
+.read .list-card span { color: var(--slate); font-size: 15px; font-weight: 400; }
+.read ul { list-style: disc; }
+.read ol { list-style: decimal; }
+.read .hero { padding: 0; }

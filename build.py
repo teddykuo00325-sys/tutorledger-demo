@@ -10,6 +10,7 @@ import html
 import io
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,7 +41,7 @@ faq_html = "".join(
     % (" open" if i == 0 else "", html.escape(f["q"]), html.escape(f["a"])) for i, f in enumerate(faq)
 )
 
-# 開發者日誌也只寫在 src/log.json(新的放最前面):同時產生首頁那一區與 llms.txt。
+# 開發者日誌也只寫在 src/log.json(新的放最前面):同時產生 /updates/ 與 llms.txt。
 log = json.loads(src("log.json"))
 
 
@@ -53,17 +54,12 @@ log_rows = list(
     '      <li><div><time datetime="%s">%s</time><small>%s</small></div><div><h3>%s</h3><p>%s</p></div></li>'
     % (x["date"], log_day(x["date"]), html.escape(x["version"]), html.escape(x["title"]), html.escape(x["text"]))
     for x in log)
-# 首頁只露出最近 3 則,更早的收起來
-log_html = "    <ol class=\"entries\">\n" + "\n".join(log_rows[:3]) + "\n    </ol>"
-if log_rows[3:]:
-    log_html += ("\n    <details><summary>更早的更新</summary>\n    <ol class=\"entries\">\n"
-                 + "\n".join(log_rows[3:]) + "\n    </ol></details>")
+log_html = "    <ol class=\"entries\">\n" + "\n".join(log_rows) + "\n    </ol>"
 
 
 # ---------- 教學文章 ----------
 # 每篇是 src/articles/<slug>.html:第一行 <!--{json}--> 放標題、描述、主圖,下面是內文。
 # 產出 articles/<slug>.html、articles/index.html,並更新 sitemap.xml 與 llms.txt。
-import re
 
 ARTICLE_ORDER = ["tutor-student-management", "tutor-lesson-count", "tuition-receipt", "month-end-reconcile"]
 ACCENT = ('<div class="accent" aria-hidden="true"><span style="background:#9FDCD2"></span>'
@@ -87,19 +83,96 @@ def load_articles():
     return [found[s] for s in ARTICLE_ORDER]
 
 
-# 首頁「教學文章」清單
 articles = load_articles()
-home_list = '<ul class="article-links">\n'
-for a in articles:
-    home_list += '      <li><a href="articles/' + a["slug"] + '.html">' + html.escape(a["title"]) + '</a></li>\n'
-home_list += '      <li><a href="articles/">所有教學文章</a></li>\n    </ul>'
-assert home.count("<!--ARTICLES-->") == 1
-home = home.replace("<!--ARTICLES-->", home_list)
 
-assert home.count("<!--FAQ-->") == 1
-home = home.replace("<!--FAQ-->", faq_html)
-assert home.count("<!--LOG-->") == 1
-home = home.replace("<!--LOG-->", log_html)
+# ---------- 語言 ----------
+# 中文是唯一的原稿。英文、日文用 src/i18n/<語言>.json 的對照表逐句換掉,
+# 中文改了一句、對照表沒跟著改,build 會停下來列出缺的句子,不會漏出半中半英的頁面。
+LANGS = {"zh": {"label": "中文", "og": "zh_TW", "html": "zh-Hant"}}
+for code in ("en", "ja"):
+    LANGS[code] = dict(json.loads(src("i18n/" + code + ".json")), html=code)
+SHARED = ("", "features/", "plans/", "faq/")  # 三種語言都有的頁
+CJK = re.compile("[\u3400-\u9fff]")
+
+
+def translate(text, lang):
+    if lang == "zh":
+        return text.replace("<!--ZH-->", "").replace("<!--/ZH-->", "").replace("<!--NOTE-->", "")
+    table, missing = LANGS[lang]["strings"], set()
+    text = re.sub(r"<!--ZH-->.*?<!--/ZH-->", "", text, flags=re.S)
+
+    def say(s):
+        if not CJK.search(s):
+            return s
+        core = s.strip()
+        if core not in table:
+            missing.add(core)
+            return s
+        return s.replace(core, table[core])
+
+    def script(m):
+        return re.sub(r"'([^'\n]*)'", lambda q: "'" + say(q.group(1)).replace("'", "\\'") + "'",
+                      re.sub(r"(?m)^\s*//.*\n", "", m.group(0)))
+
+    parts = re.split(r"(<script>.*?</script>)", text, flags=re.S)
+    for i, part in enumerate(parts):
+        if part.startswith("<script>"):
+            parts[i] = script(re.match(r"(?s).*", part))
+        else:
+            part = re.sub(r'(alt|aria-label)="([^"]*)"', lambda m: '%s="%s"' % (m.group(1), html.escape(say(m.group(2)))), part)
+            parts[i] = re.sub(r">([^<]+)<", lambda m: ">" + say(m.group(1)) + "<", part)
+    assert not missing, (lang, sorted(missing))
+    return "".join(parts)
+
+
+def lang_url(code, page):
+    return SITE + ("" if code == "zh" else code + "/") + page
+
+
+def alternates(page):
+    if page not in SHARED:
+        return ""
+    out = "".join('<link rel="alternate" hreflang="%s" href="%s">\n' % (LANGS[c]["html"], lang_url(c, page)) for c in LANGS)
+    return out + '<link rel="alternate" hreflang="x-default" href="%s">\n' % lang_url("en", page)
+
+
+# ---------- 上方列與頁尾:全站同一份 ----------
+NAV = [("features/", "功能"), ("plans/", "方案"), ("faq/", "常見問題"), ("articles/", "教學文章"), ("demo/", "網頁示範")]
+
+
+def fill(text, up, lang="zh"):
+    """{{UP}} 是到網站根目錄的相對路徑,{{L}} 是到這個語言首頁的相對路徑"""
+    root = up if lang == "zh" else up[3:]
+    get = up + "get/" if lang == "zh" else (root or "") + "#download"
+    return (text.replace("{{UP}}", up).replace("{{L}}", root).replace("{{GET}}", get)
+            .replace("{{HOME}}", root or "./").replace("{{NOTICE}}", up + "updates/" if lang == "zh" else root + "faq/"))
+
+
+def site_part(name, up, here="", lang="zh", notice=True):
+    """name 是 header.html 或 footer.html;here 是目前所在的頁"""
+    nav = ""
+    for p, t in NAV:
+        if lang != "zh" and p == "articles/":
+            continue  # 教學文章只有中文
+        base = "{{UP}}" if p in ("articles/", "demo/") else "{{L}}"
+        nav += '    <a%s href="%s%s"%s>%s</a>\n' % (' class="sb-row"' if p == "demo/" else "", base, p,
+                                                  ' aria-current="page"' if p == here else "", t)
+    langs = ""
+    for c in LANGS:
+        page = here if here in SHARED else ""
+        langs += '<a href="%s" lang="%s"%s>%s</a>' % ((up + ("" if c == "zh" else c + "/") + page) or "./", LANGS[c]["html"],
+                                                     ' aria-current="true"' if c == lang else "", "{{%s}}" % c)
+    reads = "".join('<a href="{{UP}}articles/%s.html">%s</a>' % (a["slug"], html.escape(a["short"])) for a in articles)
+    text = src(name)
+    if not notice:
+        text = re.sub(r"<!--NOTICE-->.*?<!--/NOTICE-->", "", text, flags=re.S)
+    text = text.replace("<!--NOTICE-->", "").replace("<!--/NOTICE-->", "")
+    text = translate(text.replace("{{NAV}}", nav).replace("{{READS}}", reads), lang)
+    text = text.replace("{{LANGS}}", langs).replace("{{LANG}}", LANGS[lang]["label"])
+    for c in LANGS:
+        text = text.replace("{{%s}}" % c, LANGS[c]["label"])
+    return fill(text, up, lang)
+
 
 # 開發者/網站本身:給搜尋引擎與 AI 助理知道「課約」是誰、怎麼聯絡、App 在哪裡下載
 ORG = {
@@ -145,14 +218,6 @@ ld = [
         "image": SITE + "og.jpg",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"},
     },
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {"@type": "Question", "name": f["q"],
-             "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in faq
-        ],
-    },
 ]
 ld_html = "".join(
     '<script type="application/ld+json">%s</script>\n'
@@ -187,21 +252,31 @@ title = "<title>課約｜家教學生管理・堂數帳本 App（台灣人開發
 demo_title = "<title>網頁示範｜課約 家教堂數帳本</title>\n"
 font = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
         'family=Noto+Sans+TC:wght@400;500;700&family=Quicksand:wght@500;600;700&display=swap">\n')
-# 首頁先用手機內建字型顯示,字型檔晚一點再套,第一屏不用等 Google Fonts
-HOME_FONT_URL = "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap"
-home_font = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-             '<link rel="stylesheet" href="%s" media="print" onload="this.media=\'all\'">\n'
-             '<noscript><link rel="stylesheet" href="%s"></noscript>\n' % (e(HOME_FONT_URL), e(HOME_FONT_URL)))
 style = "<style>\n" + css + "</style>\n"
 body = shell + '\n<script>\n' + rules + "\n" + app + "\n</script>\n"
 
 index = ('<!doctype html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\n'
          '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-         + title + icon_links('') + head_meta + home_font + "<style>\n" + src("home.css") + "</style>\n</head>\n<body>\n"
-         + home + "</body>\n</html>\n")
+         + title + icon_links('') + alternates("") + head_meta + "<style>\n" + src("bar.css") + src("site.css") + src("home.css") + "</style>\n</head>\n<body>\n"
+         + site_part("header.html", "") + fill(translate(home, "zh"), "") + site_part("footer.html", "") + "</body>\n</html>\n")
 io.open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(index)
 print("index.html", len(index.encode("utf-8")), "bytes")
+
+# ---------- 下載頁 /get/ ----------
+# QR Code 和「免費下載」按鈕都連到這裡:手機直接轉到自己的商店,電腦顯示兩顆按鈕。
+get_page = src("get.html").replace("{{APP_STORE}}", APP_STORE_CTA).replace("{{GOOGLE_PLAY}}", GOOGLE_PLAY_CTA)
+get_page = get_page.replace("{{ICONS}}", icon_links("../")).replace("{{SITE}}", SITE)
+os.makedirs(os.path.join(HERE, "get"), exist_ok=True)
+io.open(os.path.join(HERE, "get", "index.html"), "w", encoding="utf-8").write(get_page)
+
+# ---------- 隱私權政策 ----------
+# privacy.html 的內文直接手寫在檔案裡;這裡只換掉兩段標記中間的上方列,內文不動。
+privacy = io.open(os.path.join(HERE, "privacy.html"), encoding="utf-8").read()
+for tag, part in (("BAR-CSS", "<style>\n" + src("bar.css") + "</style>\n"), ("BAR", site_part("header.html", "", "privacy.html", notice=False))):
+    a, z = "<!--%s-->\n" % tag, "<!--/%s-->\n" % tag
+    assert privacy.count(a) == 1 and privacy.count(z) == 1, tag
+    privacy = privacy[:privacy.index(a) + len(a)] + part + privacy[privacy.index(z):]
+io.open(os.path.join(HERE, "privacy.html"), "w", encoding="utf-8").write(privacy)
 
 # ---------- 網頁示範 ----------
 DEMO_DESC = "不用下載，直接在網頁上試用課約：簽到扣堂、課後回報卡、月曆、對帳都能按。學生與金額全是假資料，重新整理就復原。"
@@ -217,7 +292,10 @@ demo = ('<!doctype html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
         '<style>html,body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);'
         'padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>\n'
-        + demo_title + icon_links('../') + demo_meta + font + style + "</head>\n<body>\n" + body + "</body>\n</html>\n")
+        + demo_title + icon_links('../') + demo_meta + font + style
+        # 示範頁的手機要留完整高度,上方列跟著頁面捲走
+        + "<style>\n" + src("bar.css") + ".sitebar { position: static; }\n</style>\n</head>\n<body>\n"
+        + site_part("header.html", "../", "demo/", notice=False) + body + "</body>\n</html>\n")
 os.makedirs(os.path.join(HERE, "demo"), exist_ok=True)
 io.open(os.path.join(HERE, "demo", "index.html"), "w", encoding="utf-8").write(demo)
 print("demo/index.html", len(demo.encode("utf-8")), "bytes")
@@ -234,15 +312,16 @@ def ld_script(obj):
     return '<script type="application/ld+json">' + body + '</script>\n'
 
 
-def page_head(title, desc, url, image, image_w, image_h, og_type, extra_ld):
+def page_head(title, desc, url, image, image_w, image_h, og_type, extra_ld, sheet="article.css", here="articles/", up="../", lang="zh"):
     meta = '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
     meta += '<title>' + e(title) + '</title>\n'
-    meta += icon_links('../')  # 文章都在 articles/ 底下
+    meta += icon_links(up) + (alternates(here) if sheet == "home.css" else "")
     meta += '<meta name="description" content="' + e(desc) + '">\n'
     meta += '<link rel="canonical" href="' + url + '">\n'
-    meta += '<meta name="apple-itunes-app" content="app-id=6839103093">\n'
+    if lang == "zh":  # App 目前只有台灣能下載,英日文頁不跳 App Store 橫幅
+        meta += '<meta name="apple-itunes-app" content="app-id=6839103093">\n'
     meta += '<meta property="og:type" content="' + og_type + '">\n'
-    meta += '<meta property="og:locale" content="zh_TW">\n<meta property="og:site_name" content="課約">\n'
+    meta += '<meta property="og:locale" content="' + LANGS[lang]["og"] + '">\n<meta property="og:site_name" content="' + ("課約" if lang == "zh" else "Keyue") + '">\n'
     meta += '<meta property="og:title" content="' + e(title) + '">\n'
     meta += '<meta property="og:description" content="' + e(desc) + '">\n'
     meta += '<meta property="og:url" content="' + url + '">\n'
@@ -252,8 +331,9 @@ def page_head(title, desc, url, image, image_w, image_h, og_type, extra_ld):
     meta += '<meta name="twitter:card" content="summary_large_image">\n'
     for x in extra_ld:
         meta += ld_script(x)
-    head = '<!doctype html>\n<html lang="zh-Hant">\n<head>\n' + meta
-    return head + '<style>\n' + src("article.css") + '</style>\n</head>\n<body>\n<main>\n'
+    head = '<!doctype html>\n<html lang="' + LANGS[lang]["html"] + '">\n<head>\n' + meta
+    head += '<style>\n' + src("bar.css") + src("site.css") + src(sheet) + '</style>\n</head>\n<body>\n' + site_part("header.html", up, here, lang)
+    return head + ('<main class="read">\n' if sheet == "article.css" else '<main>\n')
 
 
 UP = '..' + '/'
@@ -264,10 +344,7 @@ CTA += '<a class="btn" href="' + APP_STORE_CTA + '">到 App Store 免費下載</
 CTA += '<a class="btn" href="' + GOOGLE_PLAY_CTA + '">到 Google Play 免費下載</a>'
 CTA += '<a class="btn ghost" href="' + UP + 'demo/">先玩網頁示範</a>\n</section>\n'
 
-MAIL = 'tutorledger.app' + '@' + 'gmail.com'
-FOOTER = '<footer>有問題或建議，歡迎來信：<a href="mailto:' + MAIL + '">' + MAIL + '</a>'
-FOOTER += '　·　<a href="' + UP + 'privacy.html">隱私權政策</a>　·　<a href="./">所有教學文章</a></footer>\n'
-FOOTER += '</main>\n</body>\n</html>\n'
+FOOTER = '</main>\n' + site_part("footer.html", UP) + '</body>\n</html>\n'
 
 
 def list_cards(items):
@@ -282,7 +359,69 @@ def crumb(pos, name, item):
     return {"@type": "ListItem", "position": pos, "name": name, "item": item}
 
 
-articles = load_articles()
+# ---------- 功能、方案、常見問題、更新日誌 ----------
+def write_page(slug, title, name, desc, content, extra_ld=(), lang="zh"):
+    """slug 是 features、plans…,空字串是首頁(只有英日文用到,中文首頁在上面單獨組)"""
+    here = slug + "/" if slug else ""
+    out = ("" if lang == "zh" else lang + "/") + here
+    up, url = "../" * out.count("/"), lang_url(lang, here)
+    ld = list(extra_ld)
+    if slug:
+        ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            crumb(1, "課約" if lang == "zh" else "Keyue", lang_url(lang, "")), crumb(2, name, url)]})
+    page = page_head(title, desc, url, SITE + "og.jpg", 1200, 628, "website", ld, "home.css", here, up, lang)
+    page += fill(translate(content + (src("pages/cta.html") if slug else ""), lang), up, lang)
+    page += '</main>\n' + site_part("footer.html", up, here, lang) + '</body>\n</html>\n'
+    os.makedirs(os.path.join(HERE, out), exist_ok=True)
+    io.open(os.path.join(HERE, out, "index.html"), "w", encoding="utf-8").write(page)
+    print(out + "index.html", len(page.encode("utf-8")), "bytes")
+
+
+def faq_ld(items):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in items]}
+
+
+def simple_head(h1, sub):
+    return '<section class="ph"><div class="in slim">\n  <h1>' + h1 + '</h1>\n  <p class="sub">' + sub + '</p>\n'
+
+
+write_page("features", "家教學生管理功能：簽到扣堂、課後回報卡、月底對帳｜課約", "功能",
+           "課約的功能：下課簽到自動扣堂、課後回報卡傳給家長、月底收款與認列收入分開對帳，還有請假補課調課、收據、團班與外聘老師拆帳。",
+           src("pages/features.html"))
+write_page("plans", "免費版和完整版差在哪｜課約 家教堂數帳本 App", "方案",
+           "課約免費版可以管理 5 位學生、1 個團班，簽到扣堂和課後回報卡都能用。完整版不限學生數，可以看所有月份的對帳、算外聘老師拆帳、匯出 Excel。",
+           src("pages/plans.html"))
+write_page("faq", "常見問題：費用、學生資料、換手機、對帳｜課約", "常見問題",
+           "課約要錢嗎、學生資料會不會上傳、家長要不要裝 App、從 iPhone 換到 Android 資料怎麼帶、月底對帳怎麼算，13 個常見問題的回答。".replace("13", str(len(faq))),
+           simple_head("常見問題", '找不到答案的話，寫信到 <a href="mailto:tutorledger.app@gmail.com">tutorledger.app@gmail.com</a>。')
+           + '  <div class="qa">\n' + faq_html + '  </div>\n</div></section>\n',
+           [faq_ld(faq)])
+write_page("updates", "更新日誌：每一版改了什麼｜課約", "更新日誌",
+           "課約 iPhone 版和 Android 版的更新紀錄，每一版改了什麼、為什麼這樣改。",
+           simple_head("更新日誌", '每一版改了什麼、為什麼這樣改。用起來哪裡不順，寫信跟我說：<a href="mailto:tutorledger.app@gmail.com">tutorledger.app@gmail.com</a>')
+           + log_html + '\n</div></section>\n')
+
+# ---------- 英文、日文 ----------
+MAIL_LINK = '<a href="mailto:tutorledger.app@gmail.com">tutorledger.app@gmail.com</a>'
+for code in ("en", "ja"):
+    t = LANGS[code]
+    note = '<p class="note-lang">%s</p>'
+    LANGS[code]["strings"].update({e(t[k]): e(t[k]) for k in ("note_demo", "note_shots")})
+    home_body = re.sub(r"^<main>\n|</main>\n", "", home).replace("<!--NOTE-->", note % e(t["note_demo"]))
+    write_page("", *[t["pages"][""][i] for i in (0, 2, 1)], home_body, lang=code)
+    for slug in ("features", "plans"):
+        body_text = src("pages/" + slug + ".html").replace("<!--NOTE-->", note % e(t["note_shots"]))
+        write_page(slug, *[t["pages"][slug][i] for i in (0, 2, 1)], body_text, lang=code)
+    qa = "".join("    <details%s><summary>%s</summary><p>%s</p></details>\n" % (
+        " open" if i < 3 else "", e(f["q"]), e(f["a"])) for i, f in enumerate(t["faq"]))
+    # 問答和說明本來就是各語言寫好的,換掉中文標題後再放進去
+    LANGS[code]["strings"].update({x: x for f in t["faq"] for x in (e(f["q"]), e(f["a"]))})
+    LANGS[code]["strings"].update({x.strip(): x.strip() for x in t["faq_sub"].split("{mail}") if x.strip()})
+    write_page("faq", *[t["pages"]["faq"][i] for i in (0, 2, 1)],
+               simple_head("常見問題", t["faq_sub"].replace("{mail}", MAIL_LINK)) + '  <div class="qa">\n' + qa + '  </div>\n</div></section>\n',
+               [faq_ld(t["faq"])], lang=code)
+
 os.makedirs(os.path.join(HERE, "articles"), exist_ok=True)
 for a in articles:
     url = SITE + "articles/" + a["slug"] + ".html"
@@ -339,7 +478,12 @@ io.open(os.path.join(HERE, "articles", "index.html"), "w", encoding="utf-8").wri
 
 newest = max(a.get("updated", a["date"]) for a in articles)
 pages = list()
-pages.append(("", "2026-12-22"))
+pages.append(("", "2026-12-23"))
+for slug in ("features/", "plans/", "faq/", "updates/"):
+    pages.append((slug, "2026-12-23"))
+for code in ("en/", "ja/"):
+    for slug in SHARED:
+        pages.append((code + slug, "2026-12-23"))
 pages.append(("demo/", "2026-12-22"))
 pages.append(("privacy.html", "2026-12-11"))
 pages.append(("articles/", newest))

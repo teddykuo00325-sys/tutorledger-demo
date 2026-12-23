@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>下載課約</title>
+<link rel="canonical" href="{{SITE}}">
+{{ICONS}}<script>
+(function () {
+  var u = navigator.userAgent, a = '{{APP_STORE}}', g = '{{GOOGLE_PLAY}}';
+  var to = /android/i.test(u) ? g : (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) ? a : '';
+  if (to) location.replace(to.replace(/&amp;/g, '&'));
+})();
+</script>
+<style>
+:root { --bg: #FAF6EF; --ink: #1F1B18; --slate: #645C53; --primary: #0C6F66; --on: #FFF; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111313; --ink: #EEF1F0; --slate: #A5ACAB; --primary: #5CC4B8; --on: #0D2623; } }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px 20px; background: var(--bg); color: var(--ink); font: 17px/1.8 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif; text-align: center; }
+main > img { border-radius: 20px; display: block; margin: 0 auto 16px; }
+h1 { font-size: 32px; line-height: 1.35; margin: 0 0 24px; font-weight: 600; }
+.b { display: block; min-width: 260px; margin: 12px auto 0; padding: 12px 24px; border-radius: 999px; background: var(--primary); color: var(--on); text-decoration: none; font-weight: 700; line-height: 1.4; }
+.q { background: #FFF; border-radius: 16px; padding: 12px; border: 1px solid #E5DDD0; margin: 28px auto 8px; display: block; }
+p { color: var(--slate); font-size: 15px; margin: 0; }
+p a { color: var(--primary); }
+.home { margin-top: 24px; }
+@media (max-width: 700px) { .scan { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <img src="../icon-192.png" width="88" height="88" alt="">
+  <h1>下載課約</h1>
+  <a class="b" href="{{APP_STORE}}">到 App Store 下載</a>
+  <a class="b" href="{{GOOGLE_PLAY}}">到 Google Play 下載</a>
+  <div class="scan"><img class="q" src="../img/qr.svg" width="164" height="164" alt="下載課約的 QR Code"><p>用手機掃描，會打開對應的商店</p></div>
+  <p class="home"><a href="../">回課約首頁</a></p>
+</main>
+</body>
+</html>
