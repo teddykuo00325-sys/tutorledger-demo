@@ -55,7 +55,7 @@ h1 .kw { display: block; font-size: 17px; line-height: 1.6; font-weight: 700; co
 .phone { border: 7px solid var(--bezel); border-radius: 40px; overflow: hidden; background: #FBF8F3; box-shadow: 0 18px 44px rgba(31, 27, 24, .24); }
 .phone img { display: block; width: 100%; height: auto; }
 
-/* 小安的一堂課 */
+/* 小明的一堂課 */
 .lesson { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 76px 0 80px; }
 .lede { color: var(--slate); margin-top: 12px; }
 .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 40px 0 0; }
