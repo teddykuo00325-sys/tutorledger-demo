@@ -4,9 +4,9 @@
 
 - App Store：https://apps.apple.com/tw/app/id6839103093
 - Google Play：https://play.google.com/store/apps/details?id=tw.tutorledger.app
-- 官方網站：https://teddykuo00325-sys.github.io/tutorledger-demo/
-- 網頁示範（全是假資料，可直接操作）：https://teddykuo00325-sys.github.io/tutorledger-demo/demo/
-- 隱私權政策：https://teddykuo00325-sys.github.io/tutorledger-demo/privacy.html
+- 官方網站：https://keyueapp.com/
+- 網頁示範（全是假資料，可直接操作）：https://keyueapp.com/demo/
+- 隱私權政策：https://keyueapp.com/privacy.html
 - 聯絡：tutorledger.app@gmail.com
 
 ## 主要功能

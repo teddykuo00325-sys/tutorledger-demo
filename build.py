@@ -19,7 +19,7 @@ def src(name):
     return io.open(os.path.join(HERE, "src", name), encoding="utf-8").read()
 
 
-SITE = "https://teddykuo00325-sys.github.io/tutorledger-demo/"
+SITE = "https://keyueapp.com/"
 APP_STORE = "https://apps.apple.com/tw/app/id6839103093"
 # 網頁上給人點的按鈕用追蹤連結（ct=web），結構化資料與 llms.txt 維持乾淨網址
 APP_STORE_CTA = APP_STORE + "?pt=129869390&amp;mt=8&amp;ct=web"

@@ -1,7 +1,7 @@
 # 課約 TutorLedger・官方網站與網頁示範
 
-- 官方首頁:<https://teddykuo00325-sys.github.io/tutorledger-demo/>
-- 給家教老師試用的互動示範:<https://teddykuo00325-sys.github.io/tutorledger-demo/demo/>
+- 官方首頁:<https://keyueapp.com/>
+- 給家教老師試用的互動示範:<https://keyueapp.com/demo/>
 
 真正的產品是 iPhone 與 Android App(另一個 private repo)。示範裡**全是假資料**,不上傳任何東西,重新整理就復原。
 
