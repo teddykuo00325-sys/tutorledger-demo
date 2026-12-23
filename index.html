@@ -266,6 +266,13 @@ section.band { background: var(--band); }
 .entries small { color: var(--slate); font-size: 14px; }
 .entries p { color: var(--slate); font-size: 16px; }
 
+/* 首頁的更新日誌:左邊標題,右邊最新 3 則 */
+.news .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 64px; padding-top: 88px; padding-bottom: 88px; }
+.news .link, .news .lede { margin-top: 12px; }
+.news .entries { margin-top: 0; }
+.news .entries li:first-child { padding-top: 6px; }
+.news .entries li:last-child { border-bottom: 0; }
+
 /* 首頁三個重點 */
 /* 三大功能這一區用墨綠底,淺色截圖才跳得出來;跟公告列同一個綠 */
 .trio { --ink: #FFFFFF; --slate: #C9DEDA; --primary: #9FE0D6; --line: transparent; background: #0C4F49; color: var(--ink); }
@@ -302,7 +309,8 @@ section.band { background: var(--band); }
 @media (max-width: 960px) {
   .hero .in, .split .in, .flip .in { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .hero .in { padding-top: 40px; padding-bottom: 64px; }
-  .split .in, .more .in, .trio .in, .dl .in { padding-top: 64px; padding-bottom: 64px; }
+  .split .in, .more .in, .trio .in, .dl .in, .news .in { padding-top: 64px; padding-bottom: 64px; }
+  .news .in { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .flip .txt { order: 0; }
   .stage { max-width: 600px; margin: 0 auto; }
   .grid, .cols.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -448,6 +456,15 @@ section.band { background: var(--band); }
   <p class="link"><a href="features/">看全部功能</a></p>
 </div></section>
 
+<section class="news" id="log"><div class="in">
+  <div><h2>更新日誌</h2><p class="lede">每一版改了什麼、為什麼這樣改。</p><p class="link"><a href="updates/">看全部更新</a></p></div>
+    <ol class="entries">
+      <li><div><time datetime="2026-12-22">12/22</time><small>1.0.8</small></div><div><h3>早期用戶的免費期到 2027/1/6</h3><p>到期後沒有升級，也可以繼續用免費版，資料都會留著。</p></div></li>
+      <li><div><time datetime="2026-12-22">12/22</time><small>1.0.7</small></div><div><h3>課表可以放進手機行事曆</h3><p>課表有變動會自動更新。行事曆有可能跟別人共用，所以標題預設只寫科目，不寫學生姓名。回報卡也能換顏色了。</p></div></li>
+      <li><div><time datetime="2026-12-21">12/21</time><small>Android</small></div><div><h3>Android 版在 Google Play 上架</h3><p>iPhone 和 Android 的備份檔可以互相還原，換手機時帳本一起帶走。</p></div></li>
+    </ol>
+</div></section>
+
 <section class="dl band" id="download"><div class="in">
   <h2>下載課約</h2>
   <div class="cols three">
@@ -506,7 +523,7 @@ section.band { background: var(--band); }
   var u = navigator.userAgent, store = /android/i.test(u) ? 'googlePlayButton' : /iPhone|iPad|iPod/.test(u) ? 'appStoreButton' : '';
   if (store && /^zh/.test(document.documentElement.lang)) $('mainGet').href = $(store).href;
   // 舊版一頁式首頁的連結,轉到現在的獨立頁面
-  var moved = { '#faq': 'faq/', '#plans': 'plans/', '#log': 'updates/' }[location.hash];
+  var moved = { '#faq': 'faq/', '#plans': 'plans/' }[location.hash];
   if (moved) location.replace(moved);
 })();
 </script>

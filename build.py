@@ -41,7 +41,7 @@ faq_html = "".join(
     % (" open" if i == 0 else "", html.escape(f["q"]), html.escape(f["a"])) for i, f in enumerate(faq)
 )
 
-# 開發者日誌也只寫在 src/log.json(新的放最前面):同時產生 /updates/ 與 llms.txt。
+# 開發者日誌也只寫在 src/log.json(新的放最前面):同時產生首頁的最新 3 則、/updates/ 與 llms.txt。
 log = json.loads(src("log.json"))
 
 
@@ -54,7 +54,14 @@ log_rows = list(
     '      <li><div><time datetime="%s">%s</time><small>%s</small></div><div><h3>%s</h3><p>%s</p></div></li>'
     % (x["date"], log_day(x["date"]), html.escape(x["version"]), html.escape(x["title"]), html.escape(x["text"]))
     for x in log)
-log_html = "    <ol class=\"entries\">\n" + "\n".join(log_rows) + "\n    </ol>"
+
+
+def log_list(rows):
+    return "    <ol class=\"entries\">\n" + "\n".join(rows) + "\n    </ol>"
+
+
+log_html = log_list(log_rows)
+home = home.replace("{{LOG}}", log_list(log_rows[:3]))
 
 
 # ---------- 教學文章 ----------

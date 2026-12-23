@@ -259,6 +259,13 @@ section.band { background: var(--band); }
 .entries small { color: var(--slate); font-size: 14px; }
 .entries p { color: var(--slate); font-size: 16px; }
 
+/* 首頁的更新日誌:左邊標題,右邊最新 3 則 */
+.news .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 64px; padding-top: 88px; padding-bottom: 88px; }
+.news .link, .news .lede { margin-top: 12px; }
+.news .entries { margin-top: 0; }
+.news .entries li:first-child { padding-top: 6px; }
+.news .entries li:last-child { border-bottom: 0; }
+
 /* 首頁三個重點 */
 /* 三大功能這一區用墨綠底,淺色截圖才跳得出來;跟公告列同一個綠 */
 .trio { --ink: #FFFFFF; --slate: #C9DEDA; --primary: #9FE0D6; --line: transparent; background: #0C4F49; color: var(--ink); }
@@ -295,7 +302,8 @@ section.band { background: var(--band); }
 @media (max-width: 960px) {
   .hero .in, .split .in, .flip .in { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .hero .in { padding-top: 40px; padding-bottom: 64px; }
-  .split .in, .more .in, .trio .in, .dl .in { padding-top: 64px; padding-bottom: 64px; }
+  .split .in, .more .in, .trio .in, .dl .in, .news .in { padding-top: 64px; padding-bottom: 64px; }
+  .news .in { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .flip .txt { order: 0; }
   .stage { max-width: 600px; margin: 0 auto; }
   .grid, .cols.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }

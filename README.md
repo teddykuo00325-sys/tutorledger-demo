@@ -17,7 +17,7 @@ src/pages/       功能、方案頁的內容與頁尾前的下載區;常見問�
 src/get.html     下載頁 /get/(QR Code 連到這裡,手機會直接轉到自己的商店);QR 圖是 img/qr.svg
 src/shell.html   網頁示範的外框與說明文字
 src/faq.json     /faq/ 常見問題(同時產生畫面與 FAQPage 結構化資料)
-src/log.json     開發者日誌(同時產生 /updates/ 與 llms.txt;新的放最前面)
+src/log.json     開發者日誌(同時產生首頁最新 3 則、/updates/ 與 llms.txt;新的放最前面)
 src/articles/    教學文章原稿(第一行 JSON 放標題、描述、主圖);build 產出 articles/*.html
 src/article.css  教學文章樣式
 src/llms.txt     llms.txt 範本({{ARTICLES}} 由 build 填入)

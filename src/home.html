@@ -76,6 +76,11 @@
   <p class="link"><a href="{{L}}features/">看全部功能</a></p>
 </div></section>
 
+<!--ZH--><section class="news" id="log"><div class="in">
+  <div><h2>更新日誌</h2><p class="lede">每一版改了什麼、為什麼這樣改。</p><p class="link"><a href="{{UP}}updates/">看全部更新</a></p></div>
+{{LOG}}
+</div></section><!--/ZH-->
+
 <section class="dl band" id="download"><div class="in">
   <h2>下載課約</h2>
   <div class="cols three">
@@ -134,7 +139,7 @@
   var u = navigator.userAgent, store = /android/i.test(u) ? 'googlePlayButton' : /iPhone|iPad|iPod/.test(u) ? 'appStoreButton' : '';
   if (store && /^zh/.test(document.documentElement.lang)) $('mainGet').href = $(store).href;
   // 舊版一頁式首頁的連結,轉到現在的獨立頁面
-  var moved = { '#faq': 'faq/', '#plans': 'plans/', '#log': 'updates/' }[location.hash];
+  var moved = { '#faq': 'faq/', '#plans': 'plans/' }[location.hash];
   if (moved) location.replace(moved);
 })();
 </script>
