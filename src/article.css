@@ -6,6 +6,7 @@
 .read .accent { display: flex; width: 54px; height: 5px; border-radius: 3px; overflow: hidden; margin: 12px 0 14px; }
 .read .accent span { flex: 1; }
 .read .meta { color: var(--slate); font-size: 14px; margin: 0 0 22px; }
+.read .answer { background: var(--mint); border-radius: 16px; padding: 16px 20px; margin: 0 0 24px; font-size: 17px; }
 .read .lead { font-size: 18px; }
 .read h2 { font-size: 23px; line-height: 1.4; margin: 44px 0 10px; }
 .read h3 { font-size: 17px; margin: 24px 0 6px; }

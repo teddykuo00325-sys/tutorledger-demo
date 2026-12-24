@@ -234,6 +234,7 @@
  "note_demo": "This sample is translated for the page. The app itself is in Traditional Chinese.",
  "note_shots": "The screenshots show the current app, which is in Traditional Chinese.",
  "faq_sub": "Can't find your answer? Email {mail}.",
+ "features": ["Student records", "One-tap attendance", "Lesson reports for parents", "Lessons in your phone's calendar", "Absences, make-up and rescheduled lessons", "Schedule conflict alerts", "Month-end totals: paid to you and earned", "Receipts and refunds", "Group classes", "Pay for hired teachers"],
  "pages": {
   "": [
    "Keyue: lesson tracking app for private tutors",

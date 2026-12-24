@@ -208,7 +208,7 @@ ORG = {
     "@type": "Organization",
     "@id": SITE + "#org",
     "name": "課約",
-    "alternateName": "TutorLedger",
+    "alternateName": ["Keyue", "TutorLedger"],
     "url": SITE,
     "logo": SITE + "icon-192.png",
     "email": "tutorledger.app@gmail.com",
@@ -222,7 +222,7 @@ ld = [
         "@type": "WebSite",
         "@id": SITE + "#website",
         "name": "課約",
-        "alternateName": "課約 TutorLedger 家教堂數帳本",
+        "alternateName": ["Keyue", "TutorLedger", "課約 家教堂數帳本"],
         "url": SITE,
         "inLanguage": "zh-Hant-TW",
         "publisher": {"@id": SITE + "#org"},
@@ -232,7 +232,7 @@ ld = [
         "@type": "MobileApplication",
         "publisher": {"@id": SITE + "#org"},
         "name": "課約：家教堂數帳本",
-        "alternateName": "TutorLedger",
+        "alternateName": ["Keyue", "TutorLedger"],
         "description": DESC,
         "operatingSystem": "iOS, Android",
         "applicationCategory": "BusinessApplication",
@@ -458,7 +458,10 @@ for code in ("en", "ja"):
     note = '<p class="note-lang">%s</p>'
     LANGS[code]["strings"].update({e(t[k]): e(t[k]) for k in ("note_demo", "note_shots")})
     home_body = re.sub(r"^<main>\n|</main>\n", "", home).replace("<!--NOTE-->", note % e(t["note_demo"]))
-    write_page("", *[t["pages"][""][i] for i in (0, 2, 1)], home_body, lang=code)
+    # App 目前只有繁體中文、只在台灣上架,所以 inLanguage、countriesSupported 沿用中文版;美國、日本上架後要改
+    home_app = dict(ld[2], name="Keyue", alternateName=["課約", "TutorLedger"], description=t["pages"][""][1],
+                    url=lang_url(code, ""), featureList=t["features"])
+    write_page("", *[t["pages"][""][i] for i in (0, 2, 1)], home_body, [ld[0], home_app], lang=code)
     for slug in ("features", "plans"):
         body_text = src("pages/" + slug + ".html").replace("<!--NOTE-->", note % e(t["note_shots"]))
         write_page(slug, *[t["pages"][slug][i] for i in (0, 2, 1)], body_text, lang=code)
@@ -481,6 +484,7 @@ for a in articles:
     ld_article = {"@context": "https://schema.org", "@type": "Article"}
     ld_article["headline"] = a["title"]
     ld_article["description"] = a["description"]
+    ld_article["abstract"] = a["answer"]
     ld_article["image"] = image
     ld_article["datePublished"] = a["date"]
     ld_article["dateModified"] = day
@@ -493,12 +497,13 @@ for a in articles:
     ld_crumbs["itemListElement"].append(crumb(1, "課約", SITE))
     ld_crumbs["itemListElement"].append(crumb(2, "教學文章", SITE + "articles/"))
     ld_crumbs["itemListElement"].append(crumb(3, a["short"], url))
-    others = sorted((x for x in articles if x is not a), key=lambda x: x["group"] != a["group"])[:4]  # 同類的先列
+    others = [next(x for x in articles if x["slug"] == s) for s in a["related"]]  # 每篇自己指定,每篇都要有人連過去
     page = page_head(a["title"] + "｜課約", a["description"], url, image, 720, 900, "article",
                      list((ld_article, ld_crumbs)))
     page += '<nav class="crumbs"><a href="' + UP + '">課約</a> &rsaquo; <a href="./">教學文章</a></nav>\n'
     page += '<article>\n<h1>' + e(a["title"]) + '</h1>\n' + ACCENT + '\n'
     page += '<p class="meta">課約教學文章 &middot; ' + day + '</p>\n'
+    page += '<p class="answer">' + e(a["answer"]) + '</p>\n'  # 開頭直接回答標題的問題
     page += '<figure class="hero"><img src="img/' + a["hero"] + '" alt="' + e(a["hero_alt"])
     page += '" width="720" height="900"></figure>\n'
     page += a["body"] + '</article>\n' + CTA
