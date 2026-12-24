@@ -1,13 +1,13 @@
 /* 全站共用:配色、字級、按鈕、上方列、頁尾。米白、淺駝交錯,卡片用白色,一段講一件事;墨綠只用在按鈕、連結和標籤。
    五色斜切只出現在回報卡上,跟 App 裡的回報卡一樣。 */
 :root {
-  --bg: #FAF6EF; --band: #F1EADF; --card: #FFFFFF; --ink: #1F1B18; --slate: #645C53;
+  --pen: #F6E08A; --bg: #FAF6EF; --band: #F1EADF; --card: #FFFFFF; --ink: #1F1B18; --slate: #645C53;
   --primary: #0C6F66; --on-primary: #FFFFFF; --hover: #095A53; --line: #E5DDD0; --mint: #D6EFE9; --bezel: #1C1E1E;
   --shadow: 0 1px 2px rgba(20,40,38,.06), 0 18px 44px rgba(20,40,38,.13);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111313; --band: #191C1C; --card: #202424; --ink: #EEF1F0; --slate: #A5ACAB;
+    --pen: #6B5B1E; --bg: #111313; --band: #191C1C; --card: #202424; --ink: #EEF1F0; --slate: #A5ACAB;
     --primary: #5CC4B8; --on-primary: #0D2623; --hover: #7AD3C8; --line: #303636; --mint: #1D3834; --bezel: #4A5150;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 44px rgba(0,0,0,.45);
   }
@@ -50,6 +50,18 @@ h3 { font-size: 17px; line-height: 1.6; }
 .btn.small { min-height: 38px; padding: 6px 18px; font-size: 15px; color: var(--on-primary); }
 .btn.full { width: 100%; }
 
+/* 下載:官方徽章用原檔不改色,自己的下載按鈕和網頁試用體驗都用回報卡斜條上的淺黃,邊線深一點才看得出形狀 */
+.stores { display: flex; flex-wrap: wrap; gap: 12px; }
+.badge { display: block; border-radius: 8px; }
+.badge img { display: block; height: 48px; width: auto; }
+.store { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 18px 8px 14px; border-radius: 14px; background: #F6E9A8; color: #1C1E1E; border: 1px solid #DDC668; text-decoration: none; line-height: 1.25; transition: background .15s; }
+.store:hover { background: #EFDC85; }
+.store.web { min-height: 48px; padding: 4px 14px 4px 10px; border-radius: 9px; gap: 8px; }
+.store .mk { width: 26px; height: 26px; flex: none; }
+.store small { display: block; font-size: 12px; opacity: .85; white-space: nowrap; }
+.store b { display: block; font-size: 17px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 600px) { .stores .store { flex: 1 1 140px; } .stores .web { flex: 1 1 100%; justify-content: center; } }
+
 .foot { background: var(--band); font-size: 15px; border-top: 1px solid var(--line); }
 .foot .in { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 32px; padding-top: 48px; padding-bottom: 56px; }
 .foot p { margin-top: 10px; color: var(--slate); }
@@ -65,4 +77,4 @@ h3 { font-size: 17px; line-height: 1.6; }
   .in { padding-left: 20px; padding-right: 20px; }
   .foot .in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }

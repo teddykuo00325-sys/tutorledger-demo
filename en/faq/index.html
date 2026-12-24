@@ -26,7 +26,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Keyue?","acceptedAnswer":{"@type":"Answer","text":"Keyue (課約) is an app made in Taiwan for private tutors and small studios. It keeps track of prepaid lessons, sends lesson reports to parents and adds up the month. Tap “Check in” after class, and the number of lessons left is updated for you."}},{"@type":"Question","name":"Is the app available in English?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The app is in Traditional Chinese, and amounts are shown in New Taiwan dollars. This page is a translation to explain what the app does. If you would use an English version, email us at tutorledger.app@gmail.com and tell us what you teach."}},{"@type":"Question","name":"Which countries can download it?","acceptedAnswer":{"@type":"Answer","text":"Taiwan only for now, on the App Store and Google Play."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"You can download it for free. The free version covers 5 students and 1 group class, with check-ins, lesson reports and the last 6 months of totals. The full version removes the limits and is sold as a quarterly or yearly subscription or a one-time purchase. Prices are shown on the App Store or Google Play."}},{"@type":"Question","name":"Do parents need the app?","acceptedAnswer":{"@type":"Answer","text":"No. You send the lesson report as an image, so parents don't install anything."}},{"@type":"Question","name":"Are student records uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Student names, parents' phone numbers, lesson history and fees are stored on your phone only. You can back up to iCloud Drive or Google Drive yourself. If you turn on the calendar feature and that calendar syncs to iCloud or Google, lesson times and titles sync with it. Phone numbers and fees are never added."}},{"@type":"Question","name":"Can I put lessons in my phone's calendar?","acceptedAnswer":{"@type":"Answer","text":"Yes, on iPhone and Android. Turn it on in Settings, and the next 8 weeks of lessons are added and kept up to date. Titles show only the subject unless you choose to include student names. Change lesson times in Keyue, because edits made in the calendar are overwritten."}},{"@type":"Question","name":"What is the difference between “paid” and “earned”?","acceptedAnswer":{"@type":"Answer","text":"“Paid to you” is the money that came in this month. “Earned” is the value of the lessons you taught this month. When parents pay for several lessons in advance, the two numbers differ, and Keyue shows both."}},{"@type":"Question","name":"Can I move from iPhone to Android?","acceptedAnswer":{"@type":"Answer","text":"Yes. Back up on the old phone, then restore from that backup in Keyue on the new one. Backups work in both directions."}},{"@type":"Question","name":"Who is it for?","acceptedAnswer":{"@type":"Answer","text":"Tutors who find their own students, set their own schedule and collect their own fees, in school subjects, languages, music, art, dance or sports. It also suits small studios with group classes or hired teachers."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Keyue","item":"https://keyueapp.com/en/"},{"@type":"ListItem","position":2,"name":"FAQ","item":"https://keyueapp.com/en/faq/"}]}</script>
 <style>
-/* 全站上方列:公告、品牌、選單、語言、網頁示範、下載。首頁、內頁、文章、隱私權政策、網頁示範共用。
+/* 全站上方列:公告、品牌、選單、語言、網頁試用、下載。首頁、內頁、文章、隱私權政策、網頁示範共用。
    類別都用 sb- 開頭,不會跟各頁樣式打架。窄的時候選單在第二排,往下滑只留選單那一排。 */
 .notice, .sitebar { font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
 .notice:lang(ja), .sitebar:lang(ja) { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; }
@@ -44,7 +44,7 @@
 @media (prefers-color-scheme: dark) {
   .sitebar { --sb-bg: rgba(17,19,19,.9); --sb-ink: #EEF1F0; --sb-soft: #A5ACAB; --sb-line: #303636; --sb-main: #5CC4B8; --sb-on: #0D2623; --sb-card: #202424; --sb-tint: #2A3030; }
 }
-.sb-in { max-width: 1160px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 28px; height: 64px; }
+.sb-in { max-width: 1160px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 24px; height: 64px; }
 .sitebar a { text-decoration: none; white-space: nowrap; }
 .sitebar a:focus-visible { outline: 3px solid var(--sb-main); outline-offset: 2px; border-radius: 8px; }
 .sb-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; color: var(--sb-ink); margin-right: auto; }
@@ -65,19 +65,26 @@
 .sb-lang div a { display: block; padding: 9px 12px 9px 34px; border-radius: 9px; color: var(--sb-ink); position: relative; }
 .sb-lang div a:hover { background: var(--sb-tint); }
 .sb-lang div a[aria-current]::before { content: ""; position: absolute; left: 14px; top: 13px; width: 5px; height: 10px; border: solid var(--sb-main); border-width: 0 2px 2px 0; transform: rotate(42deg); }
-.sb-demo { padding: 7px 18px; border: 1px solid var(--sb-line); border-radius: 999px; background: var(--sb-card); color: var(--sb-ink); font-weight: 600; }
-.sb-demo:hover { border-color: var(--sb-soft); }
+.sb-demo { padding: 7px 15px; border: 1px solid #DDC668; border-radius: 999px; background: #F6E9A8; color: #1C1E1E; font-weight: 600; }
+.sb-demo:hover { background: #EFDC85; }
 .sb-get { padding: 8px 20px; border-radius: 999px; background: var(--sb-main); color: var(--sb-on); font-weight: 600; }
-.sb-demo + .sb-get { margin-left: -14px; }
+.sb-demo, .sb-store { display: inline-flex; align-items: center; gap: 7px; }
+.sb-demo svg, .sb-store svg { width: 17px; height: 17px; flex: none; }
+/* 位置太小放不下官方徽章,只寫字,不放商店標誌 */
+.sb-store { padding: 7px 15px; border: 1px solid #DDC668; border-radius: 999px; background: #F6E9A8; color: #1C1E1E; font-weight: 600; }
+.sb-store:hover { background: #EFDC85; }
+.sb-demo + .sb-get, .sb-demo + .sb-store, .sb-store + .sb-store { margin-left: -14px; }
+.sb-store ~ .sb-get { display: none; }
 .sb-nav .sb-row { display: none; }
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .notice { font-size: 14px; padding: 8px 44px 8px 16px; text-align: left; }
   .notice:lang(zh) a { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sitebar { top: -56px; }
   .sb-in { flex-wrap: wrap; height: auto; padding: 0 16px; gap: 0; }
   .sb-brand, .sb-get, .sb-lang { margin-top: 8px; }
   .sb-brand { height: 40px; }
-  .sb-demo { display: none; }
+  .sb-demo, .sb-store { display: none; }
+  .sb-store ~ .sb-get { display: block; }
   .sb-lang { padding: 0; margin-right: 16px; }
   .sb-lang::before { display: none; }
   .sb-demo + .sb-get { margin-left: 0; }
@@ -89,13 +96,13 @@
 /* 全站共用:配色、字級、按鈕、上方列、頁尾。米白、淺駝交錯,卡片用白色,一段講一件事;墨綠只用在按鈕、連結和標籤。
    五色斜切只出現在回報卡上,跟 App 裡的回報卡一樣。 */
 :root {
-  --bg: #FAF6EF; --band: #F1EADF; --card: #FFFFFF; --ink: #1F1B18; --slate: #645C53;
+  --pen: #F6E08A; --bg: #FAF6EF; --band: #F1EADF; --card: #FFFFFF; --ink: #1F1B18; --slate: #645C53;
   --primary: #0C6F66; --on-primary: #FFFFFF; --hover: #095A53; --line: #E5DDD0; --mint: #D6EFE9; --bezel: #1C1E1E;
   --shadow: 0 1px 2px rgba(20,40,38,.06), 0 18px 44px rgba(20,40,38,.13);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111313; --band: #191C1C; --card: #202424; --ink: #EEF1F0; --slate: #A5ACAB;
+    --pen: #6B5B1E; --bg: #111313; --band: #191C1C; --card: #202424; --ink: #EEF1F0; --slate: #A5ACAB;
     --primary: #5CC4B8; --on-primary: #0D2623; --hover: #7AD3C8; --line: #303636; --mint: #1D3834; --bezel: #4A5150;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 44px rgba(0,0,0,.45);
   }
@@ -138,6 +145,18 @@ h3 { font-size: 17px; line-height: 1.6; }
 .btn.small { min-height: 38px; padding: 6px 18px; font-size: 15px; color: var(--on-primary); }
 .btn.full { width: 100%; }
 
+/* 下載:官方徽章用原檔不改色,自己的下載按鈕和網頁試用體驗都用回報卡斜條上的淺黃,邊線深一點才看得出形狀 */
+.stores { display: flex; flex-wrap: wrap; gap: 12px; }
+.badge { display: block; border-radius: 8px; }
+.badge img { display: block; height: 48px; width: auto; }
+.store { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 18px 8px 14px; border-radius: 14px; background: #F6E9A8; color: #1C1E1E; border: 1px solid #DDC668; text-decoration: none; line-height: 1.25; transition: background .15s; }
+.store:hover { background: #EFDC85; }
+.store.web { min-height: 48px; padding: 4px 14px 4px 10px; border-radius: 9px; gap: 8px; }
+.store .mk { width: 26px; height: 26px; flex: none; }
+.store small { display: block; font-size: 12px; opacity: .85; white-space: nowrap; }
+.store b { display: block; font-size: 17px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 600px) { .stores .store { flex: 1 1 140px; } .stores .web { flex: 1 1 100%; justify-content: center; } }
+
 .foot { background: var(--band); font-size: 15px; border-top: 1px solid var(--line); }
 .foot .in { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 32px; padding-top: 48px; padding-bottom: 56px; }
 .foot p { margin-top: 10px; color: var(--slate); }
@@ -153,7 +172,7 @@ h3 { font-size: 17px; line-height: 1.6; }
   .in { padding-left: 20px; padding-right: 20px; }
   .foot .in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 /* 首頁和功能、方案、常見問題、更新日誌的版面。共用樣式在 site.css */
 /* 第一屏 */
 .hero .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: 56px; align-items: center; padding-top: 64px; padding-bottom: 88px; }
@@ -161,10 +180,11 @@ h3 { font-size: 17px; line-height: 1.6; }
 .ticks { display: grid; gap: 10px; }
 .ticks li { position: relative; padding-left: 28px; line-height: 1.6; }
 .ticks li::before { content: ""; position: absolute; left: 4px; top: .42em; width: 6px; height: 11px; border: solid var(--primary); border-width: 0 2px 2px 0; transform: rotate(42deg); }
-.hero .ticks { margin-top: 24px; }
+.hero .stores { margin-top: 28px; }
+.free { margin-top: 20px; font-size: 16px; line-height: 1.7; }
 .hero h1:lang(ja) { font-size: clamp(32px, 3.6vw, 44px); }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.need { margin-top: 14px; font-size: 15px; color: var(--slate); }
+.need { margin-top: 8px; font-size: 15px; color: var(--slate); }
 
 .stage { position: relative; height: 560px; border-radius: 28px; background: radial-gradient(120% 90% at 70% 10%, var(--mint), var(--band) 70%); overflow: hidden; }
 .phone { background: var(--bezel); border-radius: 36px; padding: 7px; box-shadow: var(--shadow); }
@@ -199,8 +219,8 @@ button.chk::after { content: ""; position: absolute; inset: -9px; }
 .go::after { content: "›"; color: #A9A9A5; font-size: 20px; line-height: 1; }
 .wait #mCheck { box-shadow: 0 0 0 5px rgba(15,122,112,.18); }
 
-.report { position: absolute; right: 22px; bottom: 44px; width: 270px; background: #FFFDF9; color: #1C1E1E; border-radius: 18px; padding: 24px 18px 18px; box-shadow: var(--shadow); font-size: 14px; line-height: 1.6; overflow: hidden; transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s, visibility .4s; }
-.wait .report, .solo .report { transform: translateY(36px); opacity: 0; visibility: hidden; }
+.report { position: absolute; right: 22px; bottom: 44px; width: 270px; background: #FFFDF9; color: #1C1E1E; border-radius: 18px; padding: 24px 18px 18px; box-shadow: var(--shadow); font-size: 14px; line-height: 1.6; overflow: hidden; animation: pop .75s both; }
+.wait .report, .solo .report { animation: none; visibility: hidden; }
 .stripe { position: absolute; left: 0; right: 0; top: 0; height: 9px; background: linear-gradient(115deg, #9FDCD2 24%, #F6E9A8 24% 41%, #F08F9F 41% 57%, #E7C3E0 57% 78%, #E5B04C 78%); }
 .report .k { font-size: 13px; font-weight: 600; color: #0F7A70; }
 .report .n { display: flex; justify-content: space-between; align-items: baseline; }
@@ -219,6 +239,25 @@ button.chk::after { content: ""; position: absolute; inset: -9px; }
 .note-lang { margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--slate); }
 .cap + .note-lang { text-align: center; }
 .chk { white-space: nowrap; }
+
+/* 動效:每個只播一次、不到一秒。系統設定減少動態時全部關掉(site.css 最後一行) */
+@keyframes pop {
+  0% { opacity: 0; transform: translateY(44px) scale(.94); }
+  45% { opacity: 1; transform: translateY(-9px) scale(1.015); }
+  70% { transform: translateY(4px) scale(.997); }
+  100% { opacity: 1; transform: none; }
+}
+/* 標題的螢光筆:底色跟淺黃按鈕同一個色系 */
+.pen { background: linear-gradient(var(--pen), var(--pen)) 0 88% / 100% 34% no-repeat; animation: pen .7s .35s cubic-bezier(.6,.1,.2,1) both; }
+@keyframes pen { from { background-size: 0 34%; } }
+.roll { display: inline-grid; }
+.roll span { grid-area: 1 / 1; animation: roll-in .5s .25s cubic-bezier(.2,.8,.2,1) both; }
+.roll span:first-child { opacity: 0; animation-name: roll-out; }
+@keyframes roll-in { from { opacity: 0; transform: translateY(.9em); } }
+@keyframes roll-out { from { opacity: 1; } to { opacity: 0; transform: translateY(-.9em); } }
+.later { opacity: 0; }
+.later.in-view { opacity: 1; animation: rise .6s cubic-bezier(.2,.8,.2,1) backwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
 
 /* 一段一個功能 */
 section.band { background: var(--band); }
@@ -295,6 +334,13 @@ section.band { background: var(--band); }
 /* 三大功能這一區用墨綠底,淺色截圖才跳得出來;跟公告列同一個綠 */
 .trio { --ink: #FFFFFF; --slate: #C9DEDA; --primary: #9FE0D6; --line: transparent; background: #0C4F49; color: var(--ink); }
 .trio ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 32px 0 24px; }
+/* 上面是老師原本的做法,下面是課約的畫面 */
+.trio li { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 0; }
+.was { display: flex; gap: 14px; position: relative; padding: 18px 20px; margin-bottom: 28px; border: 1px dashed rgba(255, 255, 255, .34); border-radius: 18px; }
+.was .ic { flex: none; margin-top: 1px; }
+.was strong { display: block; font-size: 17px; font-weight: 600; }
+.trio .was span { display: block; margin-top: 2px; color: var(--slate); font-size: 15px; line-height: 1.6; }
+.was::after { content: ""; position: absolute; left: 50%; bottom: -19px; width: 9px; height: 9px; margin-left: -5px; border: solid var(--primary); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .trio li a { display: block; color: var(--ink); text-decoration: none; }
 .trio li b { display: block; font-size: 19px; font-weight: 600; margin-top: 16px; }
 .trio li b::after { content: " \2192"; color: var(--primary); }
@@ -302,6 +348,17 @@ section.band { background: var(--band); }
 .crop { display: block; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); }
 .crop img { display: block; width: 100%; height: 300px; object-fit: cover; transition: transform .3s; }
 .trio li a:hover .crop img { transform: scale(1.02); }
+
+/* 網頁體驗:電腦上直接嵌示範的手機;手機上改成一顆按鈕,免得頁面和示範搶著捲動 */
+.box .store { margin-top: 18px; width: 100%; justify-content: center; }
+.steps { counter-reset: s; display: grid; gap: 12px; margin-top: 22px; }
+.steps li { counter-increment: s; position: relative; padding-left: 40px; line-height: 1.7; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: var(--mint); color: var(--primary); font-size: 15px; font-weight: 600; line-height: 27px; text-align: center; }
+.try .own { margin: 28px 0 14px; }
+.try .tryit { display: none; margin-top: 24px; }
+.live { justify-self: center; width: 390px; height: 720px; border-radius: 46px; padding: 8px; background: var(--bezel); box-shadow: var(--shadow); overflow: hidden; }
+.live iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 38px; background: #FBF8F3; }
+@media (max-width: 960px) { .live { display: none; } .try .tryit { display: block; } }
 
 /* 內頁 */
 .ph .in { padding-top: 72px; padding-bottom: 40px; }
@@ -322,7 +379,7 @@ section.band { background: var(--band); }
 .yes { display: inline-block; width: 7px; height: 13px; border: solid var(--primary); border-width: 0 2px 2px 0; transform: rotate(42deg); }
 .end { background: var(--band); margin-top: 56px; }
 .end .in { padding-top: 64px; padding-bottom: 64px; text-align: center; }
-.end .acts { justify-content: center; margin-top: 20px; }
+.end .stores { justify-content: center; margin-top: 24px; }
 
 @media (max-width: 960px) {
   .hero .in, .split .in, .flip .in { grid-template-columns: minmax(0, 1fr); gap: 36px; }
@@ -332,6 +389,7 @@ section.band { background: var(--band); }
   .flip .txt { order: 0; }
   .stage { max-width: 600px; margin: 0 auto; }
   .grid, .cols.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols.three .scan { grid-column: 1 / -1; justify-content: center; }
 }
 @media (max-width: 600px) {
   .sub { font-size: 18px; }
@@ -366,6 +424,10 @@ section.band { background: var(--band); }
   .price li { padding: 16px 20px; }
   .entries li { grid-template-columns: 72px minmax(0, 1fr); }
 }
+/* 小手機:標題第一行 9 個字要放得下 */
+@media (max-width: 374px) {
+  .hero h1 { font-size: 8.8vw; }
+}
 </style>
 </head>
 <body>
@@ -382,7 +444,9 @@ section.band { background: var(--band); }
     <summary aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.7 5.1 3.7 8.5s-1.2 6.2-3.7 8.5c-2.5-2.3-3.7-5.1-3.7-8.5S9.5 5.8 12 3.5z"/></svg>English</summary>
     <div><a href="../../faq/" lang="zh-Hant">中文</a><a href="../../en/faq/" lang="en" aria-current="true">English</a><a href="../../ja/faq/" lang="ja">日本語</a></div>
   </details>
-  <a class="sb-demo" href="../../demo/">Web demo</a>
+  <a class="sb-demo" href="../../demo/"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM3.500 12h17M12 3.500c2.500 2.300 3.700 5.100 3.700 8.500s-1.200 6.200-3.700 8.500c-2.500-2.300-3.700-5.100-3.700-8.500s1.200-6.200 3.700-8.500z"/></svg>Web demo</a>
+  <a class="sb-store" href="https://apps.apple.com/tw/app/id6839103093?pt=129869390&amp;mt=8&amp;ct=web">iPhone</a>
+  <a class="sb-store" href="https://play.google.com/store/apps/details?id=tw.tutorledger.app&amp;referrer=utm_source%3Dweb">Android</a>
   <a class="sb-get" href="../#download">Download</a>
 </div></header>
 <script>
@@ -416,7 +480,7 @@ section.band { background: var(--band); }
 </div></section>
 <section class="end"><div class="in">
   <h2>Start with one student on the free version</h2>
-  <p class="acts"><a class="btn" href="../#download">Download free</a><a class="btn ghost" href="../../demo/">Try the web demo (in Chinese)</a></p>
+  <div class="stores"><a class="badge" href="https://apps.apple.com/tw/app/id6839103093?pt=129869390&amp;mt=8&amp;ct=web"><img src="../../img/badge/app-store-en.svg" height="48" alt="Download on the App Store"></a><a class="badge" href="https://play.google.com/store/apps/details?id=tw.tutorledger.app&amp;referrer=utm_source%3Dweb"><img src="../../img/badge/google-play-en.svg" height="48" alt="Get it on Google Play"></a><a class="store web" href="../../demo/"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM3.500 12h17M12 3.500c2.500 2.300 3.700 5.100 3.700 8.500s-1.200 6.200-3.700 8.500c-2.500-2.300-3.700-5.100-3.700-8.500s1.200-6.200 3.700-8.500z"/></svg><span><small>In Chinese</small><b>Web demo</b></span></a></div>
 </div></section>
 </main>
 <footer class="foot"><div class="in">

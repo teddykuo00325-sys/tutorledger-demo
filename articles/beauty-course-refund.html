@@ -23,7 +23,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"美容課程退費標準怎麼算？顧客資料卡要記哪些（附欄位範本）","description":"美容師賣課程、包次數，客人中途不做了要退多少？整理美容契約規範的退費標準和計算例子、課程能不能過期作廢，以及美容顧客資料卡的欄位範本。","image":"https://keyueapp.com/articles/img/hero-beauty-refund.jpg","datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"zh-Hant-TW","mainEntityOfPage":"https://keyueapp.com/articles/beauty-course-refund.html","author":{"@type":"Organization","@id":"https://keyueapp.com/#org","name":"課約","url":"https://keyueapp.com/","logo":{"@type":"ImageObject","url":"https://keyueapp.com/icon-192.png"}},"publisher":{"@type":"Organization","@id":"https://keyueapp.com/#org","name":"課約","url":"https://keyueapp.com/","logo":{"@type":"ImageObject","url":"https://keyueapp.com/icon-192.png"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"課約","item":"https://keyueapp.com/"},{"@type":"ListItem","position":2,"name":"教學文章","item":"https://keyueapp.com/articles/"},{"@type":"ListItem","position":3,"name":"美容課程退費標準怎麼算？","item":"https://keyueapp.com/articles/beauty-course-refund.html"}]}</script>
 <style>
-/* 全站上方列:公告、品牌、選單、語言、網頁示範、下載。首頁、內頁、文章、隱私權政策、網頁示範共用。
+/* 全站上方列:公告、品牌、選單、語言、網頁試用、下載。首頁、內頁、文章、隱私權政策、網頁示範共用。
    類別都用 sb- 開頭,不會跟各頁樣式打架。窄的時候選單在第二排,往下滑只留選單那一排。 */
 .notice, .sitebar { font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
 .notice:lang(ja), .sitebar:lang(ja) { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; }
@@ -41,7 +41,7 @@
 @media (prefers-color-scheme: dark) {
   .sitebar { --sb-bg: rgba(17,19,19,.9); --sb-ink: #EEF1F0; --sb-soft: #A5ACAB; --sb-line: #303636; --sb-main: #5CC4B8; --sb-on: #0D2623; --sb-card: #202424; --sb-tint: #2A3030; }
 }
-.sb-in { max-width: 1160px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 28px; height: 64px; }
+.sb-in { max-width: 1160px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 24px; height: 64px; }
 .sitebar a { text-decoration: none; white-space: nowrap; }
 .sitebar a:focus-visible { outline: 3px solid var(--sb-main); outline-offset: 2px; border-radius: 8px; }
 .sb-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; color: var(--sb-ink); margin-right: auto; }
@@ -62,19 +62,26 @@
 .sb-lang div a { display: block; padding: 9px 12px 9px 34px; border-radius: 9px; color: var(--sb-ink); position: relative; }
 .sb-lang div a:hover { background: var(--sb-tint); }
 .sb-lang div a[aria-current]::before { content: ""; position: absolute; left: 14px; top: 13px; width: 5px; height: 10px; border: solid var(--sb-main); border-width: 0 2px 2px 0; transform: rotate(42deg); }
-.sb-demo { padding: 7px 18px; border: 1px solid var(--sb-line); border-radius: 999px; background: var(--sb-card); color: var(--sb-ink); font-weight: 600; }
-.sb-demo:hover { border-color: var(--sb-soft); }
+.sb-demo { padding: 7px 15px; border: 1px solid #DDC668; border-radius: 999px; background: #F6E9A8; color: #1C1E1E; font-weight: 600; }
+.sb-demo:hover { background: #EFDC85; }
 .sb-get { padding: 8px 20px; border-radius: 999px; background: var(--sb-main); color: var(--sb-on); font-weight: 600; }
-.sb-demo + .sb-get { margin-left: -14px; }
+.sb-demo, .sb-store { display: inline-flex; align-items: center; gap: 7px; }
+.sb-demo svg, .sb-store svg { width: 17px; height: 17px; flex: none; }
+/* 位置太小放不下官方徽章,只寫字,不放商店標誌 */
+.sb-store { padding: 7px 15px; border: 1px solid #DDC668; border-radius: 999px; background: #F6E9A8; color: #1C1E1E; font-weight: 600; }
+.sb-store:hover { background: #EFDC85; }
+.sb-demo + .sb-get, .sb-demo + .sb-store, .sb-store + .sb-store { margin-left: -14px; }
+.sb-store ~ .sb-get { display: none; }
 .sb-nav .sb-row { display: none; }
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .notice { font-size: 14px; padding: 8px 44px 8px 16px; text-align: left; }
   .notice:lang(zh) a { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sitebar { top: -56px; }
   .sb-in { flex-wrap: wrap; height: auto; padding: 0 16px; gap: 0; }
   .sb-brand, .sb-get, .sb-lang { margin-top: 8px; }
   .sb-brand { height: 40px; }
-  .sb-demo { display: none; }
+  .sb-demo, .sb-store { display: none; }
+  .sb-store ~ .sb-get { display: block; }
   .sb-lang { padding: 0; margin-right: 16px; }
   .sb-lang::before { display: none; }
   .sb-demo + .sb-get { margin-left: 0; }
@@ -86,13 +93,13 @@
 /* 全站共用:配色、字級、按鈕、上方列、頁尾。米白、淺駝交錯,卡片用白色,一段講一件事;墨綠只用在按鈕、連結和標籤。
    五色斜切只出現在回報卡上,跟 App 裡的回報卡一樣。 */
 :root {
-  --bg: #FAF6EF; --band: #F1EADF; --card: #FFFFFF; --ink: #1F1B18; --slate: #645C53;
+  --pen: #F6E08A; --bg: #FAF6EF; --band: #F1EADF; --card: #FFFFFF; --ink: #1F1B18; --slate: #645C53;
   --primary: #0C6F66; --on-primary: #FFFFFF; --hover: #095A53; --line: #E5DDD0; --mint: #D6EFE9; --bezel: #1C1E1E;
   --shadow: 0 1px 2px rgba(20,40,38,.06), 0 18px 44px rgba(20,40,38,.13);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111313; --band: #191C1C; --card: #202424; --ink: #EEF1F0; --slate: #A5ACAB;
+    --pen: #6B5B1E; --bg: #111313; --band: #191C1C; --card: #202424; --ink: #EEF1F0; --slate: #A5ACAB;
     --primary: #5CC4B8; --on-primary: #0D2623; --hover: #7AD3C8; --line: #303636; --mint: #1D3834; --bezel: #4A5150;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 44px rgba(0,0,0,.45);
   }
@@ -135,6 +142,18 @@ h3 { font-size: 17px; line-height: 1.6; }
 .btn.small { min-height: 38px; padding: 6px 18px; font-size: 15px; color: var(--on-primary); }
 .btn.full { width: 100%; }
 
+/* 下載:官方徽章用原檔不改色,自己的下載按鈕和網頁試用體驗都用回報卡斜條上的淺黃,邊線深一點才看得出形狀 */
+.stores { display: flex; flex-wrap: wrap; gap: 12px; }
+.badge { display: block; border-radius: 8px; }
+.badge img { display: block; height: 48px; width: auto; }
+.store { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 18px 8px 14px; border-radius: 14px; background: #F6E9A8; color: #1C1E1E; border: 1px solid #DDC668; text-decoration: none; line-height: 1.25; transition: background .15s; }
+.store:hover { background: #EFDC85; }
+.store.web { min-height: 48px; padding: 4px 14px 4px 10px; border-radius: 9px; gap: 8px; }
+.store .mk { width: 26px; height: 26px; flex: none; }
+.store small { display: block; font-size: 12px; opacity: .85; white-space: nowrap; }
+.store b { display: block; font-size: 17px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 600px) { .stores .store { flex: 1 1 140px; } .stores .web { flex: 1 1 100%; justify-content: center; } }
+
 .foot { background: var(--band); font-size: 15px; border-top: 1px solid var(--line); }
 .foot .in { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 32px; padding-top: 48px; padding-bottom: 56px; }
 .foot p { margin-top: 10px; color: var(--slate); }
@@ -150,7 +169,7 @@ h3 { font-size: 17px; line-height: 1.6; }
   .in { padding-left: 20px; padding-right: 20px; }
   .foot .in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
 /* 教學文章內文。共用樣式在 site.css */
 .read { max-width: 760px; margin: 0 auto; padding: 32px 20px 72px; line-height: 1.85; }
 .read nav.crumbs { font-size: 14px; color: var(--slate); margin-bottom: 18px; }
@@ -211,13 +230,15 @@ h3 { font-size: 17px; line-height: 1.6; }
     <a href="../plans/">方案</a>
     <a href="../faq/">常見問題</a>
     <a href="../articles/" aria-current="page">教學文章</a>
-    <a class="sb-row" href="../demo/">網頁示範</a>
+    <a class="sb-row" href="../demo/">網頁試用體驗</a>
   </nav>
   <details class="sb-lang">
     <summary aria-label="語言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.7 5.1 3.7 8.5s-1.2 6.2-3.7 8.5c-2.5-2.3-3.7-5.1-3.7-8.5S9.5 5.8 12 3.5z"/></svg>中文</summary>
     <div><a href="../" lang="zh-Hant" aria-current="true">中文</a><a href="../en/" lang="en">English</a><a href="../ja/" lang="ja">日本語</a></div>
   </details>
-  <a class="sb-demo" href="../demo/">網頁示範</a>
+  <a class="sb-demo" href="../demo/"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM3.500 12h17M12 3.500c2.500 2.300 3.700 5.100 3.700 8.500s-1.200 6.200-3.700 8.500c-2.500-2.300-3.700-5.100-3.700-8.500s1.200-6.200 3.700-8.500z"/></svg>網頁試用體驗</a>
+  <a class="sb-store" href="https://apps.apple.com/tw/app/id6839103093?pt=129869390&amp;mt=8&amp;ct=web">iPhone</a>
+  <a class="sb-store" href="https://play.google.com/store/apps/details?id=tw.tutorledger.app&amp;referrer=utm_source%3Dweb">Android</a>
   <a class="sb-get" href="../get/">下載</a>
 </div></header>
 <script>
@@ -305,7 +326,7 @@ h3 { font-size: 17px; line-height: 1.6; }
 </main>
 <footer class="foot"><div class="in">
   <div><a class="brand" href="../"><img src="../icon-192.png" alt="" width="30" height="30">課約</a><p>台灣人開發的家教堂數帳本。</p></div>
-  <nav aria-label="產品"><b>產品</b><a href="../features/">功能</a><a href="../plans/">方案</a><a href="../get/">下載</a><a href="../demo/">網頁示範</a></nav>
+  <nav aria-label="產品"><b>產品</b><a href="../features/">功能</a><a href="../plans/">方案</a><a href="../get/">下載</a><a href="../demo/">網頁試用體驗</a></nav>
   <nav aria-label="教學文章"><b>教學文章</b><a href="../articles/tutor-student-management.html">家教學生管理怎麼做？</a><a href="../articles/tutor-leave-rules.html">家教請假規則怎麼訂？</a><a href="../articles/piano-lesson-leave.html">鋼琴課請假、調學費怎麼說？</a><a href="../articles/coach-contract-refund.html">自由教練合約要寫什麼？</a><a href="../articles/beauty-course-refund.html">美容課程退費標準怎麼算？</a><a href="../articles/">全部文章</a></nav>
   <nav aria-label="說明"><b>說明</b><a href="../faq/">常見問題</a><a href="../updates/">更新日誌</a><a href="../privacy.html">隱私權政策</a><a href="mailto:tutorledger.app@gmail.com">寫信給我們</a><a href="https://www.instagram.com/tutorledger.app">Instagram</a><a href="https://www.threads.com/@tutorledger.app">Threads</a></nav>
 </div></footer>

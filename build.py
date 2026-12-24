@@ -17,7 +17,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def src(name):
-    return io.open(os.path.join(HERE, "src", name), encoding="utf-8").read()
+    text = io.open(os.path.join(HERE, "src", name), encoding="utf-8").read()
+    # {{BADGES}} 是 App Store、Google Play 的官方徽章加上網頁試用體驗。
+    # 徽章是官方原檔(img/badge/),不能改色、不能改圖;Apple 規定一個版面只放一個,所以每頁只用一次。
+    return text.replace("{{BADGES}}", src("badges.html")) if "{{BADGES}}" in text else text
 
 
 SITE = "https://keyueapp.com/"
@@ -27,11 +30,11 @@ APP_STORE_CTA = APP_STORE + "?pt=129869390&amp;mt=8&amp;ct=web"
 GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=tw.tutorledger.app"
 # Google Play 的追蹤:referrer 帶 utm_source=web,Play Console 的「取得使用者」報表看得到
 GOOGLE_PLAY_CTA = GOOGLE_PLAY + "&amp;referrer=utm_source%3Dweb"
-DESC = ("課約是台灣人開發的家教學生管理與堂數帳本 App（iPhone、Android）：學生資料、課表、堂數包一人一頁，下課一鍵扣堂、"
-        "課後回報卡傳給家長、月底收款與認列收入分開對帳。學生資料只存在老師手機。可在網頁先玩示範。")
+DESC = ("家教老師教完課，還要對行事曆、傳訊息給家長、月底用計算機算學費。課約是台灣人開發的家教學生管理與堂數帳本 App，"
+        "下課按簽到就扣堂數，回報卡傳給家長，月底對帳也算好了。iPhone、Android 都能用，學生資料只存在老師手機。")
 
 css, shell, rules, app = src("style.css"), src("shell.html"), src("rules.js"), src("app.js")
-home = src("home.html").replace("{{APP_STORE}}", APP_STORE_CTA).replace("{{GOOGLE_PLAY}}", GOOGLE_PLAY_CTA)
+home = src("home.html")
 
 # 常見問題只寫在 src/faq.json 一個地方:同一份資料產生畫面上的問答與給 Google 的 FAQPage,
 # 兩邊不會說不一樣的話。
@@ -157,14 +160,14 @@ def alternates(page):
 
 
 # ---------- 上方列與頁尾:全站同一份 ----------
-NAV = [("features/", "功能"), ("plans/", "方案"), ("faq/", "常見問題"), ("articles/", "教學文章"), ("demo/", "網頁示範")]
+NAV = [("features/", "功能"), ("plans/", "方案"), ("faq/", "常見問題"), ("articles/", "教學文章"), ("demo/", "網頁試用體驗")]
 
 
 def fill(text, up, lang="zh"):
     """{{UP}} 是到網站根目錄的相對路徑,{{L}} 是到這個語言首頁的相對路徑"""
     root = up if lang == "zh" else up[3:]
     get = up + "get/" if lang == "zh" else (root or "") + "#download"
-    return (text.replace("{{UP}}", up).replace("{{L}}", root).replace("{{GET}}", get)
+    return (text.replace("{{APP_STORE}}", APP_STORE_CTA).replace("{{GOOGLE_PLAY}}", GOOGLE_PLAY_CTA).replace("{{UP}}", up).replace("{{LC}}", lang).replace("{{L}}", root).replace("{{GET}}", get)
             .replace("{{PRIVACY}}", (root if lang in PRIVACY else up) + "privacy.html")
             .replace("{{HOME}}", root or "./").replace("{{NOTICE}}", up + "updates/" if lang == "zh" else root + "faq/"))
 
@@ -189,6 +192,9 @@ def site_part(name, up, here="", lang="zh", notice=True):
     text = src(name)
     if not notice:
         text = re.sub(r"<!--NOTICE-->.*?<!--/NOTICE-->", "", text, flags=re.S)
+    if here == "privacy.html":  # 隱私權頁不提 iOS、Android,只留「下載」
+        text = re.sub(r"<!--STORES-->.*?<!--/STORES-->", "", text, flags=re.S)
+    text = text.replace("<!--STORES-->", "").replace("<!--/STORES-->", "")
     text = text.replace("<!--NOTICE-->", "").replace("<!--/NOTICE-->", "")
     text = translate(text.replace("{{NAV}}", nav).replace("{{READS}}", reads), lang)
     text = text.replace("{{LANGS}}", langs).replace("{{LANG}}", LANGS[lang]["label"])
@@ -328,7 +334,11 @@ demo = ('<!doctype html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\
         'padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>\n'
         + demo_title + icon_links('../') + demo_meta + font + style
         # 示範頁的手機要留完整高度,上方列跟著頁面捲走
-        + "<style>\n" + src("bar.css") + ".sitebar { position: static; }\n</style>\n</head>\n<body>\n"
+        + "<style>\n" + src("bar.css") + ".sitebar { position: static; }\n"
+        # 首頁用 demo/?embed 把這頁嵌進去,只留手機
+        ".embed .sitebar, .embed .banner, .embed .notes { display: none; }\n"
+        ".embed body { background: none; } .embed .wrap { padding: 0; max-width: none; } .embed .phone { height: 100vh; border-radius: 0; box-shadow: none; }\n</style>\n"
+        "<script>if (location.search === '?embed') document.documentElement.classList.add('embed');</script>\n</head>\n<body>\n"
         + site_part("header.html", "../", "demo/", notice=False) + body + "</body>\n</html>\n")
 os.makedirs(os.path.join(HERE, "demo"), exist_ok=True)
 io.open(os.path.join(HERE, "demo", "index.html"), "w", encoding="utf-8").write(demo)
@@ -518,12 +528,12 @@ io.open(os.path.join(HERE, "articles", "index.html"), "w", encoding="utf-8").wri
 
 newest = max(a.get("updated", a["date"]) for a in articles)
 pages = list()
-pages.append(("", "2026-12-23"))
+pages.append(("", "2026-12-24"))
 for slug in ("features/", "plans/", "faq/", "updates/"):
-    pages.append((slug, "2026-12-23"))
+    pages.append((slug, "2026-12-24"))
 for code in ("en/", "ja/"):
     for slug in SHARED:
-        pages.append((code + slug, "2026-12-23"))
+        pages.append((code + slug, "2026-12-24"))
 pages.append(("demo/", "2026-12-22"))
 for code in PRIVACY:
     pages.append((("" if code == "zh" else code + "/") + "privacy.html", policy_day))
