@@ -282,7 +282,7 @@ demo_title = "<title>網頁示範｜課約 家教堂數帳本</title>\n"
 font = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
         'family=Noto+Sans+TC:wght@400;500;700&family=Quicksand:wght@500;600;700&display=swap">\n')
 style = "<style>\n" + css + "</style>\n"
-body = shell + '\n<script>\n' + rules + "\n" + app + "\n</script>\n"
+body = fill(shell, "../") + '\n<script>\n' + rules + "\n" + app + "\n</script>\n"
 
 index = ('<!doctype html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\n'
          '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
@@ -319,7 +319,7 @@ MONTHS = "January February March April May June July August September October No
 assert "Last updated: %s %d, %d" % (MONTHS[m - 1], d, y) in policy["en"], "英文隱私權政策的日期跟中文不一樣"
 
 # ---------- 網頁示範 ----------
-DEMO_DESC = "不用下載，直接在網頁上試用課約：簽到扣堂、課後回報卡、月曆、對帳都能按。學生與金額全是假資料，重新整理就復原。"
+DEMO_DESC = "不用下載，直接在網頁上試用課約 1.2.0：簽到扣堂、點選上課重點、做回報卡、收月費、翻以前月份的帳。學生和金額都是假資料，重新整理就復原。"
 demo_meta = ('<meta name="description" content="%s">\n' % e(DEMO_DESC)
              + '<link rel="canonical" href="%sdemo/">\n' % SITE
              + '<meta name="apple-itunes-app" content="app-id=6839103093">\n'
@@ -336,8 +336,8 @@ demo = ('<!doctype html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\
         # 示範頁的手機要留完整高度,上方列跟著頁面捲走
         + "<style>\n" + src("bar.css") + ".sitebar { position: static; }\n"
         # 首頁用 demo/?embed 把這頁嵌進去,只留手機
-        ".embed .sitebar, .embed .banner, .embed .notes { display: none; }\n"
-        ".embed body { background: none; } .embed .wrap { padding: 0; max-width: none; } .embed .phone { height: 100vh; border-radius: 0; box-shadow: none; }\n</style>\n"
+        ".embed .sitebar, .embed .intro, .embed .tour, .embed .get, .embed .notes { display: none; }\n"
+        ".embed body { background: none; } .embed .wrap.try { display: block; padding: 0; max-width: none; } .embed .wrap.try .phone { position: relative; top: 0; margin: 0; height: 100vh; border-radius: 0; box-shadow: none; }\n</style>\n"
         "<script>if (location.search === '?embed') document.documentElement.classList.add('embed');</script>\n</head>\n<body>\n"
         + site_part("header.html", "../", "demo/", notice=False) + body + "</body>\n</html>\n")
 os.makedirs(os.path.join(HERE, "demo"), exist_ok=True)
@@ -534,7 +534,7 @@ for slug in ("features/", "plans/", "faq/", "updates/"):
 for code in ("en/", "ja/"):
     for slug in SHARED:
         pages.append((code + slug, "2026-12-24"))
-pages.append(("demo/", "2026-12-22"))
+pages.append(("demo/", "2026-12-24"))
 for code in PRIVACY:
     pages.append((("" if code == "zh" else code + "/") + "privacy.html", policy_day))
 pages.append(("articles/", newest))

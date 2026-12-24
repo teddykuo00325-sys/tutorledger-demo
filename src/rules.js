@@ -61,7 +61,83 @@ var R = (function () {
   }
   function balanceText(b) { return b.net >= 0 ? "剩 " + b.net + " 堂" : "欠 " + (-b.net) + " 堂"; }
   /** 需要提醒續費:淨堂數 ≤ 2。體驗生還沒買包,不算。(LedgerMath.needsRenewalAlert) */
-  function needsRenewal(S, st, now) { return !st.isTrial && balance(S, st.id, now).net <= 2; }
+  function needsRenewal(S, st, now) { return !st.isTrial && !feeCovers(st, now) && balance(S, st.id, now).net <= 2; }
+
+  // ---------- 月費(MonthlyFee,1.2.0) ----------
+  // 每個月的月費就是一筆收費(feeKind "monthlyFee"),billMonth 是哪個月、total 是那個月說好上幾堂。
+  // 收入照月份算,不照上了幾堂;沒上到的不會累積,只會變成補課額度。
+  function monthStart(d, n) { return new Date(d.getFullYear(), d.getMonth() + (n || 0), 1); }
+  /** 這一天的課算不算在月費裡 */
+  function feeCovers(st, at) { return !!(st && st.fee) && monthStart(at) >= monthStart(st.fee.start); }
+  function feesOf(S, studentId) {
+    return S.packages.filter(function (p) { return p.feeKind === "monthlyFee" && p.studentId === studentId && !p.refundedAt; });
+  }
+  function feeOf(S, studentId, at) {
+    return feesOf(S, studentId).filter(function (p) { return monthKey(p.billMonth) === monthKey(at); })[0] || null;
+  }
+  /** 這個月上了幾堂(算到 upTo 為止)、說好幾堂、哪幾個月還沒收。補課不算「第幾堂」 */
+  function feeStanding(S, st, upTo) {
+    var p = feeOf(S, st.id, upTo), mk = monthKey(upTo);
+    return { lessons: S.sessions.filter(function (s) {
+        return s.studentId === st.id && s.kind === "regular" && s.status === "attended" && monthKey(s.at) === mk && s.at <= upTo;
+      }).length, planned: p ? p.total : st.fee.lessons,
+      unpaid: feesOf(S, st.id).filter(function (x) { return x.awaiting; }) };
+  }
+  /** 「本月 2／4 堂」;long 是卡片上的大字「本月第 2 堂，共 4 堂」 */
+  function feeText(f, long) {
+    if (f.lessons > f.planned) return "本月已上 " + f.lessons + " 堂";
+    return long && f.lessons > 0 ? "本月第 " + f.lessons + " 堂，共 " + f.planned + " 堂" : "本月 " + f.lessons + "／" + f.planned + " 堂";
+  }
+  /** 還沒收到的月費,舊的月份在前面 */
+  function unpaidFees(S) {
+    return S.packages.filter(function (p) { return p.feeKind === "monthlyFee" && p.awaiting && !p.refundedAt; })
+      .sort(function (a, b) { return a.billMonth - b.billMonth; });
+  }
+  /** 補課額度:從請假、老師取消與補課紀錄算出來,不另外存。學生缺席不加。
+   *  一個月最多補到說好的堂數——說好 4 堂、那個月有 5 個星期三,停掉一堂還是上了 4 堂,沒有東西要補。 */
+  function makeups(S, st, now) {
+    var today = sod(now), open = [], feeIds = {};
+    feesOf(S, st.id).forEach(function (fee) {
+      feeIds[fee.id] = true;
+      var mk = monthKey(fee.billMonth), end = monthStart(fee.billMonth, 1), will = 0, absent = [];
+      S.sessions.forEach(function (s) {
+        if (s.studentId !== st.id || s.kind !== "regular" || monthKey(s.at) !== mk) return;
+        if (s.status === "attended" || s.status === "planned") will++;
+        if (s.status === "leave" || s.status === "teacherCancel") absent.push(s);
+      });
+      // 這個月接下來還會上的
+      if (monthKey(now) === mk) for (var d = today; d < end; d = addDays(d, 1)) {
+        daySpecs(S, d).forEach(function (sp) {
+          if (sp.studentId === st.id && !sp.extraId && !recordAt(S, st.id, atTime(d, sp.start))) will++;
+        });
+      }
+      var short = fee.total - will;
+      if (short <= 0) return;
+      absent.sort(function (a, b) { return a.at - b.at; }).slice(-short).forEach(function (s) {
+        open.push({ at: s.at, expires: addDays(monthStart(fee.billMonth, st.fee.makeupMonths + 1), -1) });
+      });
+    });
+    open.sort(function (a, b) { return (a.expires - b.expires) || (a.at - b.at); });
+    var scheduled = 0;
+    // 排好或上掉的補課,先用最快到期的那一次
+    S.sessions.filter(function (s) {
+      return s.studentId === st.id && s.kind === "makeup" && (s.status === "planned" || (s.status === "attended" && feeIds[s.packageId]));
+    }).sort(function (a, b) { return a.at - b.at; }).forEach(function (s) {
+      var day = sod(s.at), hit = open.filter(function (c) { return day >= monthStart(c.at, -1) && day <= c.expires; })[0];
+      if (!hit) return;
+      open.splice(open.indexOf(hit), 1);
+      if (s.status === "planned") scheduled++;
+    });
+    var left = open.filter(function (c) { return c.expires >= today; });
+    return { left: left, count: left.length, scheduled: scheduled, expired: open.length - left.length };
+  }
+  /** 「1 次（到 1/31）」;期限不只一個時寫最快的那個 */
+  function makeupText(m) {
+    if (!m.count) return "沒有";
+    var by = m.left[0].expires, day = (by.getMonth() + 1) + "/" + by.getDate();
+    return m.left.every(function (c) { return c.expires.getTime() === by.getTime(); })
+      ? m.count + " 次（到 " + day + "）" : m.count + " 次，最快 " + day + " 到期";
+  }
 
   /** 選要扣的包:未退費、未過期、有餘額。綁這個班的優先,其次通用;綁**別的班**的一律排除。
    *  同類之中最早到期先扣(無效期排最後),同到期日先買先扣。(selectPackageForDeduction) */
@@ -416,12 +492,14 @@ var R = (function () {
     var trial = !!(st && st.isTrial);
     if (noShow && trial) return null;
     var classId = ex ? ex.classId : (spec.classId || null);
-    var pkg = trial ? null : pickPackage(S, spec.studentId, classId, at);
-    var price = trial ? st.trialPrice : spec.price;
-    var teacher = teacherFor(S, spec.teacherId);
+    // 收月費的:掛在那個月的月費上,收入照月份算,所以這一堂的單價是 0;外聘老師的抽成照平均一堂多少
+    var fee = !trial && feeCovers(st, at);
+    var pkg = trial ? null : fee ? feeOf(S, st.id, at) : pickPackage(S, spec.studentId, classId, at);
+    var price = trial ? st.trialPrice : fee ? 0 : spec.price;
+    var teacher = teacherFor(S, spec.teacherId), base = fee ? Math.round(st.fee.amount / st.fee.lessons) : price;
     if (ex) {
       ex.status = "attended"; ex.price = price; ex.packageId = pkg ? pkg.id : null;
-      ex.teacherId = spec.teacherId || null; ex.payout = payoutFor(teacher, price, spec.teacherItemId);
+      ex.teacherId = spec.teacherId || null; ex.payout = payoutFor(teacher, base, spec.teacherItemId);
       ex.teacherItemId = itemOf(teacher, spec.teacherItemId) ? spec.teacherItemId : null;
       ex.noShow = !!noShow;
       if (trial) ex.kind = "trial";
@@ -430,7 +508,7 @@ var R = (function () {
     var s = { id: newId("s"), studentId: spec.studentId, at: at, slotId: spec.slotId || null,
       classId: classId, status: "attended", kind: trial ? "trial" : "regular",
       price: price, packageId: pkg ? pkg.id : null, teacherId: spec.teacherId || null,
-      payout: payoutFor(teacher, price, spec.teacherItemId),
+      payout: payoutFor(teacher, base, spec.teacherItemId),
       teacherItemId: itemOf(teacher, spec.teacherItemId) ? spec.teacherItemId : null,
       signature: null, signer: "", noShow: !!noShow };
     S.sessions.push(s);
@@ -514,7 +592,7 @@ var R = (function () {
   /** 收據編號:年月 + 當月第幾張,例如 202611-003。(ReportBuilder.receiptNumber) */
   function receiptNumber(S, pkg) {
     var mk = monthKey(cashDate(pkg));
-    var same = S.packages.filter(function (p) { return monthKey(cashDate(p)) === mk; })
+    var same = S.packages.filter(function (p) { return !p.awaiting && monthKey(cashDate(p)) === mk; })
       .sort(function (a, b) { return (cashDate(a) - cashDate(b)) || (a.id < b.id ? -1 : 1); });
     var n = same.indexOf(pkg) + 1, ns = String(n);
     while (ns.length < 3) ns = "0" + ns;
@@ -545,6 +623,8 @@ var R = (function () {
       }
       else if (s.status === "leave") r.leaves++;
     });
+    var fee = feeOf(S, studentId, now);
+    if (fee) r.consumed += fee.paid;
     return r;
   }
 
@@ -560,7 +640,7 @@ var R = (function () {
       if (needsRenewal(S, st, now)) r.renewalAlerts++;
     });
     S.packages.forEach(function (p) {
-      r.totalCollected += p.paid;
+      if (!p.awaiting) r.totalCollected += p.paid;
       if (p.feeKind !== "tuition" || p.refundedAt) return;
       var deferred = p.paid - consumedAmount(S, p);
       if (isExpired(p, now)) { r.forfeitedAmount += deferred; r.forfeitedLessons += remaining(S, p); }
@@ -577,11 +657,14 @@ var R = (function () {
   function monthSummary(S, now) {
     var mk = monthKey(now);
     var r = { collected: 0, material: 0, lessonIncome: 0, attended: 0, leaves: 0, cancels: 0,
-      trials: 0, trialRevenue: 0, refunds: 0, liability: 0, forfeited: 0, teachers: [], payable: 0 };
-    var taught = {};
+      trials: 0, trialRevenue: 0, feeIncome: 0, makeups: 0, refunds: 0, liability: 0, forfeited: 0, teachers: [], payable: 0 };
+    var taught = {}, feeCash = 0;
     S.packages.forEach(function (p) {
-      if (monthKey(cashDate(p)) === mk) {
+      var isFee = p.feeKind === "monthlyFee";
+      if (isFee && !p.refundedAt && monthKey(p.billMonth) === mk) r.feeIncome += p.paid;
+      if (!p.awaiting && monthKey(cashDate(p)) === mk) {
         r.collected += p.paid;
+        if (isFee) feeCash += p.paid;
         if (p.feeKind === "material") r.material += p.paid;
       }
       if (p.refundedAt && monthKey(p.refundedAt) === mk) r.refunds += p.refundedAmount;
@@ -594,6 +677,7 @@ var R = (function () {
       if (s.status === "attended") {
         r.attended++; r.lessonIncome += s.price; taught[s.studentId] = true;
         if (s.kind === "trial") { r.trials++; r.trialRevenue += s.price; }
+        if (s.kind === "makeup") r.makeups++;
       } else if (s.status === "leave") r.leaves++;
       else if (s.status === "teacherCancel") r.cancels++;
     });
@@ -615,9 +699,10 @@ var R = (function () {
         unpaid: unpaid, margin: revenue - payable, isSettled: unpaid === 0 });
       r.payable += payable;
     });
-    r.recognized = r.lessonIncome + r.material;
-    // 收款多於認列 → 新增預收;少於 → 消化先前的預收
-    r.deferredChange = r.collected - r.recognized;
+    r.recognized = r.lessonIncome + r.material + r.feeIncome;
+    // 收款多於認列 → 新增預收;少於 → 消化先前的預收。月費照月份算,沒有預收,另外列還沒收到多少
+    r.feeGap = r.feeIncome - feeCash;
+    r.deferredChange = (r.collected - feeCash) - (r.recognized - r.feeIncome);
     r.net = r.recognized - r.payable;
     return r;
   }
@@ -659,6 +744,8 @@ var R = (function () {
     consumedAmount: consumedAmount, balance: balance, balanceText: balanceText, needsRenewal: needsRenewal,
     pickPackage: pickPackage, payoutFor: payoutFor, rateText: rateText, teacherFor: teacherFor,
     daySpecs: daySpecs, groupKey: groupKey, groupLessons: groupLessons, conflicts: conflicts,
+    monthStart: monthStart, feeCovers: feeCovers, feeOf: feeOf, feeStanding: feeStanding, feeText: feeText,
+    unpaidFees: unpaidFees, makeups: makeups, makeupText: makeupText,
     recordAt: recordAt, newId: newId, reserveIds: reserveIds, attend: attend, mark: mark, undo: undo, pending: pending,
     scheduleExtra: scheduleExtra, cancelExtra: cancelExtra,
     reschedule: reschedule, cancelReschedule: cancelReschedule, movedAway: movedAway, activeSpecs: activeSpecs,

@@ -1,21 +1,21 @@
-<div class="wrap">
-  <div class="banner">
-    <span class="badge-demo">示範</span>
-    <div>
-      <h1 class="banner-title">課約網頁示範</h1>
-      <p>在下面的手機裡直接按按看。學生與金額<b>全是假資料</b>，不會上傳到任何地方，重新整理就復原。
-        課約已在 <a href="https://apps.apple.com/tw/app/id6839103093?pt=129869390&amp;mt=8&amp;ct=web">App Store</a> 和 <a href="https://play.google.com/store/apps/details?id=tw.tutorledger.app&amp;referrer=utm_source%3Dweb">Google Play</a> 上架，資料只留在老師手機上。</p>
-      <a class="dl-btn" id="appStoreButton" href="https://apps.apple.com/tw/app/id6839103093?pt=129869390&amp;mt=8&amp;ct=web" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11.2M7.4 10.4 12 15l4.6-4.6M5 19.5h14"/></svg>
-        到 App Store 免費下載</a>
-      <a class="dl-btn" id="googlePlayButton" href="https://play.google.com/store/apps/details?id=tw.tutorledger.app&amp;referrer=utm_source%3Dweb" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11.2M7.4 10.4 12 15l4.6-4.6M5 19.5h14"/></svg>
-        到 Google Play 免費下載</a>
-      <p><a href="../">回課約首頁</a></p>
-      <p class="support" id="support">有各種建議或問題，歡迎來信！<br>
-        意見回饋：<a href="mailto:tutorledger.app@gmail.com">tutorledger.app@gmail.com</a></p>
-    </div>
+<div class="wrap try">
+  <div class="intro">
+    <p class="intro-k">網頁試用體驗</p>
+    <h1>先按按看，<span class="nb">再決定要不要下載</span></h1>
+    <p class="intro-p">這支手機可以直接操作。學生和金額都是假資料，重新整理就會復原。</p>
   </div>
+
+  <div class="stage" id="stage">
+  <section class="tour" id="tour" aria-label="照這四步按一遍">
+    <h2>照這四步按一遍 <span id="tourCount">0／4</span></h2>
+    <ol>
+      <li id="t-attend" data-n="1"><div><b>幫小明簽到</b><p>按「簽到」就扣一堂，回報卡同時做好。</p></div><button type="button" data-act="tour" data-v="attend">帶我去</button></li>
+      <li id="t-item" data-n="2"><div><b>點出今天的上課重點</b><p>點一下就寫進回報卡，再挑一個顏色。</p></div><button type="button" data-act="tour" data-v="item">帶我去</button></li>
+      <li id="t-fee" data-n="3"><div><b>收小樂的月費 <span class="new">1.2.0 新增</span></b><p>該收的自動列在對帳頁，按「確認收到」就開好收據。</p></div><button type="button" data-act="tour" data-v="fee">帶我去</button></li>
+      <li id="t-back" data-n="4"><div><b>翻到上個月的帳</b><p>按月份旁邊的箭頭，收款、上課堂數和淨收入都在。</p></div><button type="button" data-act="tour" data-v="back">帶我去</button></li>
+    </ol>
+    <p class="tour-end"><span>四步都按過了。下載之後，先放一位自己的學生試試。</span> <a href="#get">去下載</a></p>
+  </section>
 
   <div class="phone" id="phone">
     <div class="navbar">
@@ -30,42 +30,32 @@
       <button type="button" data-tab="ledger"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.6"/><path d="M9 4.6h6M8.6 10h6.8M8.6 14h6.8M8.6 18h4"/></svg>對帳</button>
       <button type="button" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg>設定</button>
     </nav>
+    <div id="sheetHost"></div>
+    <div id="toastHost"></div>
   </div>
+  </div>
+
+  <section class="get" id="get" aria-label="下載課約">
+    <h2>免費下載，5 位學生以內不用付費</h2>
+    <p>簽到扣堂、回報卡、最近 6 個月的對帳都能用。學生資料只存在你的手機裡。</p>
+    <div class="get-badges"><a href="{{APP_STORE}}" target="_blank" rel="noopener"><img src="{{UP}}img/badge/app-store-{{LC}}.svg" height="48" alt="在 App Store 下載"></a><a href="{{GOOGLE_PLAY}}" target="_blank" rel="noopener"><img src="{{UP}}img/badge/google-play-{{LC}}.svg" height="48" alt="在 Google Play 立即下載"></a></div>
+    <p class="get-v">這裡示範的是 1.2.0 版。月費和補課額度還沒上架，更新後就能用。</p>
+  </section>
 
   <div class="notes">
-    <h2>這個示範可以做什麼</h2>
+    <h2>還可以試這些</h2>
     <ul>
-      <li><b>今日課與簽到</b>：按「簽到」真的會從堂數包扣一堂，剩餘堂數與對帳數字同步變動。請假與老師取消不扣。</li>
-      <li><b>課後回報卡與手寫簽名</b>：一對一課簽到後直接跳出卡片，可以請家長在畫面上簽名。</li>
-      <li><b>課前提醒小卡</b>（今日頁右上角的鈴鐺）：一位學生一張，不做全班總表。</li>
-      <li><b>月曆與待確認清單</b>：過去的日子可以補登；已經過了時間卻沒登記的課會浮上來。</li>
-      <li><b>團班</b>：同時段多位學生一起上，價格跟著班走；班裡有全班總表。</li>
-      <li><b>外聘老師</b>：拆帳（鐘點或比例）、應付與結算，以及傳給老師的課表圖卡。</li>
-      <li><b>堂數包、教材、收據、退費</b>：收據分開記繳費日期與實際收費日期，教材費當月即認列。</li>
-      <li><b>體驗課</b>：不扣堂，以體驗價認列。<b>教過的學生</b>：封存之後歷史紀錄仍在。</li>
-      <li><b>排課衝突與到期提示</b>：部分重疊、同一人被排兩次會警告；快到期或已過期的堂數包會指名道姓列出來。</li>
-      <li><b>淺色、深色都有</b>：App 預設淺色，設定頁可以改成自動（跟隨手機）或深色。分享出去的卡片例外，一律是白紙。</li>
+      <li><b>學生請假</b>：在今日頁長按學生。小樂收月費，少上的堂數會記成補課額度，寫著要在哪天以前補。</li>
+      <li><b>月曆</b>：今日頁上方切過去，過去的日子可以補登。</li>
+      <li><b>課前提醒</b>：今日頁右上角的鈴鐺，一位學生一張。</li>
+      <li><b>團班和外聘老師</b>：學生頁點「兒童鋼琴班」，對帳頁會算好要付給老師多少。</li>
+      <li><b>功能教學</b>：今日頁左上角的問號，每項功能都有步驟。</li>
     </ul>
-    <h2>刻意沒做的事</h2>
+    <h2>網頁和 App 不一樣的地方</h2>
     <ul>
-      <li>不做家長端；學生、家長電話、上課紀錄與金額這些帳本資料不上傳。設計書要求兒少個資全部留在老師手機。</li>
-      <li>分享給家長的卡片<b>不放電話</b>——圖片會被轉傳。電話只在 App 裡看得到。</li>
-      <li>這個網頁的計算是<b>簡化重寫</b>的示範。真正的規則在 App 的核心程式裡，有兩百多條測試守著；
-        網頁版另有一百多條規則測試，但兩邊不共用程式碼。</li>
-      <li>網頁版的匯出是 CSV；App 匯出的是 Excel（最多八張工作表，完整版功能）。</li>
+      <li>網頁匯出 CSV，App 匯出 Excel。通知、行事曆、AI 整理和換語言，要在 App 裡才能用。</li>
+      <li>這個頁面不用帳號，你按了什麼、輸入什麼都不會傳出去。</li>
     </ul>
-    <h2>給試用的你</h2>
-    <ul>
-      <li><b>畫面照 iOS 版排</b>：區塊順序、說明文字、按鈕位置與手勢都對照 App 的原始碼，看到的就是 App 的樣子。</li>
-      <li><b>功能教學</b>：今日頁左上角的問號，每項功能都有步驟清單。</li>
-      <li>放心亂按，壞不了。想從頭來過就到「設定」按「重設示範資料」。</li>
-      <li><b>跟 App 一樣的手勢</b>：今日頁<b>長按</b>學生可以記請假或老師取消；列表<b>左右滑動</b>可以叫出動作——上課紀錄左滑「撤銷」、堂數包右滑「收據」、老師左滑「課表」、團班成員左滑「退班」。用滑鼠的話，按住拖曳也一樣。</li>
-      <li>最想聽的回饋：<b>哪一步讓你猶豫</b>、<b>哪個數字你看不懂</b>、
-        還有<b>你現在是用什麼在記堂數</b>。</li>
-      <li>回饋請寄到 <a href="mailto:tutorledger.app@gmail.com">tutorledger.app@gmail.com</a>，或直接回給傳連結給你的人。這個頁面沒有表單、沒有帳號，也不會記錄你做了什麼。</li>
-    </ul>
+    <p>有建議或問題，歡迎寫信到 <a href="mailto:tutorledger.app@gmail.com">tutorledger.app@gmail.com</a>。</p>
   </div>
 </div>
-
-<div id="sheetHost"></div>
-<div id="toastHost"></div>

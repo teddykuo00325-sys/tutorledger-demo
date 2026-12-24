@@ -400,5 +400,62 @@ function spec(sid, start, end, extra) {
   eq("家瑜沒空:擋下並說是誰,沒留下東西", [bad.error, bad.name, S.sessions.length], ["memberBusy", "家瑜", 1]);
 })();
 
+(function () {
+  // 月費(1.2.0):T = 2026/11/10 週二。11 月有 4 個週二(3、10、17、24),12 月有 5 個
+  function feeBase() {
+    var S = base();
+    S.students.push({ id: "le", name: "小樂", subject: "英文", price: 800, guardianTitle: "爸爸",
+      fee: { amount: 3200, lessons: 4, start: new Date(2026, 9, 1), makeupMonths: 1 } });
+    S.slots = [{ id: "sl", dow: 2, start: "16:00", minutes: 60, studentId: "le", classId: null, teacherId: null }];
+    S.packages = [pkg("f10", "le", 4, 3200, { feeKind: "monthlyFee", billMonth: new Date(2026, 9, 1), purchasedAt: new Date(2026, 9, 5) }),
+                  pkg("f11", "le", 4, 3200, { feeKind: "monthlyFee", billMonth: new Date(2026, 10, 1), purchasedAt: new Date(2026, 10, 1), awaiting: true })];
+    return S;
+  }
+  function at(m, d) { return new Date(2026, m - 1, d, 16, 0); }
+  function spec(S, m, d) { return R.daySpecs(S, new Date(2026, m - 1, d)).filter(function (x) { return x.studentId === "le"; })[0]; }
+  var S = feeBase(), le = S.students[S.students.length - 1], now = at(11, 10);
+  var s = R.attend(S, spec(S, 11, 3), at(11, 3));
+  eq("月費的課掛在那個月的月費上,單價 0,不算欠堂", [s.packageId, s.price, R.balance(S, "le", now).owed], ["f11", 0, 0]);
+  R.attend(S, spec(S, 11, 10), at(11, 10));
+  eq("本月第 2 堂", [R.feeText(R.feeStanding(S, le, now)), R.feeText(R.feeStanding(S, le, now), true)], ["本月 2／4 堂", "本月第 2 堂，共 4 堂"]);
+  eq("看 11/3 那張卡是第 1 堂", R.feeStanding(S, le, at(11, 3)).lessons, 1);
+  eq("收月費的不用催續費", R.needsRenewal(S, le, now), false);
+  var m = R.monthSummary(S, now);
+  eq("還沒收到:收款 0、認列照月份算、差額列在月費", [m.collected, m.recognized, m.feeIncome, m.feeGap, m.deferredChange], [0, 3200, 3200, 3200, 0]);
+  eq("還沒收的有一筆", R.unpaidFees(S).map(function (p) { return p.id; }), ["f11"]);
+  S.packages[1].awaiting = false; S.packages[1].receivedAt = T;
+  m = R.monthSummary(S, now);
+  eq("收到之後", [m.collected, m.recognized, m.feeGap, m.deferredChange, R.unpaidFees(S).length], [3200, 3200, 0, 0, 0]);
+  eq("學生這個月消耗的是月費", R.studentMonth(S, "le", now).consumed, 3200);
+  eq("沒請假就沒有補課額度", R.makeups(S, le, now).count, 0);
+  R.mark(S, spec(S, 11, 17), at(11, 17), "leave");
+  var k = R.makeups(S, le, now);
+  eq("請假一次多一次額度,到下個月底", [k.count, R.makeupText(k)], [1, "1 次（到 12/31）"]);
+  var x = R.scheduleExtra(S, { studentId: "le", at: at(11, 20), kind: "makeup" });
+  k = R.makeups(S, le, now);
+  eq("排好補課就用掉", [k.count, k.scheduled, R.makeupText(k)], [0, 1, "沒有"]);
+  R.attend(S, spec(S, 11, 20), at(11, 20));
+  k = R.makeups(S, le, at(11, 21));
+  eq("上完補課一樣用掉,不算這個月第幾堂", [k.count, k.scheduled, R.feeStanding(S, le, at(11, 21)).lessons, x.session.packageId], [0, 0, 2, "f11"]);
+  eq("過了期限就沒有", (function () {
+    var Z = feeBase(), z = Z.students[Z.students.length - 1];
+    R.attend(Z, spec(Z, 10, 6), at(10, 6)); R.attend(Z, spec(Z, 10, 13), at(10, 13)); R.attend(Z, spec(Z, 10, 20), at(10, 20));
+    R.mark(Z, spec(Z, 10, 27), at(10, 27), "leave");
+    var a = R.makeups(Z, z, at(11, 30)), b = R.makeups(Z, z, at(12, 1));
+    return [a.count, R.makeupText(a), b.count, b.expired];
+  })(), [1, "1 次（到 11/30）", 0, 1]);
+  eq("五個星期的月份請假一次,還是上了 4 堂,不用補", (function () {
+    var Z = feeBase(), z = Z.students[Z.students.length - 1];
+    Z.packages.push(pkg("f12", "le", 4, 3200, { feeKind: "monthlyFee", billMonth: new Date(2026, 11, 1) }));
+    R.mark(Z, spec(Z, 12, 1), at(12, 1), "leave");
+    return R.makeups(Z, z, at(12, 1)).left.filter(function (c) { return c.at.getMonth() === 11; }).length;
+  })(), 0);
+  eq("還沒收到的月費不佔收據編號", (function () {
+    var Z = feeBase();
+    Z.packages.push(pkg("t1", "an", 10, 8000, { purchasedAt: new Date(2026, 10, 2) }));
+    return R.receiptNumber(Z, Z.packages[2]);
+  })(), "202611-001");
+})();
+
 print("\n" + pass + " 通過," + fail + " 失敗");
 if (fail > 0) throw new Error(fail + " 項失敗");
