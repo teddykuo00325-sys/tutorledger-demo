@@ -107,7 +107,7 @@ LANGS = {"zh": {"label": "中文", "og": "zh_TW", "html": "zh-Hant"}}
 for code in ("en", "ja"):
     LANGS[code] = dict(json.loads(src("i18n/" + code + ".json")), html=code)
 SHARED = ("", "features/", "plans/", "faq/")  # 三種語言都有的頁
-PRIVACY = ("zh", "en")  # 隱私權政策有哪些語言。日文頁先連到中文版
+PRIVACY = ("zh", "en", "ja")  # 隱私權政策有哪些語言
 
 
 def has_page(page, lang):
@@ -299,8 +299,8 @@ os.makedirs(os.path.join(HERE, "get"), exist_ok=True)
 io.open(os.path.join(HERE, "get", "index.html"), "w", encoding="utf-8").write(get_page)
 
 # ---------- 隱私權政策 ----------
-# privacy.html、en/privacy.html 的內文直接手寫在檔案裡;這裡只換掉標記中間的上方列和語言連結,內文不動。
-# 中文是原稿:中文改了,英文要一起改(下面會比對「最後更新」是同一天)。
+# privacy.html、en/privacy.html、ja/privacy.html 的內文直接手寫在檔案裡;這裡只換掉標記中間的上方列和語言連結,內文不動。
+# 中文是原稿:中文改了,英文、日文要一起改(下面會比對「最後更新」是同一天)。
 policy = {}
 for code in PRIVACY:
     out = "" if code == "zh" else code + "/"
@@ -317,6 +317,7 @@ y, m, d = map(int, re.search(r"最後更新:(\d+) 年 (\d+) 月 (\d+) 日", poli
 policy_day = "%d-%02d-%02d" % (y, m, d)
 MONTHS = "January February March April May June July August September October November December".split()
 assert "Last updated: %s %d, %d" % (MONTHS[m - 1], d, y) in policy["en"], "英文隱私權政策的日期跟中文不一樣"
+assert "最終更新日：%d年%d月%d日" % (y, m, d) in policy["ja"], "日文隱私權政策的最後更新日和中文不同"
 
 # ---------- 網頁示範 ----------
 DEMO_DESC = "不用下載，直接在網頁上試用課約 1.2.0：簽到扣堂、點選上課重點、做回報卡、收月費、翻以前月份的帳。學生和金額都是假資料，重新整理就復原。"
