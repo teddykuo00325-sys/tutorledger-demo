@@ -422,7 +422,12 @@ def write_page(slug, title, name, desc, content, extra_ld=(), lang="zh"):
         ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             crumb(1, "課約" if lang == "zh" else "Keyue", lang_url(lang, "")), crumb(2, name, url)]})
     page = page_head(title, desc, url, SITE + "og.jpg", 1200, 628, "website", ld, "home.css", here, up, lang)
-    page += fill(translate(content + (src("pages/cta.html") if slug else ""), lang), up, lang)
+    body = fill(translate(content + (src("pages/cta.html") if slug else ""), lang), up, lang)
+    # 語言有自己的 App 截圖(img/en/)就換過去,沒有的沿用中文截圖
+    page += re.sub(r'((?:\.\./)*)img/([a-z-]+\.jpg)', lambda m: m.group(1) + "img/" + lang + "/" + m.group(2)
+                   if os.path.exists(os.path.join(HERE, "img", lang, m.group(2))) else m.group(0), body)
+    if lang == "en":  # 英文截圖的版面和中文不同,首頁小圖裁切的位置另外調
+        page = page.replace("object-position:0 25%", "object-position:0 31%").replace("object-position:0 32%", "object-position:0 25%")
     page += '</main>\n' + site_part("footer.html", up, here, lang) + '</body>\n</html>\n'
     os.makedirs(os.path.join(HERE, out), exist_ok=True)
     io.open(os.path.join(HERE, out, "index.html"), "w", encoding="utf-8").write(page)
@@ -467,7 +472,8 @@ for code in ("en", "ja"):
     if code == "en":  # iPhone 版 1.1.0 起有英文、美國可以下載;Android 只在台灣
         stores = [STORE_BY_LANG["en"], GOOGLE_PLAY]
         home_app.update(inLanguage=["en", "zh-Hant-TW"], countriesSupported="US, TW", downloadUrl=stores, installUrl=stores,
-                        offers={"@type": "Offer", "price": "0", "priceCurrency": "USD"})
+                        offers={"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+                        screenshot=[x.replace("/img/", "/img/en/") for x in home_app["screenshot"]])
     write_page("", *[t["pages"][""][i] for i in (0, 2, 1)], home_body, [ld[0], home_app], lang=code)
     for slug in ("features", "plans"):
         body_text = src("pages/" + slug + ".html").replace("<!--NOTE-->", note % e(t["note_shots"]))
