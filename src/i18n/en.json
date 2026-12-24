@@ -2,7 +2,7 @@
  "strings": {
   "課約：家教學生管理與堂數帳本 App": "Keyue (課約): lesson tracking for private tutors",
   "免費下載": "Free download",
-  "台灣人開發，全繁體中文。iPhone 和 Android 都能用。": "Made in Taiwan. For now the app is in Traditional Chinese and available in Taiwan only, on iPhone and Android.",
+  "台灣人開發，全繁體中文。iPhone 和 Android 都能用。": "Made in Taiwan. The iPhone app is in English, works in US dollars, and is available in the US and Taiwan. The Android app is Taiwan only for now, in Traditional Chinese.",
   "2026年11月26日": "Nov 26, 2026",
   "週四": "Thu",
   "小明": "Ming",
@@ -24,7 +24,7 @@
   "電話": "Phone",
   "小明還有幾堂、繳了什麼、學到哪裡、怎麼聯絡家長，都在這一頁。": "Lessons left, payments, progress and the parent's contact details, all on Ming's page.",
   "上課通知": "Class reminders",
-  "今日頁按鈴鐺、選學生，就能把上課時間做成提醒小卡傳給家長。老師自己手機的課前通知，會在 1.0.9 版加入。": "Tap the bell, pick a student, and send the parent a card with the class time. Notifications on your own phone are coming in version 1.0.9.",
+  "今日頁按鈴鐺、選學生，就能把上課時間做成提醒小卡傳給家長。老師自己手機的課前通知，會在 1.0.9 版加入。": "Tap the bell, pick a student, and send the parent a card with the class time. On iPhone, you can also turn on lesson reminders to see who's next before each lesson.",
   "兒童鋼琴班": "Kids piano",
   "宥宥": "Yoyo",
   "17:00–18:00 · 剩 5 堂": "17:00–18:00 · 5 left",
@@ -34,9 +34,9 @@
   "阿凱": "Kai",
   "19:00–20:00 · 剩 8 堂": "19:00–20:00 · 8 left",
   "學生": "Students",
-  "對帳": "Monthly totals",
+  "對帳": "Totals",
   "2026年11月 總計": "November 2026",
-  "收款": "Paid to you",
+  "收款": "Received",
   "這個月買包的金額": "Packages bought this month",
   "認列收入": "Earned",
   "這個月上掉的課": "Lessons taught this month",
@@ -62,10 +62,10 @@
   "iPhone 版": "iPhone",
   "iOS 17 以上，iPad 也能用": "iOS 17 or later. Works on iPad too.",
   "Android 版": "Android",
-  "Android 7.0 以上": "Android 7.0 or later",
+  "Android 7.0 以上": "Android 7.0 or later. Taiwan only, in Traditional Chinese.",
   "用手機掃描": "Scan with your phone",
   "會打開你手機的商店": "Opens the store for your phone",
-  "「AI 整理回報」要用支援 Apple Intelligence 的 iPhone，Android 版用範本產生回報。": "You can download the app where the Taiwan App Store or Google Play Taiwan is available to you. AI-written reports need an iPhone with Apple Intelligence; Android uses templates.",
+  "「AI 整理回報」要用支援 Apple Intelligence 的 iPhone，Android 版用範本產生回報。": "The iPhone app is on the App Store in the US and Taiwan. The Android app is on Google Play in Taiwan only. AI-written reports need an iPhone with Apple Intelligence; Android uses templates.",
   "切換示範畫面": "Switch the sample screen",
   "今日課清單：小明 16:00 到 17:00，剩 9 堂": "Today's lessons: 小明 (Ming), 16:00 to 17:00, 9 lessons left",
   "課後回報卡：剩餘 8 堂、每週時段、下次上課時間與給家長的話": "Lesson report: 8 lessons left, weekly time, next lesson and a note for the parent",
@@ -88,7 +88,7 @@
   "顏色、標題和固定結尾可以換成自己的": "Choose your own color, title and closing line",
   "家長可以直接在手機上簽名": "Parents can sign right on your phone",
   "收到的錢和賺到的錢分開算": "Money received and money earned, kept apart",
-  "家長一次付 10 堂，錢先進來，課還沒上完。「收款」記進帳，「認列收入」算已經上掉的課。": "A parent pays for 10 lessons up front, so the money arrives before the teaching is done. “Paid to you” is what came in. “Earned” is what you have already taught.",
+  "家長一次付 10 堂，錢先進來，課還沒上完。「收款」記進帳，「認列收入」算已經上掉的課。": "A parent pays for 10 lessons up front, so the money arrives before the teaching is done. “Received” is what came in. “Earned” is what you have already taught.",
   "可以往回翻之前的月份": "Go back to earlier months",
   "試上、教材費、請假另外列": "Trial lessons, materials and absences are listed separately",
   "完整版會算出該付外聘老師多少錢": "The full version works out what you owe hired teachers",
@@ -164,7 +164,7 @@
   "主選單": "Main menu",
   "語言": "Language",
   "關閉公告": "Dismiss notice",
-  "新功能：課表可以放進手機行事曆，回報卡也能換顏色": "Keyue is in Traditional Chinese and available in Taiwan only for now",
+  "新功能：課表可以放進手機行事曆，回報卡也能換顏色": "Keyue for iPhone is now in English and available in the US",
   "行事曆記時間": "Lesson times in a calendar",
   "原本分三個地方記，": "Everything you tracked in three places, ",
   "現在都在課約裡": "now in one",
@@ -194,11 +194,11 @@
   },
   {
    "q": "Is the app available in English?",
-   "a": "Not yet. The app is in Traditional Chinese, and amounts are shown in New Taiwan dollars. This page is a translation to explain what the app does. If you would use an English version, email us at tutorledger.app@gmail.com and tell us what you teach."
+   "a": "Yes, on iPhone and iPad. If your phone is set to English and its region is the United States, Keyue opens in English. Amounts can be in US dollars or New Taiwan dollars. To change either one, go to Settings and tap “Language and currency”. The Android app is in Traditional Chinese only for now."
   },
   {
    "q": "Which countries can download it?",
-   "a": "Taiwan only for now, on the App Store and Google Play."
+   "a": "The iPhone app is on the App Store in the United States and Taiwan. The Android app is on Google Play in Taiwan only for now."
   },
   {
    "q": "Is it free?",
@@ -217,8 +217,8 @@
    "a": "Yes, on iPhone and Android. Turn it on in Settings, and the next 8 weeks of lessons are added and kept up to date. Titles show only the subject unless you choose to include student names. Change lesson times in Keyue, because edits made in the calendar are overwritten."
   },
   {
-   "q": "What is the difference between “paid” and “earned”?",
-   "a": "“Paid to you” is the money that came in this month. “Earned” is the value of the lessons you taught this month. When parents pay for several lessons in advance, the two numbers differ, and Keyue shows both."
+   "q": "What is the difference between “Received” and “Earned”?",
+   "a": "“Received” is the money that came in this month. “Earned” is the value of the lessons you taught this month. When parents pay for several lessons in advance, the two numbers differ, and Keyue shows both."
   },
   {
    "q": "Can I move from iPhone to Android?",
@@ -231,14 +231,14 @@
  ],
  "label": "English",
  "og": "en_US",
- "note_demo": "This sample is translated for the page. The app itself is in Traditional Chinese.",
- "note_shots": "The screenshots show the current app, which is in Traditional Chinese.",
+ "note_demo": "This sample uses made-up students and New Taiwan dollars. In the app, you can choose US dollars.",
+ "note_shots": "These screenshots show the Traditional Chinese version. The iPhone app has the same screens in English.",
  "faq_sub": "Can't find your answer? Email {mail}.",
- "features": ["Student records", "One-tap attendance", "Lesson reports for parents", "Lessons in your phone's calendar", "Absences, make-up and rescheduled lessons", "Schedule conflict alerts", "Month-end totals: paid to you and earned", "Receipts and refunds", "Group classes", "Pay for hired teachers"],
+ "features": ["Student records", "One-tap attendance", "Lesson reports for parents", "Lessons in your phone's calendar", "Absences, make-up and rescheduled lessons", "Schedule conflict alerts", "Month-end totals: received and earned", "Receipts and refunds", "Group classes", "Pay for hired teachers"],
  "pages": {
   "": [
    "Keyue: lesson tracking app for private tutors",
-   "Count prepaid lessons, send parents lesson reports and total up the month. Free for up to 5 students. In Traditional Chinese, available in Taiwan.",
+   "Count prepaid lessons, send parents lesson reports and total up the month. Free for up to 5 students. In English on iPhone, available in the US and Taiwan.",
    "Home"
   ],
   "features": [

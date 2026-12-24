@@ -10,6 +10,7 @@
 (function () {
   var u = navigator.userAgent, a = '{{APP_STORE}}', g = '{{GOOGLE_PLAY}}';
   var to = /android/i.test(u) ? g : (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) ? a : '';
+  if (to === a && /^en/i.test(navigator.language)) to = a.replace('/tw/', '/us/');  // 英文手機轉美國商店頁
   if (to) location.replace(to.replace(/&amp;/g, '&'));
 })();
 </script>
