@@ -24,6 +24,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="628">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"家教管理 App 課約：上課簽到、月底算學費、學費通知單一次做好","description":"用課約記家教課：下課按「簽到」記堂數和學費，回報卡傳給家長，月底按「結算」列出每次上課的日期和金額，做成學費通知。","thumbnailUrl":["https://keyueapp.com/img/video/settle.jpg"],"uploadDate":"2026-12-25T00:07:59+08:00","duration":"PT2M10S","embedUrl":"https://www.youtube.com/embed/oD9d0vBEc3A","inLanguage":"zh-Hant-TW","publisher":{"@type":"Organization","@id":"https://keyueapp.com/#org","name":"課約"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"課約","item":"https://keyueapp.com/"},{"@type":"ListItem","position":2,"name":"功能","item":"https://keyueapp.com/features/"}]}</script>
 <style>
 /* 全站上方列:公告、品牌、選單、語言、網頁試用、下載。首頁、內頁、文章、隱私權政策、網頁示範共用。
@@ -428,10 +429,23 @@ section.band { background: var(--band); }
 @media (max-width: 374px) {
   .hero h1 { font-size: 8.8vw; }
 }
+/* 影片:先只放封面,按了才載入 YouTube(見 build.py 的 with_videos) */
+.yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #1C1E1E; border: 1px solid var(--line); }
+.yt img, .yt iframe, .read figure .yt img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; display: block; }
+.yt .play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: #F6E9A8; border: 1px solid #DDC668; box-shadow: 0 6px 24px rgba(31,27,24,.28); transition: background .15s; }
+.yt .play::after { content: ""; position: absolute; left: 30px; top: 23px; border: solid transparent; border-width: 14px 0 14px 22px; border-left-color: #1C1E1E; }
+.yt:hover .play { background: #EFDC85; }
+.yt .len { position: absolute; right: 12px; bottom: 12px; padding: 1px 9px; border-radius: 7px; background: rgba(20,22,22,.82); color: #fff; font-size: 14px; font-weight: 600; }
+.clip { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 64px; align-items: center; }
+.clip h3 { font-size: 22px; }
+.clip .lede { margin-top: 12px; }
+.clip .small { margin-top: 14px; }
+@media (max-width: 960px) { .clip { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+@media (max-width: 600px) { .yt { border-radius: 14px; } .yt .play { transform: scale(.8); } }
 </style>
 </head>
 <body>
-<div class="notice"><a href="../updates/">新功能：課表可以放進手機行事曆，回報卡也能換顏色</a><button type="button" aria-label="關閉公告">&times;</button></div>
+<div class="notice"><a href="../updates/">新功能：學費可以月底再結算，上課前手機會通知你</a><button type="button" aria-label="關閉公告">&times;</button></div>
 <header class="sitebar"><div class="sb-in">
   <a class="sb-brand" href="../"><img src="../icon-192.png" alt="" width="30" height="30">課約</a>
   <nav class="sb-nav" aria-label="主選單">
@@ -452,7 +466,7 @@ section.band { background: var(--band); }
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.0.8';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.0.9';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
@@ -497,6 +511,14 @@ section.band { background: var(--band); }
     <p class="link"><a href="../articles/month-end-reconcile.html">月底對帳怎麼算</a></p>
   </div>
   <div class="panel two"><div class="phone "><img src="../img/reconcile.jpg" loading="lazy" width="680" height="1478" alt="對帳頁：11 月收款 5,300 元，認列收入 9,500 元，上課 13 堂"></div><div class="phone "><img src="../img/students.jpg" loading="lazy" width="680" height="1478" alt="學生列表：每位學生右邊顯示剩餘堂數，剩 2 堂和 0 堂是紅字"></div></div>
+  <div class="clip" id="settle">
+    <div>
+      <h3>月底才收學費的學生</h3>
+      <p class="lede">先上課，月底按「結算」，每次上課的日期和金額都列好，做成學費通知傳給家長。</p>
+      <p class="small">影片裡的學生和金額都是範例。按播放才會連到 YouTube。</p>
+    </div>
+    <a class="yt" href="https://www.youtube.com/watch?v=oD9d0vBEc3A" data-id="oD9d0vBEc3A" data-title="家教管理 App 課約：上課簽到、月底算學費、學費通知單一次做好" aria-label="播放影片：家教管理 App 課約：上課簽到、月底算學費、學費通知單一次做好"><img src="../img/video/settle.jpg" loading="lazy" width="1280" height="720" alt="影片封面：小明 12 月英文課 4 堂的學費通知，合計 NT$3,200"><span class="play" aria-hidden="true"></span><span class="len" aria-hidden="true">2:10</span></a>
+  </div>
 </div></section>
 
 <section class="split flip band" id="data"><div class="in">
@@ -521,7 +543,7 @@ section.band { background: var(--band); }
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3.5-3.500M20 16H6l3.5 3.5"/></svg><h3>請假、補課、調課</h3><p>請假和老師取消不扣堂，補課和調課都留紀錄。排課撞到別的學生會提醒。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/></svg><h3>忘記簽到</h3><p>時間過了還沒登記的課會列在「待確認」，在那裡就能補登。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.500h4"/></svg><h3>續費提醒</h3><p>快到期的堂數包會列出學生姓名，剩 2 堂以下變紅字。</p></li>
-    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.500h14a1.500 1.500 0 0 1 1.500 1.500v9a1.500 1.500 0 0 1-1.500 1.500h-7l-4 3v-3H5A1.500 1.500 0 0 1 3.500 16V7A1.500 1.500 0 0 1 5 5.500zM8 10h8M8 13.500h5"/></svg><h3>上課通知</h3><p>今日頁按鈴鐺、選學生，就能把上課時間做成提醒小卡傳給家長。老師自己手機的課前通知，會在 1.0.9 版加入。</p></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.500h14a1.500 1.500 0 0 1 1.500 1.500v9a1.500 1.500 0 0 1-1.500 1.500h-7l-4 3v-3H5A1.500 1.500 0 0 1 3.500 16V7A1.500 1.500 0 0 1 5 5.500zM8 10h8M8 13.500h5"/></svg><h3>上課通知</h3><p>今日頁按鈴鐺、選學生，就能把上課時間做成提醒小卡傳給家長。到「設定」打開課前通知，上課前你的手機也會提醒。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17l-3-2-3 2-3-2-3 2zM9 8.500h6M9 12.500h6"/></svg><h3>收據與退費</h3><p>繳費日期和實際收費日期分開記，教材費另外列。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.500v4M15.5 3.500v4"/></svg><h3>手機行事曆</h3><p>課表可以放進手機的行事曆，在課約裡改了時間，行事曆會自動更新。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.4-3.3 2.6-5 5.5-5s5.1 1.7 5.5 5M15.5 6.300a3 3 0 0 1 0 5.500M17 14.300c2 .6 3.2 2.2 3.5 4.7"/></svg><h3>團班</h3><p>同一班的學生一次全部簽到，每個人各扣各的堂數。</p></li>
@@ -530,6 +552,36 @@ section.band { background: var(--band); }
   </ul>
 </div></section>
 
+<script>
+// 按了封面才把它換成 YouTube 的播放器。沒有 JavaScript 時,封面就是連到 YouTube 的連結
+document.querySelectorAll('.yt[data-id]').forEach(function (a) {
+  a.addEventListener('click', function (ev) {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    ev.preventDefault();
+    var box = document.createElement('div'), f = document.createElement('iframe');
+    box.className = 'yt';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.id + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+    f.title = a.dataset.title;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    // 影片畫面裡已經有字幕,把 YouTube 自己的字幕關掉,才不會疊在一起
+    var host = 'https://www.youtube-nocookie.com', off = false;
+    function tell(m) { f.contentWindow.postMessage(JSON.stringify(m), host); }
+    f.addEventListener('load', function () { tell({event: 'listening', id: 1}); });
+    window.addEventListener('message', function (ev) {
+      if (off || ev.source !== f.contentWindow || ev.origin !== host) return;
+      if (/"playerState":1\b/.test(ev.data) || /"onStateChange","info":1\b/.test(ev.data)) {
+        off = true;
+        tell({event: 'command', func: 'unloadModule', args: ['captions']});
+      }
+    });
+    box.appendChild(f);
+    a.replaceWith(box);
+    f.focus();
+  });
+});
+</script>
 <section class="end"><div class="in">
   <h2>先用免費版記一位學生</h2>
   <div class="stores"><a class="badge" href="https://apps.apple.com/tw/app/id6839103093?pt=129869390&amp;mt=8&amp;ct=web"><img src="../img/badge/app-store-zh.svg" height="48" alt="在 App Store 下載"></a><a class="badge" href="https://play.google.com/store/apps/details?id=tw.tutorledger.app&amp;referrer=utm_source%3Dweb"><img src="../img/badge/google-play-zh.svg" height="48" alt="在 Google Play 立即下載"></a><a class="store web" href="../demo/"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM3.500 12h17M12 3.500c2.500 2.300 3.700 5.100 3.700 8.500s-1.200 6.200-3.700 8.500c-2.500-2.300-3.700-5.100-3.700-8.500s1.200-6.200 3.700-8.500z"/></svg><span><small>不用下載</small><b>網頁試用體驗</b></span></a></div>

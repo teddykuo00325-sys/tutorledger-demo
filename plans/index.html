@@ -431,7 +431,7 @@ section.band { background: var(--band); }
 </style>
 </head>
 <body>
-<div class="notice"><a href="../updates/">新功能：課表可以放進手機行事曆，回報卡也能換顏色</a><button type="button" aria-label="關閉公告">&times;</button></div>
+<div class="notice"><a href="../updates/">新功能：學費可以月底再結算，上課前手機會通知你</a><button type="button" aria-label="關閉公告">&times;</button></div>
 <header class="sitebar"><div class="sb-in">
   <a class="sb-brand" href="../"><img src="../icon-192.png" alt="" width="30" height="30">課約</a>
   <nav class="sb-nav" aria-label="主選單">
@@ -452,7 +452,7 @@ section.band { background: var(--band); }
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.0.8';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.0.9';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();

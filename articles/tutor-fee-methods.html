@@ -20,8 +20,9 @@
 <meta property="og:image:width" content="720">
 <meta property="og:image:height" content="900">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"家教收費方式怎麼選？按堂收、預收 10 堂、按月收的比較（附約定書範本）","description":"家教按堂收、預收 10 堂、按月收各有什麼麻煩？比較三種收費方式，附家教約定書範本、兩人一起上課的算法，以及提醒繳費和調漲學費的訊息範例。","abstract":"長期每週固定上一次的學生，預收 10 堂比較省事，大約兩個半月收一次。只上考前幾週的，每次下課收就好。按月收要另外算請假那幾堂，最容易算錯。預收的學生中途停課，要退還沒上的堂數。","image":"https://keyueapp.com/articles/img/hero-tutor-fee.jpg","datePublished":"2026-12-23","dateModified":"2026-12-24","inLanguage":"zh-Hant-TW","mainEntityOfPage":"https://keyueapp.com/articles/tutor-fee-methods.html","author":{"@type":"Organization","@id":"https://keyueapp.com/#org","name":"課約","url":"https://keyueapp.com/","logo":{"@type":"ImageObject","url":"https://keyueapp.com/icon-192.png"}},"publisher":{"@type":"Organization","@id":"https://keyueapp.com/#org","name":"課約","url":"https://keyueapp.com/","logo":{"@type":"ImageObject","url":"https://keyueapp.com/icon-192.png"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"家教收費方式怎麼選？按堂收、預收 10 堂、按月收的比較（附約定書範本）","description":"家教按堂收、預收 10 堂、按月收各有什麼麻煩？比較三種收費方式，附家教約定書範本、兩人一起上課的算法，以及提醒繳費和調漲學費的訊息範例。","abstract":"長期每週固定上一次的學生，預收 10 堂比較省事，大約兩個半月收一次。只上考前幾週的，每次下課收就好。按月收要另外算請假那幾堂，最容易算錯。預收的學生中途停課，要退還沒上的堂數。","image":"https://keyueapp.com/articles/img/hero-tutor-fee.jpg","datePublished":"2026-12-23","dateModified":"2026-12-25","inLanguage":"zh-Hant-TW","mainEntityOfPage":"https://keyueapp.com/articles/tutor-fee-methods.html","author":{"@type":"Organization","@id":"https://keyueapp.com/#org","name":"課約","url":"https://keyueapp.com/","logo":{"@type":"ImageObject","url":"https://keyueapp.com/icon-192.png"}},"publisher":{"@type":"Organization","@id":"https://keyueapp.com/#org","name":"課約","url":"https://keyueapp.com/","logo":{"@type":"ImageObject","url":"https://keyueapp.com/icon-192.png"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"課約","item":"https://keyueapp.com/"},{"@type":"ListItem","position":2,"name":"教學文章","item":"https://keyueapp.com/articles/"},{"@type":"ListItem","position":3,"name":"家教收費方式怎麼選？","item":"https://keyueapp.com/articles/tutor-fee-methods.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"家教收費怎麼記帳？學費先付、月底付，用一張 Excel 表算清楚","description":"家教學費有人先付 10 堂、有人月底才付。用一張 Excel 表算出這個月收了多少、上課賺了多少、還有誰沒付。","thumbnailUrl":["https://keyueapp.com/img/video/fee-table.jpg"],"uploadDate":"2026-12-25T00:08:25+08:00","duration":"PT2M34S","embedUrl":"https://www.youtube.com/embed/VLtcmVL5_oQ","inLanguage":"zh-Hant-TW","publisher":{"@type":"Organization","@id":"https://keyueapp.com/#org","name":"課約"}}</script>
 <style>
 /* 全站上方列:公告、品牌、選單、語言、網頁試用、下載。首頁、內頁、文章、隱私權政策、網頁示範共用。
    類別都用 sb- 開頭,不會跟各頁樣式打架。窄的時候選單在第二排,往下滑只留選單那一排。 */
@@ -220,10 +221,23 @@ h3 { font-size: 17px; line-height: 1.6; }
 .read ul { list-style: disc; }
 .read ol { list-style: decimal; }
 .read .hero { padding: 0; }
+/* 影片:先只放封面,按了才載入 YouTube(見 build.py 的 with_videos) */
+.yt { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #1C1E1E; border: 1px solid var(--line); }
+.yt img, .yt iframe, .read figure .yt img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; display: block; }
+.yt .play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: #F6E9A8; border: 1px solid #DDC668; box-shadow: 0 6px 24px rgba(31,27,24,.28); transition: background .15s; }
+.yt .play::after { content: ""; position: absolute; left: 30px; top: 23px; border: solid transparent; border-width: 14px 0 14px 22px; border-left-color: #1C1E1E; }
+.yt:hover .play { background: #EFDC85; }
+.yt .len { position: absolute; right: 12px; bottom: 12px; padding: 1px 9px; border-radius: 7px; background: rgba(20,22,22,.82); color: #fff; font-size: 14px; font-weight: 600; }
+.clip { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 64px; align-items: center; }
+.clip h3 { font-size: 22px; }
+.clip .lede { margin-top: 12px; }
+.clip .small { margin-top: 14px; }
+@media (max-width: 960px) { .clip { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+@media (max-width: 600px) { .yt { border-radius: 14px; } .yt .play { transform: scale(.8); } }
 </style>
 </head>
 <body>
-<div class="notice"><a href="../updates/">新功能：課表可以放進手機行事曆，回報卡也能換顏色</a><button type="button" aria-label="關閉公告">&times;</button></div>
+<div class="notice"><a href="../updates/">新功能：學費可以月底再結算，上課前手機會通知你</a><button type="button" aria-label="關閉公告">&times;</button></div>
 <header class="sitebar"><div class="sb-in">
   <a class="sb-brand" href="../"><img src="../icon-192.png" alt="" width="30" height="30">課約</a>
   <nav class="sb-nav" aria-label="主選單">
@@ -244,7 +258,7 @@ h3 { font-size: 17px; line-height: 1.6; }
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.0.8';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.0.9';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
@@ -259,7 +273,7 @@ h3 { font-size: 17px; line-height: 1.6; }
 <article>
 <h1>家教收費方式怎麼選？按堂收、預收 10 堂、按月收的比較（附約定書範本）</h1>
 <div class="accent" aria-hidden="true"><span style="background:#9FDCD2"></span><span style="background:#F6E9A8"></span><span style="background:#F08F9F"></span><span style="background:#E7C3E0"></span><span style="background:#E5B04C"></span></div>
-<p class="meta">課約教學文章 &middot; 2026-12-24</p>
+<p class="meta">課約教學文章 &middot; 2026-12-25</p>
 <p class="answer">長期每週固定上一次的學生，預收 10 堂比較省事，大約兩個半月收一次。只上考前幾週的，每次下課收就好。按月收要另外算請假那幾堂，最容易算錯。預收的學生中途停課，要退還沒上的堂數。</p>
 <figure class="hero"><img src="img/hero-tutor-fee.jpg" alt="家教收費方式比較：按堂收、預收 10 堂、按月收" width="720" height="900"></figure>
 <p class="lead">家教收費常見的有三種：每次上完就收、先收 10 堂、每個月收一次。學生一兩位時怎麼收都可以，超過五位之後，收費方式會決定你每個月要花多少時間追錢和算帳。</p>
@@ -278,6 +292,8 @@ h3 { font-size: 17px; line-height: 1.6; }
 <h2>預收的錢，還不算賺到</h2>
 <p>家長 12 月付了 10 堂 NT$8,000，你 12 月只上了 3 堂，這個月賺到的是 NT$2,400，剩下的 NT$5,600 是還沒上的課。學生如果中途不上，這筆錢要退。</p>
 <p>所以每收一筆，至少記四件事：收到的日期、金額、幾堂、每堂多少錢。兩包價錢不一樣時分開記，先用舊的。月底的算法寫在<a href="month-end-reconcile.html">家教月底怎麼對帳</a>。</p>
+<p>有人先付、有人月底才付，可以用一張 Excel 表一起算。影片用三個學生示範，欄位和公式寫在 YouTube 的影片說明裡，可以直接複製。</p>
+<figure><a class="yt" href="https://www.youtube.com/watch?v=VLtcmVL5_oQ" data-id="VLtcmVL5_oQ" data-title="家教收費怎麼記帳？學費先付、月底付，用一張 Excel 表算清楚" aria-label="播放影片：家教收費怎麼記帳？學費先付、月底付，用一張 Excel 表算清楚"><img src="../img/video/fee-table.jpg" loading="lazy" width="1280" height="720" alt="影片封面：先收 9,000 元、還沒收 3,200 元，用一張表算清楚"><span class="play" aria-hidden="true"></span><span class="len" aria-hidden="true">2:34</span></a><figcaption>影片裡的學生和金額都是範例。按播放才會連到 YouTube。</figcaption></figure>
 
 <h2>家教約定書範本</h2>
 <p>不用寫成很正式的合約，把下面幾項打成一頁，雙方各留一份：</p>
@@ -311,6 +327,36 @@ h3 { font-size: 17px; line-height: 1.6; }
 
 <h2>用課約記收費</h2>
 <p>家長繳一次費，就新增一個堂數包，填堂數、金額、收款日期，每堂多少錢會自動算。下課按「簽到」扣一堂，剩 2 堂以下的學生會變紅字。月底的「收款」和「認列收入」分開列，看得出哪些錢已經上完課、哪些還沒。需要收據時，可以直接從堂數包開，寫法參考<a href="tuition-receipt.html">家教學費收據怎麼開</a>。</p>
+<script>
+// 按了封面才把它換成 YouTube 的播放器。沒有 JavaScript 時,封面就是連到 YouTube 的連結
+document.querySelectorAll('.yt[data-id]').forEach(function (a) {
+  a.addEventListener('click', function (ev) {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    ev.preventDefault();
+    var box = document.createElement('div'), f = document.createElement('iframe');
+    box.className = 'yt';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.id + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+    f.title = a.dataset.title;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    // 影片畫面裡已經有字幕,把 YouTube 自己的字幕關掉,才不會疊在一起
+    var host = 'https://www.youtube-nocookie.com', off = false;
+    function tell(m) { f.contentWindow.postMessage(JSON.stringify(m), host); }
+    f.addEventListener('load', function () { tell({event: 'listening', id: 1}); });
+    window.addEventListener('message', function (ev) {
+      if (off || ev.source !== f.contentWindow || ev.origin !== host) return;
+      if (/"playerState":1\b/.test(ev.data) || /"onStateChange","info":1\b/.test(ev.data)) {
+        off = true;
+        tell({event: 'command', func: 'unloadModule', args: ['captions']});
+      }
+    });
+    box.appendChild(f);
+    a.replaceWith(box);
+    f.focus();
+  });
+});
+</script>
 </article>
 <section class="cta">
 <h2>下課按一下，堂數、回報、對帳都記好</h2>

@@ -68,6 +68,33 @@ def log_list(rows):
 log_html = log_list(log_rows)
 home = home.replace("{{LOG}}", log_list(log_rows[:3]))
 
+# ---------- 影片 ----------
+# 資料在 src/videos.json,頁面裡寫 {{VIDEO:名稱}}。先只顯示封面,按了才換成 YouTube 的播放器(src/video.js)。
+# 影片是中文,只放中文頁。
+videos = json.loads(src("videos.json"))
+
+
+def with_videos(text, up):
+    """把 {{VIDEO:名稱}} 換成封面;回傳 (內文, 這頁影片的結構化資料)"""
+    used = re.findall(r"\{\{VIDEO:([a-z-]+)\}\}", text)
+    ld = []
+    for name in used:
+        v = videos[name]
+        text = text.replace("{{VIDEO:%s}}" % name, (
+            '<a class="yt" href="https://www.youtube.com/watch?v=%s" data-id="%s" data-title="%s" aria-label="播放影片：%s">'
+            '<img src="%simg/video/%s" loading="lazy" width="1280" height="720" alt="%s">'
+            '<span class="play" aria-hidden="true"></span><span class="len" aria-hidden="true">%d:%02d</span></a>')
+            % (v["id"], v["id"], html.escape(v["name"]), html.escape(v["name"]), up, v["image"], html.escape(v["alt"]),
+               v["seconds"] // 60, v["seconds"] % 60))
+        ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": v["name"],
+                   "description": v["description"], "thumbnailUrl": [SITE + "img/video/" + v["image"]],
+                   "uploadDate": v["uploaded"], "duration": "PT%dM%dS" % divmod(v["seconds"], 60),
+                   "embedUrl": "https://www.youtube.com/embed/" + v["id"], "inLanguage": "zh-Hant-TW",
+                   "publisher": {"@type": "Organization", "@id": SITE + "#org", "name": "課約"}})
+    if used:
+        text += "<script>\n" + src("video.js") + "</script>\n"
+    return text, ld
+
 
 # ---------- 教學文章 ----------
 # 每篇是 src/articles/<slug>.html:第一行 <!--{json}--> 放標題、描述、主圖,下面是內文。
@@ -380,7 +407,8 @@ def page_head(title, desc, url, image, image_w, image_h, og_type, extra_ld, shee
     for x in extra_ld:
         meta += ld_script(x)
     head = '<!doctype html>\n<html lang="' + LANGS[lang]["html"] + '">\n<head>\n' + meta
-    head += '<style>\n' + src("bar.css") + src("site.css") + src(sheet) + '</style>\n</head>\n<body>\n' + site_part("header.html", up, here, lang)
+    head += '<style>\n' + src("bar.css") + src("site.css") + src(sheet)
+    head += (src("video.css") if any(x["@type"] == "VideoObject" for x in extra_ld) else "") + '</style>\n</head>\n<body>\n' + site_part("header.html", up, here, lang)
     return head + ('<main class="read">\n' if sheet == "article.css" else '<main>\n')
 
 
@@ -418,6 +446,9 @@ def write_page(slug, title, name, desc, content, extra_ld=(), lang="zh"):
     out = ("" if lang == "zh" else lang + "/") + here
     up, url = "../" * out.count("/"), lang_url(lang, here)
     ld = list(extra_ld)
+    if lang == "zh":
+        content, video_ld = with_videos(content, up)
+        ld += video_ld
     if slug:
         ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             crumb(1, "課約" if lang == "zh" else "Keyue", lang_url(lang, "")), crumb(2, name, url)]})
@@ -517,15 +548,16 @@ for a in articles:
     ld_crumbs["itemListElement"].append(crumb(2, "教學文章", SITE + "articles/"))
     ld_crumbs["itemListElement"].append(crumb(3, a["short"], url))
     others = [next(x for x in articles if x["slug"] == s) for s in a["related"]]  # 每篇自己指定,每篇都要有人連過去
+    article_body, video_ld = with_videos(a["body"], UP)
     page = page_head(a["title"] + "｜課約", a["description"], url, image, 720, 900, "article",
-                     list((ld_article, ld_crumbs)))
+                     [ld_article, ld_crumbs] + video_ld)
     page += '<nav class="crumbs"><a href="' + UP + '">課約</a> &rsaquo; <a href="./">教學文章</a></nav>\n'
     page += '<article>\n<h1>' + e(a["title"]) + '</h1>\n' + ACCENT + '\n'
     page += '<p class="meta">課約教學文章 &middot; ' + day + '</p>\n'
     page += '<p class="answer">' + e(a["answer"]) + '</p>\n'  # 開頭直接回答標題的問題
     page += '<figure class="hero"><img src="img/' + a["hero"] + '" alt="' + e(a["hero_alt"])
     page += '" width="720" height="900"></figure>\n'
-    page += a["body"] + '</article>\n' + CTA
+    page += article_body + '</article>\n' + CTA
     page += '<section class="related"><h2>延伸閱讀</h2>\n' + list_cards(others) + '</section>\n'
     page += FOOTER
     out_path = os.path.join(HERE, "articles", a["slug"] + ".html")
@@ -553,13 +585,13 @@ io.open(os.path.join(HERE, "articles", "index.html"), "w", encoding="utf-8").wri
 
 newest = max(a.get("updated", a["date"]) for a in articles)
 pages = list()
-pages.append(("", "2026-12-24"))
-for slug in ("features/", "plans/", "faq/", "updates/"):
-    pages.append((slug, "2026-12-24"))
+pages.append(("", "2026-12-25"))
+for slug, day in (("features/", "2026-12-25"), ("plans/", "2026-12-24"), ("faq/", "2026-12-24"), ("updates/", "2026-12-25")):
+    pages.append((slug, day))
 for code in ("en/", "ja/"):
     for slug in SHARED:
         pages.append((code + slug, "2026-12-25"))
-pages.append(("demo/", "2026-12-24"))
+pages.append(("demo/", "2026-12-25"))
 for code in PRIVACY:
     pages.append((("" if code == "zh" else code + "/") + "privacy.html", policy_day))
 pages.append(("articles/", newest))

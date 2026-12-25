@@ -434,7 +434,7 @@ section.band { background: var(--band); }
 </style>
 </head>
 <body>
-<div class="notice"><a href="updates/">新功能：課表可以放進手機行事曆，回報卡也能換顏色</a><button type="button" aria-label="關閉公告">&times;</button></div>
+<div class="notice"><a href="updates/">新功能：學費可以月底再結算，上課前手機會通知你</a><button type="button" aria-label="關閉公告">&times;</button></div>
 <header class="sitebar"><div class="sb-in">
   <a class="sb-brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">課約</a>
   <nav class="sb-nav" aria-label="主選單">
@@ -455,7 +455,7 @@ section.band { background: var(--band); }
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.0.8';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.0.9';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
@@ -568,9 +568,9 @@ section.band { background: var(--band); }
 <section class="news" id="log"><div class="in">
   <div><h2>更新日誌</h2><p class="lede">每一版改了什麼、為什麼這樣改。</p><p class="link"><a href="updates/">看全部更新</a></p></div>
     <ol class="entries">
-      <li><div><time datetime="2026-12-22">12/22</time><small>1.0.8</small></div><div><h3>早期用戶的免費期到 2027/1/6</h3><p>到期後沒有升級，也可以繼續用免費版，資料都會留著。</p></div></li>
-      <li><div><time datetime="2026-12-22">12/22</time><small>1.0.7</small></div><div><h3>課表可以放進手機行事曆</h3><p>課表有變動會自動更新。行事曆有可能跟別人共用，所以標題預設只寫科目，不寫學生姓名。回報卡也能換顏色了。</p></div></li>
-      <li><div><time datetime="2026-12-21">12/21</time><small>Android</small></div><div><h3>Android 版在 Google Play 上架</h3><p>iPhone 和 Android 的備份檔可以互相還原，換手機時帳本一起帶走。</p></div></li>
+      <li><div><time datetime="2026-12-25">12/25</time><small>1.0.9</small></div><div><h3>學費可以月底再結算</h3><p>先上課，月底照上了幾堂算學費，每一堂的金額都能改。買堂數的學生照舊，不用重設。</p></div></li>
+      <li><div><time datetime="2026-12-25">12/25</time><small>1.0.9</small></div><div><h3>上課前手機會通知你</h3><p>可以選上課前 10 分鐘到 2 小時，通知會寫是哪位學生的課。到「設定」打開。</p></div></li>
+      <li><div><time datetime="2026-12-25">12/25</time><small>1.0.9</small></div><div><h3>回報卡和收據可以傳文字</h3><p>上課重點也分成進度、作業、考試等項目，常用的內容點一下就帶入。才藝課有自己的項目，例如回家練習、曲目。</p></div></li>
     </ol>
 </div></section>
 
