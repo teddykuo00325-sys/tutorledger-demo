@@ -423,11 +423,15 @@ def write_page(slug, title, name, desc, content, extra_ld=(), lang="zh"):
             crumb(1, "課約" if lang == "zh" else "Keyue", lang_url(lang, "")), crumb(2, name, url)]})
     page = page_head(title, desc, url, SITE + "og.jpg", 1200, 628, "website", ld, "home.css", here, up, lang)
     body = fill(translate(content + (src("pages/cta.html") if slug else ""), lang), up, lang)
+    for old, new in LANGS[lang].get("amounts", {}).items():  # 示範手機裡的金額和電話換成當地的
+        body = body.replace(old, new)
     # 語言有自己的 App 截圖(img/en/)就換過去,沒有的沿用中文截圖
     page += re.sub(r'((?:\.\./)*)img/([a-z-]+\.jpg)', lambda m: m.group(1) + "img/" + lang + "/" + m.group(2)
                    if os.path.exists(os.path.join(HERE, "img", lang, m.group(2))) else m.group(0), body)
     if lang == "en":  # 英文截圖的版面和中文不同,首頁小圖裁切的位置另外調
         page = page.replace("object-position:0 25%", "object-position:0 31%").replace("object-position:0 32%", "object-position:0 25%")
+    elif lang == "ja":
+        page = page.replace("object-position:0 25%", "object-position:0 30%").replace("object-position:0 32%", "object-position:0 37%")
     page += '</main>\n' + site_part("footer.html", up, here, lang) + '</body>\n</html>\n'
     os.makedirs(os.path.join(HERE, out), exist_ok=True)
     io.open(os.path.join(HERE, out, "index.html"), "w", encoding="utf-8").write(page)
@@ -466,7 +470,6 @@ for code in ("en", "ja"):
     note = '<p class="note-lang">%s</p>'
     LANGS[code]["strings"].update({e(t[k]): e(t[k]) for k in ("note_demo", "note_shots")})
     home_body = re.sub(r"^<main>\n|</main>\n", "", home).replace("<!--NOTE-->", note % e(t["note_demo"]))
-    # 日文:App 還沒在日本上架,inLanguage、countriesSupported 沿用中文版;日本開放後要改
     home_app = dict(ld[2], name="Keyue", alternateName=["課約", "TutorLedger"], description=t["pages"][""][1],
                     url=lang_url(code, ""), featureList=t["features"])
     if code == "en":  # iPhone 版 1.1.0 起有英文、美國可以下載;Android 只在台灣
@@ -474,6 +477,9 @@ for code in ("en", "ja"):
         home_app.update(inLanguage=["en", "zh-Hant-TW"], countriesSupported="US, TW", downloadUrl=stores, installUrl=stores,
                         offers={"@type": "Offer", "price": "0", "priceCurrency": "USD"},
                         screenshot=[x.replace("/img/", "/img/en/") for x in home_app["screenshot"]])
+    else:  # iPhone 版 1.2.0 起有日文
+        home_app.update(inLanguage=["ja", "zh-Hant-TW"], countriesSupported="US, TW",
+                        screenshot=[x.replace("/img/", "/img/ja/") for x in home_app["screenshot"]])
     write_page("", *[t["pages"][""][i] for i in (0, 2, 1)], home_body, [ld[0], home_app], lang=code)
     for slug in ("features", "plans"):
         body_text = src("pages/" + slug + ".html").replace("<!--NOTE-->", note % e(t["note_shots"]))
@@ -552,7 +558,7 @@ for slug in ("features/", "plans/", "faq/", "updates/"):
     pages.append((slug, "2026-12-24"))
 for code in ("en/", "ja/"):
     for slug in SHARED:
-        pages.append((code + slug, "2026-12-25" if code == "en/" else "2026-12-24"))
+        pages.append((code + slug, "2026-12-25"))
 pages.append(("demo/", "2026-12-24"))
 for code in PRIVACY:
     pages.append((("" if code == "zh" else code + "/") + "privacy.html", policy_day))
