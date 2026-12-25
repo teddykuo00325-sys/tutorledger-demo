@@ -314,10 +314,13 @@ font = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
 style = "<style>\n" + css + "</style>\n"
 body = fill(shell, "../") + '\n<script>\n' + rules + "\n" + app + "\n</script>\n"
 
+home_zh, home_video = with_videos(home, "")
 index = ('<!doctype html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\n'
          '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-         + title + icon_links('') + alternates("") + head_meta + "<style>\n" + src("bar.css") + src("site.css") + src("home.css") + "</style>\n</head>\n<body>\n"
-         + site_part("header.html", "") + fill(translate(home, "zh"), "") + site_part("footer.html", "") + "</body>\n</html>\n")
+         + title + icon_links('') + alternates("") + head_meta + "<style>\n" + src("bar.css") + src("site.css") + src("home.css") + src("video.css") + "</style>\n"
+         + "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + "</script>\n" for x in home_video)
+         + "</head>\n<body>\n"
+         + site_part("header.html", "") + fill(translate(home_zh, "zh"), "") + site_part("footer.html", "") + "</body>\n</html>\n")
 io.open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(index)
 print("index.html", len(index.encode("utf-8")), "bytes")
 
