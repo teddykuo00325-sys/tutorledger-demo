@@ -2,7 +2,7 @@
  "strings": {
   "課約：家教學生管理與堂數帳本 App": "Keyue (課約): lesson tracking for private tutors",
   "免費下載": "Free download",
-  "台灣人開發，全繁體中文。iPhone 和 Android 都能用。": "Made in Taiwan. The iPhone app is in English, works in US dollars, and is available in the US and Taiwan. The Android app is only in Taiwan for now, in Traditional Chinese.",
+  "台灣人開發，全繁體中文。iPhone 和 Android 都能用。": "Made in Taiwan. The iPhone app is in English, works in US dollars, and is available in the US, Japan and Taiwan. The Android app is only in Taiwan for now, in Traditional Chinese.",
   "2026年11月26日": "Nov 26, 2026",
   "週四": "Thu",
   "小明": "Emma",
@@ -65,7 +65,7 @@
   "Android 7.0 以上": "Android 7.0 or later. Taiwan only, in Traditional Chinese.",
   "用手機掃描": "Scan with your phone",
   "會打開你手機的商店": "Opens the store for your phone",
-  "「AI 整理回報」要用支援 Apple Intelligence 的 iPhone，Android 版用範本產生回報。": "The iPhone app is on the App Store in the US and Taiwan. The Android app is on Google Play in Taiwan only. AI-written reports need an iPhone with Apple Intelligence; Android uses templates.",
+  "「AI 整理回報」要用支援 Apple Intelligence 的 iPhone，Android 版用範本產生回報。": "The iPhone app is on the App Store in the US, Japan and Taiwan. The Android app is on Google Play in Taiwan only. AI-written reports need an iPhone with Apple Intelligence; Android uses templates.",
   "切換示範畫面": "Switch the sample screen",
   "今日課清單：小明 16:00 到 17:00，剩 9 堂": "Today's lessons: Emma, 4:00 to 5:00 PM, 9 lessons left",
   "課後回報卡：剩餘 8 堂、每週時段、下次上課時間與給家長的話": "Lesson report: 8 lessons left, weekly time, next lesson and a note for the parent",
@@ -194,11 +194,11 @@
   },
   {
    "q": "Is the app available in English?",
-   "a": "Yes, on iPhone and iPad. If your phone is set to English and its region is the United States, Keyue opens in English. Amounts can be in US dollars or New Taiwan dollars. To change either one, go to Settings and tap “Language and currency”. The Android app is in Traditional Chinese only for now."
+   "a": "Yes, on iPhone and iPad. If your phone is set to English and its region is the United States, Keyue opens in English. Amounts can be in US dollars, Japanese yen or New Taiwan dollars. To change either one, go to Settings and tap “Language and currency”. The Android app is in Traditional Chinese only for now."
   },
   {
    "q": "Which countries can download it?",
-   "a": "The iPhone app is on the App Store in the United States and Taiwan. The Android app is only on Google Play in Taiwan for now."
+   "a": "The iPhone app is on the App Store in the United States, Japan and Taiwan. The Android app is only on Google Play in Taiwan for now."
   },
   {
    "q": "Is it free?",
@@ -239,7 +239,7 @@
  "pages": {
   "": [
    "Keyue: lesson tracking app for private tutors",
-   "Count prepaid lessons, send parents lesson reports and total up the month. Free for up to 5 students. In English on iPhone, available in the US and Taiwan.",
+   "Count prepaid lessons, send parents lesson reports and total up the month. Free for up to 5 students. In English on iPhone, available in the US, Japan and Taiwan.",
    "Home"
   ],
   "features": [

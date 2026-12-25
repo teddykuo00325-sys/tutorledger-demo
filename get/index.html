@@ -13,7 +13,8 @@
 (function () {
   var u = navigator.userAgent, a = 'https://apps.apple.com/tw/app/id6839103093?pt=129869390&amp;mt=8&amp;ct=web', g = 'https://play.google.com/store/apps/details?id=tw.tutorledger.app&amp;referrer=utm_source%3Dweb';
   var to = /android/i.test(u) ? g : (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) ? a : '';
-  if (to === a && /^en/i.test(navigator.language)) to = a.replace('/tw/', '/us/');  // 英文手機轉美國商店頁
+  var c = { en: 'us', ja: 'jp' }[navigator.language.slice(0, 2).toLowerCase()];  // 英文手機轉美國商店頁,日文手機轉日本
+  if (to === a && c) to = a.replace('/tw/', '/' + c + '/');
   if (to) location.replace(to.replace(/&amp;/g, '&'));
 })();
 </script>

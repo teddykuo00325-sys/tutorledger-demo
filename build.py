@@ -27,8 +27,8 @@ SITE = "https://keyueapp.com/"
 APP_STORE = "https://apps.apple.com/tw/app/id6839103093"
 # 網頁上給人點的按鈕用追蹤連結（ct=web），結構化資料與 llms.txt 維持乾淨網址
 APP_STORE_CTA = APP_STORE + "?pt=129869390&amp;mt=8&amp;ct=web"
-# 英文頁連到美國的商店頁(1.1.0 起美國可以下載);日本開放後,日文頁也加一行
-STORE_BY_LANG = {"en": APP_STORE.replace("/tw/", "/us/")}
+# 英文頁連到美國的商店頁,日文頁連到日本的
+STORE_BY_LANG = {"en": APP_STORE.replace("/tw/", "/us/"), "ja": APP_STORE.replace("/tw/", "/jp/")}
 GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=tw.tutorledger.app"
 # Google Play 的追蹤:referrer 帶 utm_source=web,Play Console 的「取得使用者」報表看得到
 GOOGLE_PLAY_CTA = GOOGLE_PLAY + "&amp;referrer=utm_source%3Dweb"
@@ -396,8 +396,7 @@ def page_head(title, desc, url, image, image_w, image_h, og_type, extra_ld, shee
     meta += icon_links(up) + (alternates(here) if sheet == "home.css" else "")
     meta += '<meta name="description" content="' + e(desc) + '">\n'
     meta += '<link rel="canonical" href="' + url + '">\n'
-    if lang != "ja":  # 日本還不能下載,日文頁不跳 App Store 橫幅
-        meta += '<meta name="apple-itunes-app" content="app-id=6839103093">\n'
+    meta += '<meta name="apple-itunes-app" content="app-id=6839103093">\n'
     meta += '<meta property="og:type" content="' + og_type + '">\n'
     meta += '<meta property="og:locale" content="' + LANGS[lang]["og"] + '">\n<meta property="og:site_name" content="' + ("課約" if lang == "zh" else "Keyue") + '">\n'
     meta += '<meta property="og:title" content="' + e(title) + '">\n'
@@ -508,11 +507,13 @@ for code in ("en", "ja"):
                     url=lang_url(code, ""), featureList=t["features"])
     if code == "en":  # iPhone 版 1.1.0 起有英文、美國可以下載;Android 只在台灣
         stores = [STORE_BY_LANG["en"], GOOGLE_PLAY]
-        home_app.update(inLanguage=["en", "zh-Hant-TW"], countriesSupported="US, TW", downloadUrl=stores, installUrl=stores,
+        home_app.update(inLanguage=["en", "ja", "zh-Hant-TW"], countriesSupported="US, JP, TW", downloadUrl=stores, installUrl=stores,
                         offers={"@type": "Offer", "price": "0", "priceCurrency": "USD"},
                         screenshot=[x.replace("/img/", "/img/en/") for x in home_app["screenshot"]])
-    else:  # iPhone 版 1.2.0 起有日文
-        home_app.update(inLanguage=["ja", "zh-Hant-TW"], countriesSupported="US, TW",
+    else:  # iPhone 版 1.2.0 起有日文、日本可以下載
+        stores = [STORE_BY_LANG["ja"], GOOGLE_PLAY]
+        home_app.update(inLanguage=["ja", "en", "zh-Hant-TW"], countriesSupported="JP, US, TW", downloadUrl=stores, installUrl=stores,
+                        offers={"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
                         screenshot=[x.replace("/img/", "/img/ja/") for x in home_app["screenshot"]])
     write_page("", *[t["pages"][""][i] for i in (0, 2, 1)], home_body, [ld[0], home_app], lang=code)
     for slug in ("features", "plans"):

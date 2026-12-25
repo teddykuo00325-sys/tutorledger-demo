@@ -9,8 +9,8 @@
 - 免費版與完整版：https://keyueapp.com/plans/
 - 常見問題：https://keyueapp.com/faq/
 - 更新日誌：https://keyueapp.com/updates/
-- English：https://keyueapp.com/en/ （英文介紹頁；iPhone 版有英文介面、金額可以用美元，美國和台灣的 App Store 都能下載；Android 版目前只有繁體中文，只在台灣上架）
-- 日本語：https://keyueapp.com/ja/ （日文介紹頁；iPhone 版有日文介面、金額可以用日圓，日本的 App Store 即將開放；Android 版沒有日文）
+- English：https://keyueapp.com/en/ （英文介紹頁；iPhone 版有英文介面、金額可以用美元，美國、日本和台灣的 App Store 都能下載；Android 版目前只有繁體中文，只在台灣上架）
+- 日本語：https://keyueapp.com/ja/ （日文介紹頁；iPhone 版有日文介面、金額可以用日圓，日本的 App Store 可以下載；Android 版沒有日文）
 - 網頁示範（全是假資料，可直接操作）：https://keyueapp.com/demo/
 - 隱私權政策：https://keyueapp.com/privacy.html
 - 聯絡：tutorledger.app@gmail.com
