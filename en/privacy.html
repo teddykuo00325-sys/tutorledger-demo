@@ -211,22 +211,26 @@
   <p>What you enter in the app is <strong>stored only on your device. It is not sent to our servers, and we can't see it</strong>:</p>
   <ul>
     <li>Student names, subjects, and parents' names and phone numbers</li>
+    <li>Student details (from 1.7.0, all optional): preferred name, birthday, school or job, address, who referred them, usual payment method, and any fields you add yourself</li>
     <li>Weekly lesson times, groups, other teachers and how you split pay with them</li>
+    <li>Other teachers' phone numbers and notes (from 1.8.0, optional), and the amounts and dates you paid them</li>
     <li>Records of lessons, absences, no-shows, make-ups and changed times</li>
     <li>Lesson reports and text made from your voice notes</li>
     <li>Lesson packages, payments, receipts and signatures</li>
   </ul>
+  <p>Only you can see student details and custom fields, in the app. They don't appear on lesson reports, progress reports, receipts, invoices, another teacher's monthly lesson list, lesson reminders or your calendar, and they are not included in the Excel export. Backup files you make do contain them.</p>
   <p>This data is kept in the app's database and protected by the encryption built into your phone's system (iOS or Android). Deleting the app deletes the data too. We can't recover it for you, so please keep a backup (see section 2).</p>
   <p>If iCloud Backup is on, iOS backs up the app's data to your iCloud account along with the rest of your iPhone. Apple provides this service and you control it through your Apple account. We can't read it.</p>
   <p>If Google backup is on, Android backs up the app's data to your Google account so it can be restored on a new phone. Google provides this service and you control it through your Google account. We can't read it either.</p>
 
   <h2>2. Data you choose to send</h2>
-  <p>These features take data out of the app. For the first four, <strong>you tap share or save every time</strong>. "Add lessons to calendar" is <strong>off by default</strong>. Once you turn it on, schedule changes are copied to the calendar you chose until you turn it off:</p>
+  <p>These features take data out of the app. For the first five, <strong>you tap share or save every time</strong>. "Add lessons to calendar" is <strong>off by default</strong>. Once you turn it on, schedule changes are copied to the calendar you chose until you turn it off:</p>
   <div class="table-wrap">
   <table class="stack out">
     <tr><th>Feature</th><th>What is sent</th><th>Where it goes</th></tr>
     <tr><td>Lesson reports, progress reports (from 1.6.0), lesson reminders for parents, teacher schedules</td><td>A picture with the student's name, lesson date, report text, lessons left and similar details. A progress report includes lesson counts, progress and quiz scores for the period you choose. Lesson reports can also be sent as text. <strong>Parents' phone numbers are not included</strong></td><td>The app you pick in the share menu, such as Messages. After that, that app's privacy policy applies</td></tr>
     <tr><td>Receipts and invoices</td><td>A picture or text with the student's name, dates, lessons and amounts, plus any note you write, such as how to pay. Pictures can include a signature</td><td>Same as above</td></tr>
+    <tr><td>Monthly lesson list for another teacher (from 1.8.0)</td><td>A picture with the teacher's name, month, student or group names, subject, lesson dates, lesson counts, no-show and trial marks, group size, amounts owed and the total. <strong>The teacher's phone number and notes are not included</strong></td><td>Same as above</td></tr>
     <tr><td>Report export</td><td>An Excel file with students, lessons and amounts</td><td>The location you choose</td></tr>
     <tr><td>Backup</td><td>One file with <strong>all your records</strong></td><td>iPhone: your own iCloud Drive. Android: Google Drive in the Google account you choose (from 1.6.0). You can also choose another location</td></tr>
     <tr><td>Add lessons to calendar</td><td>Times and titles of lessons in the next 8 weeks, a line saying Keyue added them, and a code used to recognize them. By default the title is only the subject or group name. Student names are added only if you turn on that option, and other teachers' names only if you include their lessons. <strong>Phone numbers, amounts and report text are not included</strong></td><td>The calendar you choose on your phone. If that calendar syncs with an account such as iCloud or Google, these entries are uploaded to it, and that service's privacy policy applies</td></tr>
@@ -247,7 +251,7 @@
   <ul>
     <li><strong>Usage ID</strong>: a random code created when the app is installed. It is not your device's serial number or an advertising ID. It is no longer used once you delete the app, and reinstalling creates a new one</li>
     <li><strong>When the app is opened</strong> (opening it again within 30 minutes counts once)</li>
-    <li><strong>How often features are used</strong>: for example checking in (one student or a group), sharing a report card and which kind, backing up (to iCloud Drive or Google Drive, or somewhere else), adding a student or lesson package, recording an absence, scheduling a make-up or changing a time, using voice or AI rewriting, exporting a report, opening the calendar or Totals, and which how-to topic was read. We record which feature was used, <strong>never its content</strong></li>
+    <li><strong>How often features are used</strong>: for example checking in (one student or a group), sharing a report card and which kind, backing up (to iCloud Drive or Google Drive, or somewhere else), adding a student or lesson package, recording an absence, scheduling a make-up or changing a time, using voice or AI rewriting, exporting a report, opening the calendar or Totals, and which how-to topic was read. We record which feature was used, <strong>never its content</strong>. Names and contents of custom fields are not recorded either.</li>
     <li><strong>Device information</strong>: app version, iOS or Android version, and device type (iPhone, iPad, Android phone or Android tablet)</li>
     <li><strong>A size range</strong>: which range your number of students falls in (0, 1–5, 6–15, or 16 or more), <strong>with no student data</strong></li>
     <li><strong>Plan</strong>: free or full version, with no payment details</li>
@@ -301,7 +305,8 @@
   <h2>8. A note for teachers: the student data you keep</h2>
   <p>The app is a tool for keeping records on your own phone. Student and parent data doesn't pass through us.
   Recording that data and sending reports to parents is part of your own teaching business.
-  When you start with a new student, we suggest telling the parents what you record and why, and recording only what you need for teaching and payments.</p>
+  When you start with a new student, we suggest telling the parents what you record and why, and recording only what you need for teaching and payments.
+  You decide what to keep in custom fields. Please don't use them for sensitive information such as ID numbers or medical records.</p>
 
   <h2>9. Who the app is for</h2>
   <p>The app is for adults who teach. It is not designed for children to use.</p>
