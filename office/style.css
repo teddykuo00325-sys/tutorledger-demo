@@ -114,6 +114,9 @@ section h2 span{color:var(--mute);font-weight:400;font-size:13px}
 .chips span{border:1px solid currentColor;padding:0 6px;font-size:12px;line-height:1.7;white-space:nowrap}
 .check ul{border-top:1px dashed var(--line)}
 .sign .lack{margin:0 0 9px;font-size:13px;color:#b4540a;font-weight:700}
+.hand{background:var(--card);border:2px solid var(--line);padding:8px 12px;font-size:13px}
+.hand h3{font-size:13px;margin:6px 0 2px;color:var(--mute)}
+.hand ul{margin:0;padding-left:18px}.hand li{overflow-wrap:anywhere;padding:1px 0}
 .cost{background:var(--card);border:2px solid var(--line);padding:10px 12px;font-size:13px}
 .cost .sums{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 10px}
 .cost .sums button{border:0;border-bottom:3px solid transparent;background:none;padding:2px 0;text-align:left;cursor:pointer;color:var(--mute);font-size:12px}

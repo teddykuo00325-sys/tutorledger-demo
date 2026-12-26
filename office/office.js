@@ -374,7 +374,7 @@ function render(){
   // 總司令問的通常就是簽核匣那幾件，不重複算
   const mine=waiting(), n=need.filter(a=>!(mine&&a.key==='chief')).length+mine;
   document.title=(n?`(${n}) `:'')+'課約辦公室';
-  renderBoard(); renderCost();
+  renderBoard(); renderHand(); renderCost();
   const count={};list.forEach(a=>count[a.status]=(count[a.status]||0)+1);
   once('chips',count,()=>$('chips').replaceChildren(...Object.entries(ST).map(([k,s])=>{const c=el('span','chip'+(count[k]?'':' zero'));c.style.setProperty('--c',s.c);c.append(el('i'),s.t,el('b','',count[k]||0));return c})));
   once('asks',need.map(a=>[a.key,a.needId,a.items,a.status,ago(a.since)]),()=>{
@@ -415,6 +415,12 @@ async function replySign(s,word,btn){
   try{await navigator.clipboard.writeText(text)}catch(_){ok=false}
   btn.textContent=ok?'已複製，按 ⌘V 貼上送出':`複製不了，請輸入「${s.id} ${word}」`;
   const c=data.agents.find(a=>a.key==='chief'); if(c&&c.link)location.href=c.link;
+}
+function renderHand(){
+  const h=data.handoff; $('handBox').hidden=!h; if(!h)return;
+  once('hand',[h,ago(h.at)],()=>{$('handAt').textContent=`${when(h.at)}・${ago(h.at)}`;
+    $('hand').replaceChildren(...[['先做','接手後先做'],['沒做完','還沒做完'],['決定','你決定的事'],['注意','要注意'],['做完','這一班做完的']].filter(([k])=>(h[k]||[]).length)
+      .flatMap(([k,t])=>{const u=el('ul');u.append(...h[k].map(x=>el('li','',x)));return [el('h3','',t),u]}))});
 }
 const usd=n=>'US$'+(n<9.995?n.toFixed(2):Math.round(n).toLocaleString('en-US'));
 const mday=d=>{const [,m,x]=d.split('-');return `${+m}/${+x}`};
