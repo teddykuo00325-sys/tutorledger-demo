@@ -296,17 +296,24 @@ function overlay(){
   const turn=performance.now()/5000|0, urgent=a=>a.status==='decision'||a.status==='help';
   const say=order.filter(ac=>ac.text&&!ac.walk&&!picked), first=say.filter(ac=>urgent(ac.a)), rest=say.filter(ac=>!urgent(ac.a));
   if(rest.length)rest.push(...rest.splice(0,turn%rest.length));
+  const tiny=$('stage').classList.contains('tiny');
+  if(tiny&&first.length)first.push(...first.splice(0,turn%first.length));   // 手機放不下全部，等你的也輪流
   const shown=new Set();
   for(const ac of [...first,...rest]){
     const w=ac.say.offsetWidth,h=ac.say.offsetHeight,cx=ac.x*css,top=(ac.top-14)*css-h;
     let spot=null;
     for(const up of[0,h*.5,h+4,h*1.6]){
       for(const dx of[0,-w*.3,w*.3,-w*.45,w*.45]){
-        const x=Math.max(3,Math.min(SW-w-3,cx-w/2+dx)),y=top-up;
-        if(y<2)continue;
+        const x=Math.max(3,Math.min(SW-w-3,cx-w/2+dx)),y=tiny&&top-up>-h*.3?Math.max(1,top-up):top-up;
+        if(y<(tiny?1:2))continue;
         if(!boxes.some(b=>x<b[0]+b[2]+2&&x+w+2>b[0]&&y<b[1]+b[3]+1&&y+h+1>b[1])){spot=[x,y];break}
       }
       if(spot)break;
+    }
+    if(!spot&&tiny){   // 手機上面放不下，改放旁邊或腳下
+      const mid=(ac.top+ac.y)/2*css-h/2, low=(ac.y+(ac.atDesk?16:1))*css+15;
+      spot=[[cx+11*css,mid],[cx-11*css-w,mid],[cx-w/2,low],[cx-w*.2,low],[cx-w*.8,low]].map(([x,y])=>[Math.max(3,Math.min(SW-w-3,x)),y])
+        .find(([x,y])=>y>2&&y+h<H*css-2&&!boxes.some(b=>x<b[0]+b[2]+1&&x+w+1>b[0]&&y<b[1]+b[3]+1&&y+h+1>b[1]));
     }
     if(!spot)continue;
     boxes.push([spot[0],spot[1],w,h]); shown.add(ac);

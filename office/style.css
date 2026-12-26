@@ -36,7 +36,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:0 18px 32
 .say span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .say em{font-style:normal;font-weight:700;color:var(--c)}
 @media (max-width:760px){.say{max-width:120px;font-size:11px}.say span{-webkit-line-clamp:2}.tag,.zone{font-size:10px;padding:0 3px}.chip.zero{display:none}header{padding:12px 12px 8px}main{padding:0 12px 24px}}
-.tiny .say{display:none}
+.tiny .say{max-width:118px;padding:1px 5px 2px;line-height:1.3;border-width:1.5px}
 .tiny .tag,.tiny .zone{font-size:10px;padding:0 2px;line-height:1.3}
 .tiny .tag{max-width:52px;overflow:hidden;text-overflow:ellipsis}
 .tiny #dialog{max-height:none;position:relative;inset:auto;border-width:3px 0 0}
