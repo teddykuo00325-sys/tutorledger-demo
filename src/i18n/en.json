@@ -112,7 +112,7 @@
   "一位學生一頁": "One page per student",
   "每週時段、家長聯絡人、程度與進度、堂數包、上課紀錄都放在一起。": "Weekly times, parent contacts, level and progress, lesson packages and history, all together.",
   "請假、補課、調課": "Absences, make-ups and rescheduling",
-  "請假和老師取消不扣堂，補課和調課都留紀錄。排課撞到別的學生會提醒。": "Absences and lessons you cancel don't use up a lesson. Make-ups and changes are kept on record, and you get a warning when two students overlap.",
+  "請假和老師取消不扣堂，補課和調課都留紀錄。兩堂課的時間有部分重疊，排課時會提醒。": "Absences and lessons you cancel don't use up a lesson. Make-ups and changes are kept on record, and you get a reminder when two lessons partly overlap.",
   "忘記簽到": "Forgot to check in?",
   "時間過了還沒登記的課會列在「待確認」，在那裡就能補登。": "Past lessons with no record are listed for you to fill in.",
   "續費提醒": "Renewal reminders",
@@ -235,7 +235,7 @@
  "note_shots": "These screenshots are from the iPhone app in English, with made-up students.",
  "faq_sub": "Can't find your answer? Email {mail}.",
  "amounts": {"NT$5,300": "$265", "NT$9,500": "$475", "NT$8,700": "$435", "0912-345-678": "555-0142", ">16:00<": ">4:00 PM<", ">17:00 · <": ">5:00 PM · <", ">19:00<": ">7:00 PM<"},
- "features": ["Student records", "One-tap attendance", "Lesson reports for parents", "Lessons in your phone's calendar", "Absences, make-up and rescheduled lessons", "Schedule conflict alerts", "Month-end totals: received and earned", "Receipts and refunds", "Group classes", "Pay for hired teachers"],
+ "features": ["Student records", "One-tap attendance", "Lesson reports for parents", "Lessons in your phone's calendar", "Absences, make-up and rescheduled lessons", "Reminders when lessons partly overlap", "Month-end totals: received and earned", "Receipts and refunds", "Group classes", "Pay for hired teachers"],
  "pages": {
   "": [
    "Keyue: lesson tracking app for private tutors",

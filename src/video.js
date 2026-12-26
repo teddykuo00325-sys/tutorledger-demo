@@ -5,7 +5,7 @@ document.querySelectorAll('.yt[data-id]').forEach(function (a) {
     ev.preventDefault();
     var box = document.createElement('div'), f = document.createElement('iframe');
     box.className = 'yt';
-    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.id + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.id + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1' + (a.dataset.start ? '&start=' + a.dataset.start : '') + '&origin=' + encodeURIComponent(location.origin);
     f.title = a.dataset.title;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;

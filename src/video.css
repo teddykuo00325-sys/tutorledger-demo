@@ -11,3 +11,10 @@
 .clip .small { margin-top: 14px; }
 @media (max-width: 960px) { .clip { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
 @media (max-width: 600px) { .yt { border-radius: 14px; } .yt .play { transform: scale(.8); } }
+article .yt { margin-bottom: 22px; }
+article ol.chapters { list-style: none; margin: 0; padding: 0; }
+article ol.chapters li { margin: 0; border-top: 1px solid rgba(128,128,128,.28); }
+article ol.chapters a { display: flex; gap: 14px; padding: 11px 2px; color: inherit; text-decoration: none; }
+article ol.chapters a:hover span { text-decoration: underline; }
+article ol.chapters time { min-width: 3em; color: #0F7A6E; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (prefers-color-scheme: dark) { article ol.chapters time { color: #7FD0C3; } }

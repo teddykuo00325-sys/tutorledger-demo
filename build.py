@@ -101,7 +101,7 @@ def with_videos(text, up):
 # 產出 articles/<slug>.html、articles/index.html,並更新 sitemap.xml 與 llms.txt。
 
 ARTICLE_ORDER = ["tutor-student-management", "tutor-lesson-count", "tuition-receipt", "month-end-reconcile",
-                 "tutor-leave-rules", "tutor-fee-methods", "piano-lesson-leave", "talent-class-refund",
+                 "tutor-leave-rules", "tutor-fee-methods", "tutor-app-comparison", "piano-lesson-leave", "talent-class-refund",
                  "coach-contract-refund", "beauty-course-refund", "nail-booking-rules"]
 ARTICLE_GROUPS = ["堂數、收據、對帳", "家教", "音樂、才藝", "健身、瑜珈、游泳", "美容、美甲"]
 ACCENT = ('<div class="accent" aria-hidden="true"><span style="background:#9FDCD2"></span>'
@@ -128,6 +128,10 @@ def load_articles():
 
 
 articles = load_articles()
+
+# 影片頁 /videos/:影片是主角,下面放章節和逐字稿。按了才連到 YouTube,隱私權頁這樣寫的,不能改成自動載入。
+WATCH = ["settle", "fee-table"]
+VIDEO_DAY = "2026-12-27"  # 影片頁最後改的日期,給 sitemap 用
 
 # ---------- 語言 ----------
 # 中文是唯一的原稿。英文、日文用 src/i18n/<語言>.json 的對照表逐句換掉,
@@ -218,7 +222,7 @@ def site_part(name, up, here="", lang="zh", notice=True):
                                                      ' aria-current="true"' if c == lang else "", "{{%s}}" % c)
     reads = "".join('<a href="{{UP}}articles/%s.html">%s</a>' % (a["slug"], html.escape(a["short"]))
                     for a in (next(x for x in articles if x["group"] == g) for g in ARTICLE_GROUPS))
-    reads += '<a href="{{UP}}articles/">全部文章</a>'
+    reads += '<a href="{{UP}}articles/">全部文章</a><a href="{{UP}}videos/">教學影片</a>'
     text = src(name)
     if not notice:
         text = re.sub(r"<!--NOTICE-->.*?<!--/NOTICE-->", "", text, flags=re.S)
@@ -271,7 +275,7 @@ ld = [
         "url": SITE,
         "downloadUrl": [APP_STORE, GOOGLE_PLAY],
         "installUrl": [APP_STORE, GOOGLE_PLAY],
-        "featureList": ["家教學生管理", "簽到扣堂", "課後回報卡", "課表放進手機行事曆", "請假、補課與調課紀錄", "排課衝突提醒",
+        "featureList": ["家教學生管理", "簽到扣堂", "課後回報卡", "課表放進手機行事曆", "請假、補課與調課紀錄", "課程時間部分重疊提醒",
                         "收款與認列收入分開對帳", "收據與退費", "團班", "外聘老師拆帳"],
         "screenshot": [SITE + "img/" + n + ".jpg" for n in ("today", "report", "reconcile", "students", "month")],
         "image": SITE + "og.jpg",
@@ -512,7 +516,7 @@ for code in ("en", "ja"):
                         screenshot=[x.replace("/img/", "/img/en/") for x in home_app["screenshot"]])
     else:  # iPhone 版 1.2.0 起有日文、日本可以下載
         stores = [STORE_BY_LANG["ja"], GOOGLE_PLAY]
-        home_app.update(inLanguage=["ja", "en", "zh-Hant-TW"], countriesSupported="JP, US, TW", downloadUrl=stores, installUrl=stores,
+        home_app.update(inLanguage=["ja", "en", "zh-Hant-TW"], countriesSupported="JP, US, HK, SG, MY, TW", downloadUrl=stores, installUrl=stores,
                         offers={"@type": "Offer", "price": "0", "priceCurrency": "JPY"},
                         screenshot=[x.replace("/img/", "/img/ja/") for x in home_app["screenshot"]])
     write_page("", *[t["pages"][""][i] for i in (0, 2, 1)], home_body, [ld[0], home_app], lang=code)
@@ -587,20 +591,77 @@ for g in ARTICLE_GROUPS:
 index_page += CTA + FOOTER
 io.open(os.path.join(HERE, "articles", "index.html"), "w", encoding="utf-8").write(index_page)
 
+# ---------- 影片頁 ----------
+def clock(s):
+    return "%d:%02d" % divmod(s, 60)
+
+
+os.makedirs(os.path.join(HERE, "videos"), exist_ok=True)
+video_cards = ""
+for name in WATCH:
+    v = videos[name]
+    url = SITE + "videos/" + v["slug"] + ".html"
+    cover, watch_ld = with_videos("{{VIDEO:%s}}" % name, UP)
+    starts = [c[0] for c in v["chapters"]] + [v["seconds"]]
+    watch_ld[0].update(url=url, mainEntityOfPage=url, isPartOf={"@id": SITE + "#website"},
+                       transcript="".join(p for _, p in v["transcript"]),
+                       hasPart=[{"@type": "Clip", "name": c[1], "startOffset": c[0], "endOffset": starts[i + 1],
+                                 "url": url + "?t=%d" % c[0]} for i, c in enumerate(v["chapters"])])
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        crumb(1, "課約", SITE), crumb(2, "教學影片", SITE + "videos/"), crumb(3, v["short"], url)]}
+    page = page_head(v["title"] + "｜課約", v["description"], url, SITE + "img/video/" + v["image"], 1280, 720, "video.other",
+                     watch_ld + [crumbs], here="videos/")
+    page += '<nav class="crumbs"><a href="' + UP + '">課約</a> &rsaquo; <a href="./">教學影片</a></nav>\n'
+    page += '<article>\n<h1>' + e(v["title"]) + '</h1>\n' + ACCENT + '\n'
+    page += '<p class="meta">課約教學影片 &middot; ' + clock(v["seconds"]) + ' &middot; ' + v["date"] + '</p>\n'
+    page += cover.replace('loading="lazy" ', '')
+    page += '<p class="answer">' + e(v["answer"]) + '</p>\n<h2>章節</h2>\n<ol class="chapters">\n'
+    for t, label in v["chapters"]:
+        page += '  <li><a href="?t=%d" data-t="%d"><time>%s</time><span>%s</span></a></li>\n' % (t, t, clock(t), e(label))
+    page += '</ol>\n'
+    if "table" in v:
+        page += '<h2>影片裡的學費表</h2>\n<div class="table-wrap"><table>\n'
+        for i, row in enumerate(v["table"]):
+            tag = "td" if i else "th"
+            page += '  <tr>' + "".join("<%s>%s</%s>" % (tag, e(x), tag) for x in row) + '</tr>\n'
+        page += '</table></div>\n'
+    page += '<h2>逐字稿</h2>\n' + "".join('<h3>%s</h3>\n<p>%s</p>\n' % (e(h), e(p)) for h, p in v["transcript"])
+    page += '<script>\n' + src("watch.js") + '</script>\n</article>\n' + CTA
+    page += '<section class="related"><h2>延伸閱讀</h2>\n' + list_cards(
+        [next(x for x in articles if x["slug"] == s) for s in v["read"]]).replace('href="', 'href="../articles/') + '</section>\n' + FOOTER
+    io.open(os.path.join(HERE, "videos", v["slug"] + ".html"), "w", encoding="utf-8").write(page)
+    video_cards += '<a class="list-card" href="%s.html"><strong>%s</strong><span>%s</span><time datetime="%s">%s</time></a>\n' % (
+        v["slug"], e(v["title"]), e(v["description"]), v["date"], clock(v["seconds"]))
+    print("videos/" + v["slug"] + ".html", len(page.encode("utf-8")), "bytes")
+vid_desc = "家教老師算學費、記堂數、回報家長的教學影片，附章節和逐字稿，不想看影片也可以直接讀。"
+page = page_head("教學影片：算學費、記堂數、回報家長｜課約", vid_desc, SITE + "videos/", SITE + "og.jpg", 1200, 628, "website", [
+    {"@context": "https://schema.org", "@type": "CollectionPage", "name": "家教教學影片", "description": vid_desc, "url": SITE + "videos/",
+     "inLanguage": "zh-Hant-TW", "isPartOf": {"@id": SITE + "#website"},
+     "mainEntity": {"@type": "ItemList", "itemListElement": [
+         {"@type": "ListItem", "position": i + 1, "name": videos[n]["title"], "url": SITE + "videos/" + videos[n]["slug"] + ".html"}
+         for i, n in enumerate(WATCH)]}},
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        crumb(1, "課約", SITE), crumb(2, "教學影片", SITE + "videos/")]}], here="videos/")
+page += '<nav class="crumbs"><a href="' + UP + '">課約</a> &rsaquo; 教學影片</nav>\n<h1>教學影片</h1>\n' + ACCENT
+page += '\n<p class="meta">' + vid_desc + '</p>\n' + video_cards + CTA + FOOTER
+io.open(os.path.join(HERE, "videos", "index.html"), "w", encoding="utf-8").write(page)
+
 newest = max(a.get("updated", a["date"]) for a in articles)
 pages = list()
 pages.append(("", "2026-12-25"))
-for slug, day in (("features/", "2026-12-25"), ("plans/", "2026-12-24"), ("faq/", "2026-12-24"), ("updates/", "2026-12-25")):
+for slug, day in (("features/", "2026-12-27"), ("plans/", "2026-12-24"), ("faq/", "2026-12-24"), ("updates/", "2026-12-25")):
     pages.append((slug, day))
 for code in ("en/", "ja/"):
     for slug in SHARED:
-        pages.append((code + slug, "2026-12-25"))
+        pages.append((code + slug, "2026-12-27" if slug == "features/" else "2026-12-25"))
 pages.append(("demo/", "2026-12-25"))
 for code in PRIVACY:
     pages.append((("" if code == "zh" else code + "/") + "privacy.html", policy_day))
 pages.append(("articles/", newest))
 for a in articles:
     pages.append(("articles/" + a["slug"] + ".html", a.get("updated", a["date"])))
+for path in [""] + [videos[n]["slug"] + ".html" for n in WATCH]:
+    pages.append(("videos/" + path, VIDEO_DAY))
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'
 sitemap += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for path, day in pages:

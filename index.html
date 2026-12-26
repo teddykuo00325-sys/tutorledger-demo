@@ -27,7 +27,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://keyueapp.com/#org","name":"課約","alternateName":["Keyue","TutorLedger"],"url":"https://keyueapp.com/","logo":"https://keyueapp.com/icon-192.png","email":"tutorledger.app@gmail.com","sameAs":["https://apps.apple.com/tw/app/id6839103093","https://play.google.com/store/apps/details?id=tw.tutorledger.app","https://www.instagram.com/tutorledger.app","https://www.threads.com/@tutorledger.app"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://keyueapp.com/#website","name":"課約","alternateName":["Keyue","TutorLedger","課約 家教堂數帳本"],"url":"https://keyueapp.com/","inLanguage":"zh-Hant-TW","publisher":{"@id":"https://keyueapp.com/#org"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","publisher":{"@id":"https://keyueapp.com/#org"},"name":"課約：家教堂數帳本","alternateName":["Keyue","TutorLedger"],"description":"家教老師教完課，還要對行事曆、傳訊息給家長、月底用計算機算學費。課約是台灣人開發的家教學生管理與堂數帳本 App，下課按簽到就扣堂數，回報卡傳給家長，月底對帳也算好了。iPhone、Android 都能用，學生資料只存在老師手機。","operatingSystem":"iOS, Android","applicationCategory":"BusinessApplication","inLanguage":"zh-Hant-TW","countriesSupported":"TW","url":"https://keyueapp.com/","downloadUrl":["https://apps.apple.com/tw/app/id6839103093","https://play.google.com/store/apps/details?id=tw.tutorledger.app"],"installUrl":["https://apps.apple.com/tw/app/id6839103093","https://play.google.com/store/apps/details?id=tw.tutorledger.app"],"featureList":["家教學生管理","簽到扣堂","課後回報卡","課表放進手機行事曆","請假、補課與調課紀錄","排課衝突提醒","收款與認列收入分開對帳","收據與退費","團班","外聘老師拆帳"],"screenshot":["https://keyueapp.com/img/today.jpg","https://keyueapp.com/img/report.jpg","https://keyueapp.com/img/reconcile.jpg","https://keyueapp.com/img/students.jpg","https://keyueapp.com/img/month.jpg"],"image":"https://keyueapp.com/og.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","publisher":{"@id":"https://keyueapp.com/#org"},"name":"課約：家教堂數帳本","alternateName":["Keyue","TutorLedger"],"description":"家教老師教完課，還要對行事曆、傳訊息給家長、月底用計算機算學費。課約是台灣人開發的家教學生管理與堂數帳本 App，下課按簽到就扣堂數，回報卡傳給家長，月底對帳也算好了。iPhone、Android 都能用，學生資料只存在老師手機。","operatingSystem":"iOS, Android","applicationCategory":"BusinessApplication","inLanguage":"zh-Hant-TW","countriesSupported":"TW","url":"https://keyueapp.com/","downloadUrl":["https://apps.apple.com/tw/app/id6839103093","https://play.google.com/store/apps/details?id=tw.tutorledger.app"],"installUrl":["https://apps.apple.com/tw/app/id6839103093","https://play.google.com/store/apps/details?id=tw.tutorledger.app"],"featureList":["家教學生管理","簽到扣堂","課後回報卡","課表放進手機行事曆","請假、補課與調課紀錄","課程時間部分重疊提醒","收款與認列收入分開對帳","收據與退費","團班","外聘老師拆帳"],"screenshot":["https://keyueapp.com/img/today.jpg","https://keyueapp.com/img/report.jpg","https://keyueapp.com/img/reconcile.jpg","https://keyueapp.com/img/students.jpg","https://keyueapp.com/img/month.jpg"],"image":"https://keyueapp.com/og.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"}}</script>
 <style>
 /* 全站上方列:公告、品牌、選單、語言、網頁試用、下載。首頁、內頁、文章、隱私權政策、網頁示範共用。
    類別都用 sb- 開頭,不會跟各頁樣式打架。窄的時候選單在第二排,往下滑只留選單那一排。 */
@@ -444,6 +444,13 @@ section.band { background: var(--band); }
 .clip .small { margin-top: 14px; }
 @media (max-width: 960px) { .clip { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
 @media (max-width: 600px) { .yt { border-radius: 14px; } .yt .play { transform: scale(.8); } }
+article .yt { margin-bottom: 22px; }
+article ol.chapters { list-style: none; margin: 0; padding: 0; }
+article ol.chapters li { margin: 0; border-top: 1px solid rgba(128,128,128,.28); }
+article ol.chapters a { display: flex; gap: 14px; padding: 11px 2px; color: inherit; text-decoration: none; }
+article ol.chapters a:hover span { text-decoration: underline; }
+article ol.chapters time { min-width: 3em; color: #0F7A6E; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (prefers-color-scheme: dark) { article ol.chapters time { color: #7FD0C3; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "家教管理 App 課約：上課簽到、月底算學費、學費通知單一次做好", "description": "用課約記家教課：下課按「簽到」記堂數和學費，回報卡傳給家長，月底按「結算」列出每次上課的日期和金額，做成學費通知。", "thumbnailUrl": ["https://keyueapp.com/img/video/settle.jpg"], "uploadDate": "2026-12-25T00:07:59+08:00", "duration": "PT2M10S", "embedUrl": "https://www.youtube.com/embed/oD9d0vBEc3A", "inLanguage": "zh-Hant-TW", "publisher": {"@type": "Organization", "@id": "https://keyueapp.com/#org", "name": "課約"}}</script>
 </head>
@@ -695,7 +702,7 @@ document.querySelectorAll('.yt[data-id]').forEach(function (a) {
     ev.preventDefault();
     var box = document.createElement('div'), f = document.createElement('iframe');
     box.className = 'yt';
-    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.id + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.id + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1' + (a.dataset.start ? '&start=' + a.dataset.start : '') + '&origin=' + encodeURIComponent(location.origin);
     f.title = a.dataset.title;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
@@ -720,7 +727,7 @@ document.querySelectorAll('.yt[data-id]').forEach(function (a) {
 <footer class="foot"><div class="in">
   <div><a class="brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">課約</a><p>台灣人開發的家教堂數帳本。</p></div>
   <nav aria-label="產品"><b>產品</b><a href="features/">功能</a><a href="plans/">方案</a><a href="get/">下載</a><a href="demo/">網頁試用體驗</a></nav>
-  <nav aria-label="教學文章"><b>教學文章</b><a href="articles/tutor-student-management.html">家教學生管理怎麼做？</a><a href="articles/tutor-leave-rules.html">家教請假規則怎麼訂？</a><a href="articles/piano-lesson-leave.html">鋼琴課請假、調學費怎麼說？</a><a href="articles/coach-contract-refund.html">自由教練合約要寫什麼？</a><a href="articles/beauty-course-refund.html">美容課程退費標準怎麼算？</a><a href="articles/">全部文章</a></nav>
+  <nav aria-label="教學文章"><b>教學文章</b><a href="articles/tutor-student-management.html">家教學生管理怎麼做？</a><a href="articles/tutor-leave-rules.html">家教請假規則怎麼訂？</a><a href="articles/piano-lesson-leave.html">鋼琴課請假、調學費怎麼說？</a><a href="articles/coach-contract-refund.html">自由教練合約要寫什麼？</a><a href="articles/beauty-course-refund.html">美容課程退費標準怎麼算？</a><a href="articles/">全部文章</a><a href="videos/">教學影片</a></nav>
   <nav aria-label="說明"><b>說明</b><a href="faq/">常見問題</a><a href="updates/">更新日誌</a><a href="privacy.html">隱私權政策</a><a href="mailto:tutorledger.app@gmail.com">寫信給我們</a><a href="https://www.instagram.com/tutorledger.app">Instagram</a><a href="https://www.threads.com/@tutorledger.app">Threads</a></nav>
 </div></footer>
 </body>

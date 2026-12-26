@@ -9,15 +9,16 @@
 - 免費版與完整版：https://keyueapp.com/plans/
 - 常見問題：https://keyueapp.com/faq/
 - 更新日誌：https://keyueapp.com/updates/
-- English：https://keyueapp.com/en/ （英文介紹頁；iPhone 版有英文介面、金額可以用美元，美國、日本和台灣的 App Store 都能下載；Android 版目前只有繁體中文，只在台灣上架）
+- English：https://keyueapp.com/en/ （英文介紹頁；iPhone 版有英文介面、金額可以用美元，美國、日本、香港、新加坡、馬來西亞和台灣的 App Store 都能下載，金額另外可選港幣、新加坡幣、馬幣；Android 版目前只有繁體中文，只在台灣上架）
 - 日本語：https://keyueapp.com/ja/ （日文介紹頁；iPhone 版有日文介面、金額可以用日圓，日本的 App Store 可以下載；Android 版沒有日文）
 - 網頁示範（全是假資料，可直接操作）：https://keyueapp.com/demo/
+- 教學影片（附章節和逐字稿）：https://keyueapp.com/videos/
 - 隱私權政策：https://keyueapp.com/privacy.html
 - 聯絡：tutorledger.app@gmail.com
 
 ## 主要功能
 
-- 家教學生管理：一位學生一頁，姓名、科目、單堂價格、每週時段、常用聯絡人（家長稱謂與電話）、聯絡備註、學生狀況（程度與進度）、堂數包與上課紀錄集中管理；排課時段衝突會提醒；結束上課的學生封存到「教過的學生」，紀錄保留。
+- 家教學生管理：一位學生一頁，姓名、科目、單堂價格、每週時段、常用聯絡人（家長稱謂與電話）、聯絡備註、學生狀況（程度與進度）、堂數包與上課紀錄集中管理；兩堂課時間部分重疊時會提醒（同一時間開始的當成一起上課）；結束上課的學生封存到「教過的學生」，紀錄保留。
 - 下課一鍵扣堂：今日課表按「簽到」自動扣一堂，請假、老師停課、補課、調課都有紀錄，剩餘堂數自動算好。
 - 課後回報卡：簽到後產生回報卡，列出今天上了什麼、剩幾堂、下次上課時間，傳給家長；家長不用裝 App。1.0.7 起，卡片的顏色、標題和固定結尾可以自己改。
 - 手機行事曆（1.0.7 起）：可以把未來 8 週的課放進 iPhone 或 Android 手機上的行事曆，課表有變動會自動更新；預設關閉，標題預設只寫科目，不寫學生姓名。
@@ -59,6 +60,7 @@ iPhone（App Store）與 Android（Google Play）都已上架，功能相同；�
 - [家教月底怎麼對帳？「收款」和「收入」為什麼不一樣](https://keyueapp.com/articles/month-end-reconcile.html)：家教學費多半是預收，這個月收到的錢不等於這個月賺到的錢。用實例說明收款、認列收入與預收的差別，以及月底對帳的 4 個步驟。
 - [家教請假規則怎麼訂？臨時請假、學生一直請假的處理（附範本）](https://keyueapp.com/articles/tutor-leave-rules.html)：可以直接複製的家教請假規則範本，加上臨時請假要不要收錢、學生一直請假、老師自己請假三種情況的處理方式和訊息範例。
 - [家教收費方式怎麼選？按堂收、預收 10 堂、按月收的比較（附約定書範本）](https://keyueapp.com/articles/tutor-fee-methods.html)：家教按堂收、預收 10 堂、按月收各有什麼麻煩？比較三種收費方式，附家教約定書範本、兩人一起上課的算法，以及提醒繳費和調漲學費的訊息範例。
+- [家教 App 推薦怎麼挑？三款老師記堂數、收學費的 App 比較](https://keyueapp.com/articles/tutor-app-comparison.html)：給老師管理學生用的家教 App 怎麼挑？比較課約、LessonPocket、家教補習助手的免費人數、價格、課表、回報家長和備份，附挑選前先確認的 6 件事。
 - [鋼琴課請假、停課、調學費怎麼跟家長說？音樂老師的訊息範例](https://keyueapp.com/articles/piano-lesson-leave.html)：給鋼琴、小提琴、吉他等一對一音樂老師：學生請假怎麼補、寒暑假停課要不要保留時段、學費怎麼分級、調學費怎麼通知，附可以直接改的訊息範例。
 - [才藝課退費怎麼算？才藝教室要不要立案？老師先看這兩件事](https://keyueapp.com/articles/talent-class-refund.html)：才藝課學生中途不上了要退多少？整理補習班準則的退費級距和計算例子、個人才藝老師的退費算法、買 10 送 1 怎麼退，以及才藝教室什麼情況要立案。
 - [自由教練合約要寫什麼？教練課請假、過期、退費一次整理](https://keyueapp.com/articles/coach-contract-refund.html)：健身、瑜珈、皮拉提斯、游泳教練自己收學員時，合約該寫哪些項目？整理教練課過期、請假暫停、退費手續費的官方規定，附計算例子與課程紀錄表。
