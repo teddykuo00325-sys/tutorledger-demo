@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="課約辦公室">
-<link rel="stylesheet" href="style.css?v=5b4c3513">
+<link rel="stylesheet" href="style.css?v=0b26d26d">
 </head><body>
 <form id="login" hidden>
 <h1>課約辦公室</h1><p>用看使用統計的那組帳號登入</p>
@@ -37,8 +37,9 @@
     <div id="dialog" role="dialog" aria-label="對話內容" hidden></div>
   </div></div>
   <aside>
-    <section class="first" id="signBox" hidden><h2>簽核匣 <span id="signN"></span></h2><div id="signs"></div></section>
-    <section class="first"><h2><label for="order">交代總司令</label></h2>
+    <section class="first" style="--o:1"><h2>等你處理 <span id="askN"></span></h2><div id="asks"></div></section>
+    <section class="first" style="--o:2" id="signBox" hidden><h2>簽核匣 <span id="signN"></span></h2><div id="signs"></div></section>
+    <section class="first" style="--o:3"><h2><label for="order">交代總司令</label></h2>
       <div class="talkbox">
         <p class="last" id="chiefLast"></p>
         <textarea id="order" placeholder="例：1.7.0 的英文、日文用詞檢查一遍，有錯請 App 開發改好"></textarea>
@@ -46,17 +47,23 @@
         <p class="hint" id="orderHint" role="status">不用寫要給誰做，總司令會自己分派。</p>
         <ul class="orders" id="orders" hidden></ul>
       </div></section>
-    <section class="first"><h2>等你處理 <span id="askN"></span></h2><div id="asks"></div></section>
-    <section class="first" id="cardBox" hidden><h2>任務卡 <span>總司令開卡和結案</span></h2><div id="cards"></div></section>
-    <section><h2>總司令派的工作 <span>最近 3 天</span></h2><ul class="rows" id="jobs"></ul></section>
-    <section id="handBox" hidden><h2>交班本 <span id="handAt"></span></h2><div class="hand" id="hand"></div></section>
-    <section id="costBox" hidden><h2>用量 <span>換算成 API 牌價</span></h2><div class="cost" id="cost"></div></section>
-    <section><h2>每個人在做什麼</h2><ul class="rows" id="rows"></ul></section>
-    <section><h2>同事之間的訊息 <span>最近 12 則</span></h2><ul class="rows talks" id="talks"></ul></section>
+    <section style="--o:7"><h2>總司令派的工作 <span>最近 3 天，每人最新一件</span></h2><ul class="rows" id="jobs"></ul></section>
+    <section style="--o:6" id="handBox" hidden><h2>交班本 <span id="handAt"></span></h2><div class="hand" id="hand"></div></section>
+    <section style="--o:8" id="costBox" hidden><h2>用量 <span>換算成 API 牌價</span></h2><div class="cost" id="cost"></div></section>
   </aside>
+  <div id="under">
+    <div>
+      <section class="first" style="--o:4" id="relBox" hidden><h2>上架進度</h2><dl class="rel" id="rel"></dl></section>
+      <section class="first" style="--o:5" id="cardBox" hidden><h2>任務卡 <span>總司令開卡和結案</span></h2><div id="cards"></div></section>
+    </div>
+    <div>
+      <section style="--o:9"><h2>每個人在做什麼</h2><ul class="rows" id="rows"></ul></section>
+      <section style="--o:10"><h2>同事之間的訊息 <span>最近 12 則</span></h2><ul class="rows talks" id="talks"></ul></section>
+    </div>
+  </div>
 </main>
 <footer><p id="places"></p><button class="btn" id="others" type="button" hidden>登出其他地方</button> <button class="btn" id="logout" type="button">登出</button></footer>
 </div>
 <noscript><p>這一頁需要開啟 JavaScript。</p></noscript>
-<script src="remote.js?v=5b4c3513"></script><script src="office.js?v=5b4c3513"></script>
+<script src="remote.js?v=0b26d26d"></script><script src="office.js?v=0b26d26d"></script>
 </body></html>

@@ -372,18 +372,20 @@ function render(){
   place();
   const need=list.filter(a=>a.status==='decision'||a.status==='help').sort((a,b)=>(a.status>b.status)-(a.status<b.status)||a.since-b.since);
   // 總司令問的通常就是簽核匣那幾件，不重複算
+  const todo=data.board&&data.board.mine||[];
   const mine=waiting(), n=need.filter(a=>!(mine&&a.key==='chief')).length+mine;
   document.title=(n?`(${n}) `:'')+'課約辦公室';
-  renderBoard(); renderHand(); renderCost();
+  renderRelease(); renderBoard(); renderHand(); renderCost();
   const count={};list.forEach(a=>count[a.status]=(count[a.status]||0)+1);
   once('chips',count,()=>$('chips').replaceChildren(...Object.entries(ST).map(([k,s])=>{const c=el('span','chip'+(count[k]?'':' zero'));c.style.setProperty('--c',s.c);c.append(el('i'),s.t,el('b','',count[k]||0));return c})));
-  once('asks',need.map(a=>[a.key,a.needId,a.items,a.status,ago(a.since)]),()=>{
-    $('askN').textContent=need.length?`${need.length} 件`:'';
-    $('asks').replaceChildren(...(need.length?need.map(a=>{
+  once('asks',[need.map(a=>[a.key,a.needId,a.items,a.status,ago(a.since)]),todo,mine],()=>{
+    $('askN').textContent=[need.length?`${need.length} 件要回覆`:'',todo.length?`${todo.length} 件待辦`:''].filter(Boolean).join('，');
+    const rest=todo.map(c=>{const x=el('div','todo');x.append(el('p','',c.title));const s=[c.top,c.step||c.note].filter(Boolean).join('・');if(s)x.append(el('small','',s));return x});
+    $('asks').replaceChildren(...need.map(a=>{
       const c=el('div','ask');c.style.setProperty('--c',ST[a.status].c);
       const top=el('div','top');top.append(el('span','badge',ST[a.status].t),el('b','',a.name),el('time','',ago(a.since)));c.append(top);
       if(a.items.length>1){const u=el('ul');a.items.forEach(i=>u.append(el('li','',i)));c.append(u)}else c.append(el('p','',a.items[0]||a.headline));
-      c.append(buttons(a));return c}):[el('p','empty','現在沒有人在等你。')]));
+      c.append(buttons(a));return c}),...rest,...(need.length+rest.length?[]:[el('p','empty',mine?'其他沒有事在等你。':'現在沒有事在等你。')]));
   });
   if(data.chief)once('chief',data.chief,()=>{const p=$('chiefLast');p.replaceChildren();
     if(data.chief.reply)p.append(el('b','','總司令最後說：'),data.chief.reply)});
@@ -392,9 +394,9 @@ function render(){
     ...data.orders.map(o=>{const l=el('li'),top=el('div','top'),j=o.done?['處理完','#3d7a1f']:o.taken?['總司令收到了','#0f7a70']:['等總司令收','#6d6677'];
       const s=el('span','badge',j[0]);s.style.background=j[1];top.append(s,el('time','',ago(o.at)));l.append(top,el('p','',o.body));
       o.replies.forEach(r=>l.append(el('p','re',r.text)));return l})));
-  once('jobs',data.jobs.map(j=>[j.at,j.state,j.reply,ago(j.at)]),()=>$('jobs').replaceChildren(...(data.jobs.length?data.jobs.map(j=>{
+  once('jobs',data.jobs.map(j=>[j.at,j.state,j.reply,j.more,ago(j.at)]),()=>$('jobs').replaceChildren(...(data.jobs.length?data.jobs.map(j=>{
     const l=el('li','job'),top=el('div','top'),s=el('span','badge',JOB[j.state][0]);s.style.background=JOB[j.state][1];
-    top.append(s,el('b','',nameOf(j.to)),el('time','',ago(j.at)));l.append(top,el('p','',j.title));
+    top.append(s,el('b','',nameOf(j.to)),j.more?el('span','re',`前面還有 ${j.more} 則`):'',el('time','',ago(j.at)));l.append(top,el('p','',j.title));
     if(j.reply)l.append(el('p','re','回報：'+j.reply.replace(/^回報\s*[：:]\s*/,'')));return l}):[el('li','job','還沒有派工。')])));
   const rank=Object.keys(ST), rows=[...list].sort((a,b)=>rank.indexOf(a.status)-rank.indexOf(b.status)||b.since-a.since);
   once('rows',rows.map(a=>[a.key,a.status,a.headline,a.tool,ago(a.since)]),()=>$('rows').replaceChildren(...rows.map(a=>{
@@ -455,11 +457,17 @@ function checkBox(c,open){
       el('p','',r.state==='again'?`${r.build} 看過，換成 ${k.build} 要再看一次。`:r.proof||`要看：${r.hint}。`));l.append(i,b);u.append(l)});
   s.append(chips);d.append(s,u);return d;
 }
+function renderRelease(){
+  const r=data.board&&data.board.release; $('relBox').hidden=!r; if(!r)return;
+  once('rel',r,()=>$('rel').replaceChildren(...r.map(p=>{
+    const d=el('div'),on=el('dd','on');on.append('線上　',el('b','',p.live||'還沒有標記'));d.append(el('dt','',p.name),on);
+    p.next.forEach((n,i)=>{const x=el('dd');x.append(i?'再來　':'下一版　',el('b','',n.build),el('span','',`　${n.step}`));d.append(x)});return d})));
+}
 function renderBoard(){
   const b=data.board; $('signBox').hidden=$('cardBox').hidden=!b; if(!b)return;
   const wait=b.signs.filter(s=>s.state==='wait'), old=b.signs.filter(s=>s.state!=='wait');
   once('signs',[wait.map(s=>[s.id,s.what,s.lack,ago(s.at)]),old.map(s=>[s.id,s.state])],()=>{
-    $('signN').textContent=wait.length?`${wait.length} 件等你同意`:'';
+    $('signN').textContent=wait.length?`${wait.length} 件等你同意`:'沒有要你同意的事';
     const was=$('signs').querySelector('details'), out=wait.map(s=>{
       const c=el('div','sign'),top=el('div','top'),dl=el('dl'),bt=el('div','btns');
       top.append(el('b','',s.id),el('span','',s.cardTitle),el('time','',ago(s.at)));
@@ -467,7 +475,6 @@ function renderBoard(){
       if(REMOTE)bt.append(el('span','no','同意要在 Mac 的總司令對話裡說。'));
       else for(const [w,k] of[['同意','btn main'],['不同意','btn']]){const x=el('button',k,`${w}，到總司令送出`);x.onclick=()=>replySign(s,w,x);bt.append(x)}
       c.append(top,el('h3','',s.what),dl);if(s.lack&&s.lack.length)c.append(el('p','lack',`這一版驗收還缺：${s.lack.join('、')}`));c.append(bt);return c});
-    if(!wait.length)out.push(el('p','empty','沒有要你同意的事。'));
     if(old.length){
       const d=el('details','signed'),u=el('ul','rows');d.open=!!(was&&was.open);d.append(el('summary','',`最近簽過的 ${old.length} 件`));
       old.forEach(s=>{const l=el('li');l.append(el('p','',`${s.state==='yes'?'✓ 同意':'✕ 不同意'}　${s.id} ${s.what}`),el('p','q',`你說「${s.quote}」・${when(s.answeredAt)}`));u.append(l)});
@@ -475,17 +482,24 @@ function renderBoard(){
     $('signs').replaceChildren(...out);
   });
   const fresh=c=>ago(Math.max(c.touched,...c.kids.map(k=>k.touched)));
-  once('cards',[b.cards,wait.map(s=>s.id),b.cards.map(fresh)],()=>{const opened=[...$('cards').querySelectorAll('.check[open]')].map(d=>d.dataset.id);$('cards').replaceChildren(...(b.cards.length?b.cards.map(c=>{
+  once('cards',[b.cards,wait.map(s=>s.id),b.cards.map(fresh)],()=>{const opened=[...$('cards').querySelectorAll('details[open]')].map(d=>d.dataset.id);
+    const fold=(id,name,nodes)=>{const d=el('details','more');d.dataset.id=id;d.open=opened.includes(id);d.append(el('summary','',name),...nodes);return d};
+    const all=b.cards.map(c=>{
     const x=el('div','card'),h=el('div','head'),u=el('ul'),done=c.kids.filter(k=>k.state==='done').length;
     const st=c.state==='todo'&&c.kids.some(k=>k.state!=='todo')?'進行中':MARK[c.state][2];
     h.append(el('b','',c.title),el('span','',c.kids.length?`${st}，${c.kids.length} 件完成 ${done} 件`:st),el('time','',fresh(c)));
-    const row=(m,col,name,text,who,sub)=>{const l=el('li'),i=el('span','m',m),d=el('div');i.style.color=col;i.setAttribute('role','img');i.setAttribute('aria-label',name);
-      d.append(text);if(who)d.append(el('small','',who==='you'?'你':nameOf(who)));if(sub)d.append(el('p','',sub));l.append(i,d);u.append(l)};
-    const one=k=>{const odd=k.state==='done'&&!k.checked, m=odd?['?','#b4540a','待核對']:MARK[k.state];
-      row(m[0],m[1],m[2],k.title,k.owner,k.state==='done'?(odd?'待核對，沒看到負責的人回報。':'')+(k.proof||''):[k.state==='hold'?'暫停中':'',k.step,k.waits.length?`等「${k.waits.join('」「')}」完成`:''].filter(Boolean).join('・'))};
-    if(c.kids.length)c.kids.forEach(one);else if(c.owner||c.step||c.proof)one(c);
+    const row=(m,col,name,text,who,sub,to=u)=>{const l=el('li'),i=el('span','m',m),d=el('div');i.style.color=col;i.setAttribute('role','img');i.setAttribute('aria-label',name);
+      d.append(text);if(who)d.append(el('small','',who==='you'?'你':nameOf(who)));if(sub)d.append(el('p','',sub));l.append(i,d);to.append(l)};
+    const fin=el('ul'), one=(k,to)=>{const odd=k.state==='done'&&!k.checked, m=odd?['?','#b4540a','待核對']:MARK[k.state];
+      row(m[0],m[1],m[2],k.title,k.owner,k.state==='done'?(odd?'待核對，沒看到負責的人回報。':'')+(k.proof||''):[k.state==='hold'?'暫停中':'',k.step,k.waits.length?`等「${k.waits.join('」「')}」完成`:''].filter(Boolean).join('・'),to)};
+    const live=c.state!=='done'&&c.state!=='drop';
+    if(c.kids.length)c.kids.forEach(k=>one(k,live&&k.state==='done'&&k.checked?fin:u));else if(c.owner||c.step||c.proof)one(c);
     const ids=[c.id,...c.kids.map(k=>k.id)];wait.filter(s=>ids.includes(s.card)).forEach(s=>row('✋','#c92a5f','等你同意','等你同意：'+s.what));
-    x.append(h);if(c.check)x.append(checkBox(c,opened.includes(c.id)));if(c.note)x.append(el('p','note',c.note));if(u.children.length)x.append(u);return x}):[el('p','empty','還沒有任務卡。')]))});
+    x.append(h);if(c.check)x.append(checkBox(c,opened.includes(c.id)));if(c.note)x.append(el('p','note',c.note));if(u.children.length)x.append(u);if(fin.children.length)x.append(fold(c.id+'/做完',`做完的 ${fin.children.length} 件`,[fin]));return x});
+    // 只給使用者的單張待辦已經在「等你處理」，這裡不再列
+    const own=c=>!c.kids.length&&(b.mine||[]).some(m=>m.id===c.id);
+    const shut=c=>c.state==='done'||c.state==='drop', now=all.filter((_,i)=>!shut(b.cards[i])&&!own(b.cards[i])), past=all.filter((_,i)=>shut(b.cards[i]));
+    $('cards').replaceChildren(...(now.length?now:[el('p','empty','沒有進行中的任務卡。')]),...(past.length?[fold('結案',`最近結案或取消的 ${past.length} 張`,past)]:[]))});
 }
 function pick(k,keep){
   const d=$('dialog'), a=data.agents.map(eff).find(a=>a.key===k);
