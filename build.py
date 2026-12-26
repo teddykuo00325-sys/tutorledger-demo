@@ -507,7 +507,7 @@ for code in ("en", "ja"):
                     url=lang_url(code, ""), featureList=t["features"])
     if code == "en":  # iPhone 版 1.1.0 起有英文、美國可以下載;Android 只在台灣
         stores = [STORE_BY_LANG["en"], GOOGLE_PLAY]
-        home_app.update(inLanguage=["en", "ja", "zh-Hant-TW"], countriesSupported="US, JP, TW", downloadUrl=stores, installUrl=stores,
+        home_app.update(inLanguage=["en", "ja", "zh-Hant-TW"], countriesSupported="US, JP, HK, SG, MY, TW", downloadUrl=stores, installUrl=stores,
                         offers={"@type": "Offer", "price": "0", "priceCurrency": "USD"},
                         screenshot=[x.replace("/img/", "/img/en/") for x in home_app["screenshot"]])
     else:  # iPhone 版 1.2.0 起有日文、日本可以下載
