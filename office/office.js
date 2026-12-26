@@ -437,10 +437,22 @@ function renderCost(){
   });
 }
 const MARK={done:['✓','#3d7a1f','完成'],doing:['▶','#0f7a70','進行中'],hold:['‖','#7a6200','暫停'],todo:['○','#6d6677','待辦'],drop:['–','#6d6677','取消']};
+const CHK={pass:['✓','#3d7a1f','過'],na:['–','#6d6677','不適用'],fail:['✕','#c92a5f','沒過'],again:['↻','#b4540a','要重看'],todo:['○','#6d6677','還沒做']};
+function checkBox(c,open){
+  const k=c.check,d=el('details','check'),s=el('summary'),chips=el('div','chips'),u=el('ul');
+  const lack=k.rows.filter(r=>r.state!=='pass'&&r.state!=='na');
+  d.dataset.id=c.id;d.open=open;
+  s.append(el('b','',`驗收 ${k.build}`),el('span',lack.length?'lack':'good',lack.length?`還缺 ${lack.length} 項`:'六項都好了'));
+  k.rows.forEach(r=>{const m=CHK[r.state],p=el('span','',`${m[0]} ${r.name}`);p.style.color=m[1];p.setAttribute('aria-label',`${r.name}，${m[2]}`);chips.append(p);
+    const l=el('li'),i=el('span','m',m[0]),b=el('div');i.style.color=m[1];i.setAttribute('aria-hidden','true');
+    b.append(r.name,el('small','',r.at&&r.state!=='again'?`${m[2]}・${when(r.at)}`:m[2]),
+      el('p','',r.state==='again'?`${r.build} 看過，換成 ${k.build} 要再看一次。`:r.proof||`要看：${r.hint}。`));l.append(i,b);u.append(l)});
+  s.append(chips);d.append(s,u);return d;
+}
 function renderBoard(){
   const b=data.board; $('signBox').hidden=$('cardBox').hidden=!b; if(!b)return;
   const wait=b.signs.filter(s=>s.state==='wait'), old=b.signs.filter(s=>s.state!=='wait');
-  once('signs',[wait.map(s=>[s.id,s.what,ago(s.at)]),old.map(s=>[s.id,s.state])],()=>{
+  once('signs',[wait.map(s=>[s.id,s.what,s.lack,ago(s.at)]),old.map(s=>[s.id,s.state])],()=>{
     $('signN').textContent=wait.length?`${wait.length} 件等你同意`:'';
     const was=$('signs').querySelector('details'), out=wait.map(s=>{
       const c=el('div','sign'),top=el('div','top'),dl=el('dl'),bt=el('div','btns');
@@ -448,7 +460,7 @@ function renderBoard(){
       for(const [t,v] of[['影響',s.effect],['復原',s.undo]])dl.append(el('dt','',t),el('dd','',v));
       if(REMOTE)bt.append(el('span','no','同意要在 Mac 的總司令對話裡說。'));
       else for(const [w,k] of[['同意','btn main'],['不同意','btn']]){const x=el('button',k,`${w}，到總司令送出`);x.onclick=()=>replySign(s,w,x);bt.append(x)}
-      c.append(top,el('h3','',s.what),dl,bt);return c});
+      c.append(top,el('h3','',s.what),dl);if(s.lack&&s.lack.length)c.append(el('p','lack',`這一版驗收還缺：${s.lack.join('、')}`));c.append(bt);return c});
     if(!wait.length)out.push(el('p','empty','沒有要你同意的事。'));
     if(old.length){
       const d=el('details','signed'),u=el('ul','rows');d.open=!!(was&&was.open);d.append(el('summary','',`最近簽過的 ${old.length} 件`));
@@ -457,7 +469,7 @@ function renderBoard(){
     $('signs').replaceChildren(...out);
   });
   const fresh=c=>ago(Math.max(c.touched,...c.kids.map(k=>k.touched)));
-  once('cards',[b.cards,wait.map(s=>s.id),b.cards.map(fresh)],()=>$('cards').replaceChildren(...(b.cards.length?b.cards.map(c=>{
+  once('cards',[b.cards,wait.map(s=>s.id),b.cards.map(fresh)],()=>{const opened=[...$('cards').querySelectorAll('.check[open]')].map(d=>d.dataset.id);$('cards').replaceChildren(...(b.cards.length?b.cards.map(c=>{
     const x=el('div','card'),h=el('div','head'),u=el('ul'),done=c.kids.filter(k=>k.state==='done').length;
     const st=c.state==='todo'&&c.kids.some(k=>k.state!=='todo')?'進行中':MARK[c.state][2];
     h.append(el('b','',c.title),el('span','',c.kids.length?`${st}，${c.kids.length} 件完成 ${done} 件`:st),el('time','',fresh(c)));
@@ -467,7 +479,7 @@ function renderBoard(){
       row(m[0],m[1],m[2],k.title,k.owner,k.state==='done'?(odd?'待核對，沒看到負責的人回報。':'')+(k.proof||''):[k.state==='hold'?'暫停中':'',k.step,k.waits.length?`等「${k.waits.join('」「')}」完成`:''].filter(Boolean).join('・'))};
     if(c.kids.length)c.kids.forEach(one);else if(c.owner||c.step||c.proof)one(c);
     const ids=[c.id,...c.kids.map(k=>k.id)];wait.filter(s=>ids.includes(s.card)).forEach(s=>row('✋','#c92a5f','等你同意','等你同意：'+s.what));
-    x.append(h);if(c.note)x.append(el('p','note',c.note));if(u.children.length)x.append(u);return x}):[el('p','empty','還沒有任務卡。')])));
+    x.append(h);if(c.check)x.append(checkBox(c,opened.includes(c.id)));if(c.note)x.append(el('p','note',c.note));if(u.children.length)x.append(u);return x}):[el('p','empty','還沒有任務卡。')]))});
 }
 function pick(k,keep){
   const d=$('dialog'), a=data.agents.map(eff).find(a=>a.key===k);

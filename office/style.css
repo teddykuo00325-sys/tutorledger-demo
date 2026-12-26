@@ -106,6 +106,14 @@ section h2 span{color:var(--mute);font-weight:400;font-size:13px}
 .card li p{margin:0;color:#4d485a;font-size:13px;overflow-wrap:anywhere}
 .card li small{color:var(--mute);font-size:12px;margin-left:6px}
 .card .note{margin:0;padding:6px 10px 0;color:#4d485a;font-size:13px}
+.check{border-bottom:1px solid var(--line);font-size:13px}
+.check summary{cursor:pointer;padding:7px 10px}
+.check summary b{margin-right:6px}
+.check .lack{color:#b4540a}.check .good{color:#3d7a1f}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.chips span{border:1px solid currentColor;padding:0 6px;font-size:12px;line-height:1.7;white-space:nowrap}
+.check ul{border-top:1px dashed var(--line)}
+.sign .lack{margin:0 0 9px;font-size:13px;color:#b4540a;font-weight:700}
 .cost{background:var(--card);border:2px solid var(--line);padding:10px 12px;font-size:13px}
 .cost .sums{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 10px}
 .cost .sums button{border:0;border-bottom:3px solid transparent;background:none;padding:2px 0;text-align:left;cursor:pointer;color:var(--mute);font-size:12px}
