@@ -110,7 +110,7 @@ const SLOT={
   decision:[[212,96,'right'],[300,96,'left'],[238,122,'up'],[272,122,'up'],[206,122,'right'],[306,122,'left']],
   help:[[150,104,'up'],[174,104,'up'],[162,124,'up'],[138,124,'up'],[186,124,'up']],
   talk:[[38,78,'down'],[82,78,'down'],[14,98,'right'],[108,98,'left'],[38,124,'up'],[82,124,'up'],[60,78,'down'],[60,124,'up']],
-  wait:[[334,92,'up'],[364,92,'up'],[349,120,'up'],[326,122,'up'],[374,122,'up']],
+  wait:[[327,92,'up'],[366,92,'up'],[347,131,'up'],[374,131,'up'],[318,131,'up']],
   rest:[[307,176,'down'],[327,176,'down'],[347,176,'down'],[298,232,'right'],[346,236,'left'],[368,212,'up'],[322,254,'up'],[300,258,'right']],
 };
 const BLOCK=[[24,84,72,26],[222,84,68,18],[142,72,40,18],[322,58,62,14],[296,160,60,16],[308,216,28,14],[360,164,24,28]]
@@ -268,6 +268,10 @@ function draw(t){
   const bySeat={}; for(const ac of actors.values()){const i=seatOf(ac.a.key);bySeat[i]=ac;list.push({y:ac.atDesk?ac.y+1:ac.y+(ac.zone==='rest'&&ac.slot<3&&!ac.walk?.5:0),f:()=>person(ac,t)})}
   DESKS.forEach((d,i)=>list.push({y:d.y+15,f:()=>desk(d,i,t,bySeat[i])}));
   list.push({y:boss.y,f:()=>person(boss,t)});
+  if(data&&data.goals){   // 牆上的獎盃：iPhone 現在第幾名
+    const r=data.goals.rank.find(r=>r.name==='iPhone'), n=r&&r.pos?String(r.pos):'–', c=r&&r.pos===1?'#f2b632':'#c9a24a';
+    box(105,8,24,32,'#fdf3d8');R(112,11,10,8,c);R(109,12,3,4,c);R(122,12,3,4,c);R(110,13,2,2,'#fdf3d8');R(122,13,2,2,'#fdf3d8');R(114,19,6,2,c);R(116,21,2,3,c);R(112,24,10,2,'#6f3d20');R(114,12,2,5,'#ffe9a8');
+    g.font='bold 10px monospace';g.fillStyle='#2b2433';g.textAlign='center';g.fillText(n,117,37);g.textAlign='left'}
   if(data&&data.board){
     // 白板：一列是一張大卡，一格是一件小任務
     R(136,10,52,28,'#fdfdf8'); const CC={done:'#5a9a3a',doing:'#0f9a8c',hold:'#f2b632',todo:'#c9ccd6'};
@@ -326,13 +330,21 @@ function overlay(){
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 function ago(t){const s=Math.max(0,data.now-t);return s<60?'剛剛':s<3600?(s/60|0)+' 分鐘前':s<86400?(s/3600|0)+' 小時前':(s/86400|0)+' 天前'}
 const nameOf=k=>{const a=data.agents.find(a=>a.key===k);return a?a.name:k};
+const opened={};   // 剛按過「打開這個對話」的人：按鈕上暫時顯示結果
+async function openTalk(key,say){   // 內建瀏覽器打不開 claude:// 連結，請辦公室程式幫忙打開
+  say('打開中…');let ok=false;
+  try{ok=(await fetch('/api/open?key='+encodeURIComponent(key),{method:'POST',headers:{'X-Office':'1'}})).ok}catch(e){}
+  say(ok?'已在 Claude 打開':'打不開，請從 Claude 左邊的清單點');setTimeout(()=>say(''),4000);return ok;
+}
 function buttons(a){
   const b=el('div','btns');
   if(window.OfficeRemote){
     if(/按「允許」/.test(a.headline||''))b.append(el('span','hint','要回 Mac 按'));
     else if(a.needId){const l=el('button','btn main','在這裡回覆');l.onclick=()=>{picked=null;$('dialog').hidden=true;
       orderBox.value=`回覆${a.name}的問題「${(a.items||[])[0]||a.headline}」：\n`;orderBox.oninput();orderBox.focus();orderBox.scrollIntoView({block:'center'})};b.append(l)}}
-  else if(a.link){const l=el('a','btn main','打開這個對話');l.href=a.link;b.append(l)}
+  else if(a.link){const l=el('button','btn main',opened[a.key]||'打開這個對話');l.disabled=!!opened[a.key];
+    l.onclick=()=>openTalk(a.key,t=>{if(t)opened[a.key]=t;else delete opened[a.key];l.disabled=!!t;l.textContent=t||'打開這個對話';if(!t)render()});
+    b.append(l)}
   if(a.needId){const d=el('button','btn','標示已處理');d.onclick=()=>{doneKeys.add(a.needId);localStorage.setItem('officeDone',JSON.stringify([...doneKeys].slice(-200)));picked=null;$('dialog').hidden=true;render()};b.append(d)}
   return b;
 }
@@ -360,7 +372,7 @@ $('orderGo').onclick=async e=>{
   let ok=true; try{await navigator.clipboard.writeText(v)}catch(_){orderBox.select();ok=document.execCommand('copy')}
   if(!ok){h.textContent='這個瀏覽器不讓網頁複製，請自己選取文字複製。';orderBox.select();return}
   h.className='hint ok'; h.textContent='已複製。到總司令的對話按 ⌘V 貼上，再送出。';
-  location.href=c.link;
+  if(!await openTalk('chief',()=>{}))h.textContent='已複製，但總司令的對話打不開。請從 Claude 左邊的清單點它，按 ⌘V 貼上，再送出。';
 };
 const REMOTE=window.OfficeRemote||null;   // 手機版才有
 if(REMOTE){$('orderGo').textContent='送出';$('orders').hidden=false}
@@ -382,7 +394,8 @@ function render(){
   const todo=data.board&&data.board.mine||[];
   const mine=waiting(), n=need.filter(a=>!(mine&&a.key==='chief')).length+mine;
   document.title=(n?`(${n}) `:'')+'課約辦公室';
-  renderRelease(); renderBoard(); renderHand(); renderCost();
+  $('goalBox').style.setProperty('--o',n?3:0);   // 手機上：有人等你回覆時，目標往後排
+  renderGoals(); renderBots(); renderRelease(); renderBoard(); renderHand(); renderCost();
   const count={};list.forEach(a=>count[a.status]=(count[a.status]||0)+1);
   once('chips',count,()=>$('chips').replaceChildren(...Object.entries(ST).map(([k,s])=>{const c=el('span','chip'+(count[k]?'':' zero'));c.style.setProperty('--c',s.c);c.append(el('i'),s.t,el('b','',count[k]||0));return c})));
   once('asks',[need.map(a=>[a.key,a.needId,a.items,a.status,ago(a.since)]),todo,mine],()=>{
@@ -401,10 +414,15 @@ function render(){
     ...data.orders.map(o=>{const l=el('li'),top=el('div','top'),j=o.done?['處理完','#3d7a1f']:o.taken?['總司令收到了','#0f7a70']:['等總司令收','#6d6677'];
       const s=el('span','badge',j[0]);s.style.background=j[1];top.append(s,el('time','',ago(o.at)));l.append(top,el('p','',o.body));
       o.replies.forEach(r=>l.append(el('p','re',r.text)));return l})));
-  once('jobs',data.jobs.map(j=>[j.at,j.state,j.reply,j.more,ago(j.at)]),()=>$('jobs').replaceChildren(...(data.jobs.length?data.jobs.map(j=>{
+  once('jobs',data.jobs.map(j=>[j.at,j.state,j.reply,j.more,ago(j.at)]),()=>{const was=$('jobs').querySelector('details'),row=j=>{
     const l=el('li','job'),top=el('div','top'),s=el('span','badge',JOB[j.state][0]);s.style.background=JOB[j.state][1];
     top.append(s,el('b','',nameOf(j.to)),j.more?el('span','re',`前面還有 ${j.more} 則`):'',el('time','',ago(j.at)));l.append(top,el('p','',j.title));
-    if(j.reply)l.append(el('p','re','回報：'+j.reply.replace(/^回報\s*[：:]\s*/,'')));return l}):[el('li','job','還沒有派工。')])));
+    if(j.reply)l.append(el('p','re','回報：'+j.reply.replace(/^\s*回報\s*[：:]\s*/,'')));return l};
+    // 回報超過 6 小時的收起來，先看還在做的
+    const old=data.jobs.filter(j=>j.state==='done'&&data.now-(j.doneAt||j.at)>21600), now=data.jobs.filter(j=>!old.includes(j)).sort((a,b)=>(a.state==='done')-(b.state==='done')||b.at-a.at);
+    const out=now.length?now.map(row):[el('li','job',old.length?'派出去的都回報了。':'還沒有派工。')];
+    if(old.length){const l=el('li'),d=el('details','more'),u=el('ul','rows');d.open=!!(was&&was.open);u.append(...old.map(row));d.append(el('summary','',`較早回報的 ${old.length} 件`),u);l.append(d);out.push(l)}
+    $('jobs').replaceChildren(...out)});
   const rank=Object.keys(ST), rows=[...list].sort((a,b)=>rank.indexOf(a.status)-rank.indexOf(b.status)||b.since-a.since);
   once('rows',rows.map(a=>[a.key,a.status,a.headline,a.tool,ago(a.since)]),()=>$('rows').replaceChildren(...rows.map(a=>{
     const r=el('li','row');r.style.setProperty('--c',ST[a.status].c);
@@ -414,7 +432,7 @@ function render(){
     r.append(c,top,el('p','',a.status==='work'&&a.tool&&a.headline!==a.tool?`${a.headline}（${a.tool}）`:a.headline||(a.scheduled?'排程時間到才會上工。':'還沒有紀錄。')));return r})));
   once('talks',data.talks.map(t=>[t.at,ago(t.at)]),()=>$('talks').replaceChildren(...(data.talks.length?data.talks.map(t=>{
     const l=el('li'),top=el('div','top');top.append(el('b','',`${nameOf(t.frm)} → ${nameOf(t.to)}`),el('time','',ago(t.at)));top.lastChild.style.cssText='margin-left:auto;color:var(--mute);font-size:12px';
-    l.append(top,el('p','',t.text));return l}):[el('li','','最近沒有人傳訊息。')])));
+    l.append(top,el('p','',t.text||'（只有檔案或代碼，沒有文字）'));return l}):[el('li','','最近沒有人傳訊息。')])));
   if(picked)pick(picked,true);
 }
 const waiting=()=>data&&data.board?data.board.signs.filter(s=>s.state==='wait').length:0;
@@ -423,12 +441,13 @@ async function replySign(s,word,btn){
   const text=`${s.id} ${word}：${s.what}`; let ok=true;
   try{await navigator.clipboard.writeText(text)}catch(_){ok=false}
   btn.textContent=ok?'已複製，按 ⌘V 貼上送出':`複製不了，請輸入「${s.id} ${word}」`;
-  const c=data.agents.find(a=>a.key==='chief'); if(c&&c.link)location.href=c.link;
+  openTalk('chief',()=>{});
 }
 function renderHand(){
   const h=data.handoff; $('handBox').hidden=!h; if(!h)return;
-  once('hand',[h,ago(h.at)],()=>{$('handAt').textContent=`${when(h.at)}・${ago(h.at)}`;
-    $('hand').replaceChildren(...[['先做','接手後先做'],['沒做完','還沒做完'],['決定','你決定的事'],['注意','要注意'],['做完','這一班做完的']].filter(([k])=>(h[k]||[]).length)
+  const moved=(data.board?data.board.cards:[]).flatMap(c=>c.kids.length?c.kids:[c]).filter(k=>k.touched>h.at+60).length;
+  once('hand',[h,ago(h.at),moved],()=>{$('handAt').textContent=`${when(h.at)}・${ago(h.at)}`;
+    $('hand').replaceChildren(...(moved?[el('p','foot',`寫完之後又有 ${moved} 件任務更新過，跟任務卡不一樣的，以任務卡為準。`)]:[]),...[['先做','接手後先做'],['沒做完','還沒做完'],['決定','你決定的事'],['注意','要注意'],['做完','這一班做完的']].filter(([k])=>(h[k]||[]).length)
       .flatMap(([k,t])=>{const u=el('ul');u.append(...h[k].map(x=>el('li','',x)));return [el('h3','',t),u]}))});
 }
 const usd=n=>'US$'+(n<9.995?n.toFixed(2):Math.round(n).toLocaleString('en-US'));
@@ -451,6 +470,31 @@ function renderCost(){
       el('p','foot',`這是換算金額，你付的是 Claude 方案的月費，不會照這個數字收錢。定價查於 ${mday(u.priced)}。`+(u.unknown.length?`有些模型查不到定價，沒算進去：${u.unknown.join('、')}`:'')));
   });
 }
+const GOAL={rank:'第一名',paid:'有人付費'};
+function renderGoals(){
+  const o=data.goals; $('goalBox').hidden=!o; if(!o)return;
+  const cards=k=>(data.board?data.board.cards:[]).filter(c=>c.goal===k&&c.state!=='done'&&c.state!=='drop').map(c=>c.title);
+  const late=x=>x&&data.now-x.at>7*86400;
+  once('goals',[o,cards('rank'),cards('paid'),late(o.paid),late(o.teachers)],()=>{
+    $('goalAt').textContent=o.at?`名次每天自動查，${when(o.at)}`:'';
+    const box=(t,big,to,lines,work)=>{const d=el('div','goal'),n=el('div','now');n.append(el('b','',big),el('span','',to));d.append(el('h3','',t),n,...lines);
+      d.append(el('p','',work.length?`正在為它做：${work.join('、')}`:'還沒有任務卡是為了這個目標。'));return d};
+    const [ip,an]=['iPhone','Android'].map(n=>o.rank.find(r=>r.name===n)), pos=r=>r.pos?`第 ${r.pos} 名`:`前 ${r.of} 名沒有`;
+    const a=[]; if(ip){const s=[];if(ip.first)s.push(`${mday(ip.first[0])} 是${ip.first[1]?`第 ${ip.first[1]} 名`:'榜外'}`);if(ip.pos!==1&&ip.top)s.push(`現在第 1 是「${ip.top}」`);if(s.length)a.push(el('p','',s.join('，')))}
+    if(an)a.push(el('p','',`Android：${pos(an)}`));
+    const b=[]; if(o.paid)b.push(el('p',late(o.paid)?'late':'',o.paid.how+(late(o.paid)?'。超過一週沒更新了。':'')));
+    if(o.teachers){const t=o.teachers,m=el('div','meter'),i=el('i');i.style.width=Math.min(100,t.n/(t.of||10)*100)+'%';m.append(i);
+      b.push(el('p',late(t)?'late':'',`先有 ${t.of||10} 位真的在用的老師：${t.n} 位${t.by?`，${mday(t.by)} 前`:''}`),m)}
+    $('goals').replaceChildren(box('台灣家教學生管理 App 第一名',ip?pos(ip):'還沒查',`目標第 1 名，看 iPhone 搜「${o.word}」`,a,cards('rank')),
+      box('真的有外部用戶付費訂閱',o.paid?`${o.paid.n} 人`:'還沒記','目標先有第 1 人',b,cards('paid')))});
+}
+function renderBots(){
+  const o=data.bots; $('botBox').hidden=!o; if(!o)return;
+  once('bots',[o,o.bots.map(b=>ago(b.at)),o.news.map(n=>ago(n.at))],()=>{
+    const li=(b,t,p,late)=>{const l=el('li'),top=el('div','top');top.append(el('b','',b),el('time','',t));top.lastChild.style.cssText='margin-left:auto;color:var(--mute);font-size:12px';l.append(top,...p.map(x=>el('p','',x)));if(late)l.lastChild.style.color='#b4540a';return l};
+    $('bots').replaceChildren(...o.bots.map(b=>li(b.name,b.at?ago(b.at):'還沒查',[b.does,b.late?'很久沒查到新的，要看一下。':b.said],b.late)));
+    $('botNews').replaceChildren(...(o.news.length?o.news.map(n=>li(n.bot,ago(n.at),[n.text])):[el('li','','還沒有變化。')]))});
+}
 const MARK={done:['✓','#3d7a1f','完成'],doing:['▶','#0f7a70','進行中'],hold:['‖','#7a6200','暫停'],todo:['○','#6d6677','待辦'],drop:['–','#6d6677','取消']};
 const CHK={pass:['✓','#3d7a1f','過'],na:['–','#6d6677','不適用'],fail:['✕','#c92a5f','沒過'],again:['↻','#b4540a','要重看'],todo:['○','#6d6677','還沒做']};
 function checkBox(c,open){
@@ -468,6 +512,7 @@ function renderRelease(){
   const r=data.board&&data.board.release; $('relBox').hidden=!r; if(!r)return;
   once('rel',r,()=>$('rel').replaceChildren(...r.map(p=>{
     const d=el('div'),on=el('dd','on');on.append('線上　',el('b','',p.live||'還沒有標記'));d.append(el('dt','',p.name),on);
+    if(p.store)d.append(el('dd','late',`商店上已經是 ${p.store}，還沒登記和加標記`));
     p.next.forEach((n,i)=>{const x=el('dd');x.append(i?'再來　':'下一版　',el('b','',n.build),el('span','',`　${n.step}`));d.append(x)});return d})));
 }
 function renderBoard(){
@@ -494,7 +539,7 @@ function renderBoard(){
     const all=b.cards.map(c=>{
     const x=el('div','card'),h=el('div','head'),u=el('ul'),done=c.kids.filter(k=>k.state==='done').length;
     const st=c.state==='todo'&&c.kids.some(k=>k.state!=='todo')?'進行中':MARK[c.state][2];
-    h.append(el('b','',c.title),el('span','',c.kids.length?`${st}，${c.kids.length} 件完成 ${done} 件`:st),el('time','',fresh(c)));
+    h.append(el('b','',c.title),...(c.goal?[el('span','for',GOAL[c.goal])]:[]),el('span','',c.kids.length?`${st}，${c.kids.length} 件完成 ${done} 件`:st),el('time','',fresh(c)));
     const row=(m,col,name,text,who,sub,to=u)=>{const l=el('li'),i=el('span','m',m),d=el('div');i.style.color=col;i.setAttribute('role','img');i.setAttribute('aria-label',name);
       d.append(text);if(who)d.append(el('small','',who==='you'?'你':nameOf(who)));if(sub)d.append(el('p','',sub));l.append(i,d);to.append(l)};
     const fin=el('ul'), one=(k,to)=>{const odd=k.state==='done'&&!k.checked, m=odd?['?','#b4540a','待核對']:MARK[k.state];
@@ -532,7 +577,7 @@ function pick(k,keep){
 cv.onclick=e=>{
   const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/css,y=(e.clientY-r.top)/css;
   let hit=null;for(const ac of actors.values())if(Math.abs(x-ac.x)<11&&y>ac.top-14&&y<ac.y+12&&(!hit||ac.y>hit.y))hit=ac;
-  const go=!hit&&data&&data.board&&(x>222&&x<288&&y>74&&y<108?'signBox':x>134&&x<190&&y>8&&y<40?'cardBox':'');
+  const go=!hit&&data&&data.board&&(x>222&&x<288&&y>74&&y<108?'signBox':x>134&&x<190&&y>8&&y<40?'cardBox':data.goals&&x>104&&x<130&&y>8&&y<40?'goalBox':'');
   if(go)$(go).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
   if(hit)pick(hit.a.key);else{picked=null;$('dialog').hidden=true}
 };
