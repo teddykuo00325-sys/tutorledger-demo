@@ -29,7 +29,9 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:0 18px 32
 .say span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .say em{font-style:normal;font-weight:700;color:var(--c)}
 @media (max-width:760px){.say{max-width:120px;font-size:11px}.say span{-webkit-line-clamp:2}.tag,.zone{font-size:10px;padding:0 3px}.chip.zero{display:none}header{padding:12px 12px 8px}main{padding:0 12px 24px}}
-.tiny .zone,.tiny .tag:not(.need),.tiny .say{display:none}
+.tiny .say{display:none}
+.tiny .tag,.tiny .zone{font-size:10px;padding:0 2px;line-height:1.3}
+.tiny .tag{max-width:52px;overflow:hidden;text-overflow:ellipsis}
 .tiny #dialog{max-height:none;position:relative;inset:auto;border-width:3px 0 0}
 #dialog{position:absolute;left:10px;right:10px;bottom:10px;background:#fffaf0;border:3px solid var(--ink);box-shadow:inset 0 0 0 3px #e9d8b4;padding:12px 16px;line-height:1.55;font-size:14px;pointer-events:auto;max-height:62%;overflow:auto}
 #dialog[hidden]{display:none}
@@ -82,6 +84,43 @@ section h2 span{color:var(--mute);font-weight:400;font-size:13px}
 .job p{margin:0;color:#4d485a;overflow-wrap:anywhere}
 .job .re{color:var(--mute)}
 .btn:disabled{opacity:.45;cursor:default}
+.sign{background:var(--card);border:2px solid var(--pink);padding:10px 12px;margin-bottom:8px;font-size:14px}
+.sign .top{display:flex;gap:8px;align-items:baseline;font-size:13px}
+.sign time,.card time{margin-left:auto;color:var(--mute);font-size:12px;white-space:nowrap}
+.sign h3{font-size:15px;margin:5px 0 4px;overflow-wrap:anywhere}
+.sign dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:0 0 9px;font-size:13px}
+.sign .no{color:var(--mute);font-size:13px}
+.sign dt{color:var(--mute)}.sign dd{margin:0;overflow-wrap:anywhere}
+.signed{font-size:13px}
+.signed summary{cursor:pointer;color:var(--mute);padding:4px 0}
+.signed li{padding:7px 10px;border-bottom:1px solid var(--line)}
+.signed li:last-child{border:0}
+.signed p{margin:0;overflow-wrap:anywhere}.signed .q{color:#4d485a}
+.card{background:var(--card);border:2px solid var(--line);margin-bottom:8px;font-size:14px}
+.card .head{display:flex;gap:8px;align-items:baseline;padding:8px 10px;border-bottom:1px solid var(--line)}
+.card .head b{overflow-wrap:anywhere}
+.card .head span{color:var(--mute);font-size:13px;flex:none}
+.card ul{list-style:none;margin:0;padding:4px 0}
+.card li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:0 6px;padding:4px 10px}
+.card .m{font-weight:700;text-align:center}
+.card li p{margin:0;color:#4d485a;font-size:13px;overflow-wrap:anywhere}
+.card li small{color:var(--mute);font-size:12px;margin-left:6px}
+.card .note{margin:0;padding:6px 10px 0;color:#4d485a;font-size:13px}
+.cost{background:var(--card);border:2px solid var(--line);padding:10px 12px;font-size:13px}
+.cost .sums{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 10px}
+.cost .sums button{border:0;border-bottom:3px solid transparent;background:none;padding:2px 0;text-align:left;cursor:pointer;color:var(--mute);font-size:12px}
+.cost .sums b{display:block;font-size:20px;line-height:1.25;color:var(--ink)}
+.cost .sums [aria-pressed=true]{border-color:var(--teal)}
+.bars{display:flex;align-items:flex-end;gap:2px;height:64px;border-bottom:1px solid var(--line)}
+.bars span{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.bars i{display:block;width:100%;max-width:18px;background:var(--teal);border-radius:3px 3px 0 0}
+.bars span:hover i,.bars span:focus i{background:#0a544d}
+.axis{display:flex;justify-content:space-between;color:var(--mute);font-size:11px;margin:2px 0 10px}
+.who{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:3px 8px;align-items:center;margin:0}
+.who dt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who dd{margin:0}.who i{display:block;height:9px;min-width:1px;background:var(--teal);border-radius:0 3px 3px 0}
+.who .n{text-align:right;font-variant-numeric:tabular-nums}
+.cost .foot{margin:10px 0 0;color:var(--mute);font-size:12px}
 .talks li{padding:7px 10px;border-bottom:1px solid var(--line);font-size:13px}
 .talks li:last-child{border:0}
 .talks .top{display:flex;gap:6px;align-items:baseline}
@@ -94,6 +133,10 @@ textarea,input{font-size:16px!important}
 #login{max-width:380px;margin:12vh auto 0;padding:20px;background:var(--card);border:3px solid var(--ink)}
 #login h1{margin:0 0 4px}#login p{margin:0 0 14px;color:var(--mute);font-size:14px}
 #login label{display:block;margin:10px 0 2px;font-weight:700}
+#login .keep{display:flex;align-items:center;gap:10px;min-height:44px;margin:12px 0 0;font-weight:400}
+#login .keep input{width:22px;height:22px;accent-color:var(--teal)}
+#login p.hint{margin:12px 0 0;font-size:13px}
+footer p{margin:0 0 8px;color:var(--mute);font-size:13px}
 #login input{width:100%;padding:9px 10px;border:2px solid var(--ink);background:#fff;color:var(--ink)}
 #login button{margin-top:16px;width:100%;justify-content:center;text-align:center;font-weight:700;min-height:46px}
 #msg{max-width:380px;margin:12px auto;padding:9px 12px;border:2px solid var(--pink);color:var(--pink);background:#fff;font-weight:700}

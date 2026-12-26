@@ -7,8 +7,9 @@
 <title>課約辦公室</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="課約辦公室">
-<link rel="stylesheet" href="style.css?v=0a3948c5">
+<link rel="stylesheet" href="style.css?v=7f4c1331">
 </head><body>
 <form id="login" hidden>
 <h1>課約辦公室</h1><p>用看使用統計的那組帳號登入</p>
@@ -16,7 +17,10 @@
 <input id="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
 <label for="password">密碼</label>
 <input id="password" type="password" autocomplete="current-password" required>
+<label class="keep"><input id="keep" type="checkbox" checked> 記住這支手機</label>
 <button class="btn main" id="submit">登入</button>
+<p class="hint">不會存密碼。30 天沒打開才要重新登入。借別人的裝置時，請取消勾選。</p>
+<p class="hint" id="tip" hidden>每次都要重新登入嗎？用 Safari 打開這一頁，按「分享」再按「加入主畫面」，以後都從主畫面的圖示打開。</p>
 </form>
 <p id="msg" role="alert" hidden></p>
 <div id="app" hidden>
@@ -33,6 +37,7 @@
     <div id="dialog" role="dialog" aria-label="對話內容" hidden></div>
   </div></div>
   <aside>
+    <section class="first" id="signBox" hidden><h2>簽核匣 <span id="signN"></span></h2><div id="signs"></div></section>
     <section class="first"><h2><label for="order">交代總司令</label></h2>
       <div class="talkbox">
         <p class="last" id="chiefLast"></p>
@@ -42,13 +47,15 @@
         <ul class="orders" id="orders" hidden></ul>
       </div></section>
     <section class="first"><h2>等你處理 <span id="askN"></span></h2><div id="asks"></div></section>
+    <section class="first" id="cardBox" hidden><h2>任務卡 <span>總司令開卡和結案</span></h2><div id="cards"></div></section>
     <section><h2>總司令派的工作 <span>最近 3 天</span></h2><ul class="rows" id="jobs"></ul></section>
+    <section id="costBox" hidden><h2>用量 <span>換算成 API 牌價</span></h2><div class="cost" id="cost"></div></section>
     <section><h2>每個人在做什麼</h2><ul class="rows" id="rows"></ul></section>
     <section><h2>同事之間的訊息 <span>最近 12 則</span></h2><ul class="rows talks" id="talks"></ul></section>
   </aside>
 </main>
-<footer><button class="btn" id="logout" type="button">登出</button></footer>
+<footer><p id="places"></p><button class="btn" id="others" type="button" hidden>登出其他地方</button> <button class="btn" id="logout" type="button">登出</button></footer>
 </div>
 <noscript><p>這一頁需要開啟 JavaScript。</p></noscript>
-<script src="remote.js?v=0a3948c5"></script><script src="office.js?v=0a3948c5"></script>
+<script src="remote.js?v=7f4c1331"></script><script src="office.js?v=7f4c1331"></script>
 </body></html>

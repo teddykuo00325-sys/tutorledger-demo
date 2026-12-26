@@ -245,6 +245,7 @@ function person(ac,t){
   g.drawImage(sprite(a.key,dir,pose,blink,talk),Math.round(ac.x)-11,Math.round(ac.y)-28-up+br);
   ac.top=Math.round(ac.y)-26-up;
 }
+const SHORT={android:'Android',builder:'裝潢'};   // 手機上名牌放不下的用短名
 let scale=2,css=2;
 function fit(){
   const dpr=window.devicePixelRatio||1,w=$('stageWrap').clientWidth-8;
@@ -267,6 +268,14 @@ function draw(t){
   const bySeat={}; for(const ac of actors.values()){const i=seatOf(ac.a.key);bySeat[i]=ac;list.push({y:ac.atDesk?ac.y+1:ac.y+(ac.zone==='rest'&&ac.slot<3&&!ac.walk?.5:0),f:()=>person(ac,t)})}
   DESKS.forEach((d,i)=>list.push({y:d.y+15,f:()=>desk(d,i,t,bySeat[i])}));
   list.push({y:boss.y,f:()=>person(boss,t)});
+  if(data&&data.board){
+    // 白板：一列是一張大卡，一格是一件小任務
+    R(136,10,52,28,'#fdfdf8'); const CC={done:'#5a9a3a',doing:'#0f9a8c',hold:'#f2b632',todo:'#c9ccd6'};
+    data.board.cards.filter(c=>c.state!=='done'&&c.state!=='drop').slice(0,4).forEach((c,r)=>{R(138,12+r*7,2,4,'#2b2433');
+      (c.kids.length?c.kids:[c]).slice(0,9).forEach((k,i)=>R(142+i*5,12+r*7,4,4,k.state==='doing'&&!reduce&&(t/600|0)%2?'#7ed8cc':CC[k.state]))});
+    // 公文匣：等你同意的疊在你桌上
+    const n=Math.min(5,waiting()); if(n)list.push({y:104.5,f:()=>{box(241,81,18,5,'#6f3d20');for(let i=0;i<n;i++){R(243,79-i*2,14,2,i%2?'#fdfdf8':'#ffe3ea');R(243,80-i*2,14,1,'#d9a0b0')}R(248,78-(n-1)*2,5,1,'#c92a5f')}});
+  }
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.f());
   for(const ac of actors.values())if(!ac.walk)icon(Math.round(ac.x),ac.top,ac.a.status,t+ac.a.key.length*200);
   drawMail();
@@ -357,12 +366,15 @@ function render(){
     let ac=actors.get(a.key);
     if(!ac){ac={a,path:[],x:null,y:null,dir:'down',tag:el('div','tag'),say:el('div','say')};$('layer').append(ac.tag,ac.say);actors.set(a.key,ac)}
     ac.a=a; ac.text=bubble(a);
-    ac.tag.textContent=a.name; ac.tag.classList.toggle('need',a.status==='decision'||a.status==='help');
+    ac.tag.textContent=$('stage').classList.contains('tiny')?SHORT[a.key]||a.name:a.name; ac.tag.classList.toggle('need',a.status==='decision'||a.status==='help');
     if(ac.text){ac.say.style.setProperty('--c',ST[a.status].c);const s=el('span');s.append(el('em','',(a.status==='talk'&&a.partner?`對${nameOf(a.partner)}說`:ST[a.status].t)+'　'),ac.text);ac.say.replaceChildren(s)}
   }
   place();
   const need=list.filter(a=>a.status==='decision'||a.status==='help').sort((a,b)=>(a.status>b.status)-(a.status<b.status)||a.since-b.since);
-  document.title=(need.length?`(${need.length}) `:'')+'課約辦公室';
+  // 總司令問的通常就是簽核匣那幾件，不重複算
+  const mine=waiting(), n=need.filter(a=>!(mine&&a.key==='chief')).length+mine;
+  document.title=(n?`(${n}) `:'')+'課約辦公室';
+  renderBoard(); renderCost();
   const count={};list.forEach(a=>count[a.status]=(count[a.status]||0)+1);
   once('chips',count,()=>$('chips').replaceChildren(...Object.entries(ST).map(([k,s])=>{const c=el('span','chip'+(count[k]?'':' zero'));c.style.setProperty('--c',s.c);c.append(el('i'),s.t,el('b','',count[k]||0));return c})));
   once('asks',need.map(a=>[a.key,a.needId,a.items,a.status,ago(a.since)]),()=>{
@@ -396,6 +408,67 @@ function render(){
     l.append(top,el('p','',t.text));return l}):[el('li','','最近沒有人傳訊息。')])));
   if(picked)pick(picked,true);
 }
+const waiting=()=>data&&data.board?data.board.signs.filter(s=>s.state==='wait').length:0;
+const when=t=>new Date(t*1000).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+async function replySign(s,word,btn){
+  const text=`${s.id} ${word}：${s.what}`; let ok=true;
+  try{await navigator.clipboard.writeText(text)}catch(_){ok=false}
+  btn.textContent=ok?'已複製，按 ⌘V 貼上送出':`複製不了，請輸入「${s.id} ${word}」`;
+  const c=data.agents.find(a=>a.key==='chief'); if(c&&c.link)location.href=c.link;
+}
+const usd=n=>'US$'+(n<9.995?n.toFixed(2):Math.round(n).toLocaleString('en-US'));
+const mday=d=>{const [,m,x]=d.split('-');return `${+m}/${+x}`};
+let span=0;
+function renderCost(){
+  const u=data.usage; $('costBox').hidden=!u; if(!u)return;
+  if(!u.ready&&!u.sum[2]){once('cost','wait',()=>$('cost').replaceChildren(el('p','foot','第一次要讀完所有紀錄，約幾秒。')));return}
+  once('cost',[u,span],()=>{
+    const names=['今天','最近 7 天',`${u.first?mday(u.first)+' 起':'全部'}`];
+    const sums=el('div','sums'),bars=el('div','bars'),axis=el('div','axis'),who=el('dl','who');
+    names.forEach((n,i)=>{const b=el('button','',n);b.setAttribute('aria-pressed',i===span);b.prepend(el('b','',usd(u.sum[i])));b.onclick=()=>{span=i;renderCost()};sums.append(b)});
+    const top=Math.max(...u.days.map(d=>d[1]),.01), mid=el('span','',`14 天，最高一天 ${usd(top)}`);
+    u.days.forEach(([d,v])=>{const s=el('span'),i=el('i');s.title=`${mday(d)}　${usd(v)}`;s.tabIndex=0;s.setAttribute('role','img');s.setAttribute('aria-label',s.title);
+      i.style.height=v?Math.max(2,v/top*60)+'px':'0';s.onmouseenter=s.onfocus=()=>{mid.textContent=s.title};s.onmouseleave=s.onblur=()=>{mid.textContent=`14 天，最高一天 ${usd(top)}`};s.append(i);bars.append(s)});
+    axis.append(el('span','',mday(u.days[0][0])),mid,el('span','','今天'));
+    const rows=u.people.map(p=>[p[0]==='other'?'其他舊對話':nameOf(p[0]),p[1+span]]).filter(p=>p[1]>=.01).sort((a,b)=>b[1]-a[1]), most=rows.length?rows[0][1]:1;
+    rows.forEach(([n,v])=>{const i=el('i');i.style.width=v/most*100+'%';const d=el('dd');d.append(i);who.append(el('dt','',n),d,el('dd','n',usd(v)))});
+    $('cost').replaceChildren(sums,bars,axis,rows.length?who:el('p','empty','這段時間沒有用量。'),
+      el('p','foot',`這是換算金額，你付的是 Claude 方案的月費，不會照這個數字收錢。定價查於 ${mday(u.priced)}。`+(u.unknown.length?`有些模型查不到定價，沒算進去：${u.unknown.join('、')}`:'')));
+  });
+}
+const MARK={done:['✓','#3d7a1f','完成'],doing:['▶','#0f7a70','進行中'],hold:['‖','#7a6200','暫停'],todo:['○','#6d6677','待辦'],drop:['–','#6d6677','取消']};
+function renderBoard(){
+  const b=data.board; $('signBox').hidden=$('cardBox').hidden=!b; if(!b)return;
+  const wait=b.signs.filter(s=>s.state==='wait'), old=b.signs.filter(s=>s.state!=='wait');
+  once('signs',[wait.map(s=>[s.id,s.what,ago(s.at)]),old.map(s=>[s.id,s.state])],()=>{
+    $('signN').textContent=wait.length?`${wait.length} 件等你同意`:'';
+    const was=$('signs').querySelector('details'), out=wait.map(s=>{
+      const c=el('div','sign'),top=el('div','top'),dl=el('dl'),bt=el('div','btns');
+      top.append(el('b','',s.id),el('span','',s.cardTitle),el('time','',ago(s.at)));
+      for(const [t,v] of[['影響',s.effect],['復原',s.undo]])dl.append(el('dt','',t),el('dd','',v));
+      if(REMOTE)bt.append(el('span','no','同意要在 Mac 的總司令對話裡說。'));
+      else for(const [w,k] of[['同意','btn main'],['不同意','btn']]){const x=el('button',k,`${w}，到總司令送出`);x.onclick=()=>replySign(s,w,x);bt.append(x)}
+      c.append(top,el('h3','',s.what),dl,bt);return c});
+    if(!wait.length)out.push(el('p','empty','沒有要你同意的事。'));
+    if(old.length){
+      const d=el('details','signed'),u=el('ul','rows');d.open=!!(was&&was.open);d.append(el('summary','',`最近簽過的 ${old.length} 件`));
+      old.forEach(s=>{const l=el('li');l.append(el('p','',`${s.state==='yes'?'✓ 同意':'✕ 不同意'}　${s.id} ${s.what}`),el('p','q',`你說「${s.quote}」・${when(s.answeredAt)}`));u.append(l)});
+      d.append(u);out.push(d)}
+    $('signs').replaceChildren(...out);
+  });
+  const fresh=c=>ago(Math.max(c.touched,...c.kids.map(k=>k.touched)));
+  once('cards',[b.cards,wait.map(s=>s.id),b.cards.map(fresh)],()=>$('cards').replaceChildren(...(b.cards.length?b.cards.map(c=>{
+    const x=el('div','card'),h=el('div','head'),u=el('ul'),done=c.kids.filter(k=>k.state==='done').length;
+    const st=c.state==='todo'&&c.kids.some(k=>k.state!=='todo')?'進行中':MARK[c.state][2];
+    h.append(el('b','',c.title),el('span','',c.kids.length?`${st}，${c.kids.length} 件完成 ${done} 件`:st),el('time','',fresh(c)));
+    const row=(m,col,name,text,who,sub)=>{const l=el('li'),i=el('span','m',m),d=el('div');i.style.color=col;i.setAttribute('role','img');i.setAttribute('aria-label',name);
+      d.append(text);if(who)d.append(el('small','',who==='you'?'你':nameOf(who)));if(sub)d.append(el('p','',sub));l.append(i,d);u.append(l)};
+    const one=k=>{const odd=k.state==='done'&&!k.checked, m=odd?['?','#b4540a','待核對']:MARK[k.state];
+      row(m[0],m[1],m[2],k.title,k.owner,k.state==='done'?(odd?'待核對，沒看到負責的人回報。':'')+(k.proof||''):[k.state==='hold'?'暫停中':'',k.step,k.waits.length?`等「${k.waits.join('」「')}」完成`:''].filter(Boolean).join('・'))};
+    if(c.kids.length)c.kids.forEach(one);else if(c.owner||c.step||c.proof)one(c);
+    const ids=[c.id,...c.kids.map(k=>k.id)];wait.filter(s=>ids.includes(s.card)).forEach(s=>row('✋','#c92a5f','等你同意','等你同意：'+s.what));
+    x.append(h);if(c.note)x.append(el('p','note',c.note));if(u.children.length)x.append(u);return x}):[el('p','empty','還沒有任務卡。')])));
+}
 function pick(k,keep){
   const d=$('dialog'), a=data.agents.map(eff).find(a=>a.key===k);
   if(!a){picked=null;d.hidden=true;return}
@@ -412,12 +485,16 @@ function pick(k,keep){
   if(a.task)out.push(line('你上次交代',a.task));
   if(!a.busy&&a.final&&a.final!==a.headline)out.push(line('最後回報',a.final));
   if(a.alsoWait)out.push(line('同時在等',a.alsoWait));
+  const cost=data.usage&&data.usage.people.find(p=>p[0]===k); if(cost)out.push(line('用量',`今天 ${usd(cost[1])}，7 天 ${usd(cost[2])}`));
+  if(a.away)out.push(line('換帳號了','這個對話在另一個 Claude 帳號裡，這裡打不開。在目前帳號開一個同名的對話就會接手。'));
   const b=buttons(a);b.style.marginTop='8px';
   if(k==='chief'){const o=el('button','btn','交代工作');o.onclick=()=>{picked=null;d.hidden=true;orderBox.focus();orderBox.scrollIntoView({block:'center'})};b.append(o)}out.push(b);d.replaceChildren(...out);
 }
 cv.onclick=e=>{
   const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/css,y=(e.clientY-r.top)/css;
   let hit=null;for(const ac of actors.values())if(Math.abs(x-ac.x)<11&&y>ac.top-14&&y<ac.y+12&&(!hit||ac.y>hit.y))hit=ac;
+  const go=!hit&&data&&data.board&&(x>222&&x<288&&y>74&&y<108?'signBox':x>134&&x<190&&y>8&&y<40?'cardBox':'');
+  if(go)$(go).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
   if(hit)pick(hit.a.key);else{picked=null;$('dialog').hidden=true}
 };
 addEventListener('keydown',e=>{if(e.key==='Escape'){picked=null;$('dialog').hidden=true}});

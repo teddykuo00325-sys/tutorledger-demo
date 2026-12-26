@@ -17,9 +17,13 @@
   };
   class Fail extends Error { constructor(kind) { super(kind); this.kind = kind; } }
 
-  const load = () => { try { return JSON.parse(localStorage.getItem(STORE)); } catch (e) { return null; } };
-  const save = s => localStorage.setItem(STORE, JSON.stringify({
-    access: s.access_token, refresh: s.refresh_token, exp: Date.now() + (s.expires_in - 60) * 1000 }));
+  // 只存登入憑證，不存密碼。勾「記住」存在這支手機；沒勾就只留到這一頁關掉。
+  const load = () => { try { return JSON.parse(sessionStorage.getItem(STORE) || localStorage.getItem(STORE)); } catch (e) { return null; } };
+  const save = (s, keep = !sessionStorage.getItem(STORE)) => {
+    (keep ? sessionStorage : localStorage).removeItem(STORE);
+    (keep ? localStorage : sessionStorage).setItem(STORE, JSON.stringify({
+      access: s.access_token, refresh: s.refresh_token, exp: Date.now() + (s.expires_in - 60) * 1000 }));
+  };
 
   async function post(path, body, token) {
     const headers = { apikey: KEY, 'Content-Type': 'application/json' };
@@ -27,14 +31,17 @@
     try { return await fetch(URL_ + path, { method: 'POST', headers, body: JSON.stringify(body), cache: 'no-store' }); }
     catch (e) { throw new Fail('network'); }
   }
-  async function signIn(email, password) {
+  async function signIn(email, password, keep) {
     const r = await post('/auth/v1/token?grant_type=password', { email, password });
     if (r.status === 429) throw new Fail('busy');
     if (r.status >= 500) throw new Fail('server');
     if (!r.ok) throw new Fail('credentials');
-    save(await r.json());
+    save(await r.json(), keep);
   }
-  async function refresh(s) {
+  // 看畫面和送交代可能同時要換新憑證，只換一次
+  let renewing = null;
+  const refresh = s => renewing = renewing || renew(s).finally(() => { renewing = null; });
+  async function renew(s) {
     const r = await post('/auth/v1/token?grant_type=refresh_token', { refresh_token: s.refresh });
     if (r.status === 429 || r.status >= 500) throw new Fail('server');
     if (!r.ok) {
@@ -62,6 +69,9 @@
     const o = await rpc('office_read', { seen: stamp });                   // state 是 null 代表跟上次一樣
     if (o.state) { state = o.state; stamp = o.at; }
     if (!state || !state.agents) return null;   // Mac 還沒送過
+    const more = (o.places || 1) - 1;
+    $('places').textContent = more > 0 ? `你的帳號另外還有 ${more} 個地方登入著。` : '只有這裡登入著。';
+    $('others').hidden = more < 1;
     const age = o.now - o.beat;
     return Object.assign({}, state, { now: o.now, stale: age > 180 ? Math.floor(age / 60) : 0,
       orders: o.orders, deaf: !o.inbox || o.now - o.inbox > 180 });
@@ -69,7 +79,7 @@
 
   function message(kind) { $('msg').hidden = !kind; $('msg').textContent = kind ? TEXT[kind] || TEXT.server : ''; }
   function show(on) { $('login').hidden = on; $('app').hidden = !on; if (on) dispatchEvent(new Event('resize')); }
-  function out() { localStorage.removeItem(STORE); state = stamp = null; show(false); }
+  function out() { localStorage.removeItem(STORE); sessionStorage.removeItem(STORE); state = stamp = null; show(false); }
 
   window.OfficeRemote = {
     every: 4000,
@@ -88,7 +98,7 @@
   $('login').addEventListener('submit', async ev => {
     ev.preventDefault();
     $('submit').disabled = true; message(null);
-    try { await signIn($('email').value.trim(), $('password').value); $('password').value = ''; show(true); }
+    try { await signIn($('email').value.trim(), $('password').value, $('keep').checked); $('password').value = ''; show(true); }
     catch (e) { message(e.kind || 'server'); }
     $('submit').disabled = false;
   });
@@ -96,5 +106,20 @@
     const s = load(); out(); message(null);
     if (s) post('/auth/v1/logout?scope=local', {}, s.access).catch(() => {});
   });
+  // 手機掉了：從別台按這個，其他地方立刻看不到
+  let sure = 0;
+  $('others').addEventListener('click', async () => {
+    const b = $('others');
+    if (!sure) { b.textContent = '再按一次，登出其他地方'; sure = setTimeout(() => { sure = 0; b.textContent = '登出其他地方'; }, 5000); return; }
+    clearTimeout(sure); sure = 0; b.disabled = true; let ok = false;
+    try {
+      let s = load(); if (Date.now() >= s.exp) s = await refresh(s);
+      ok = (await post('/auth/v1/logout?scope=others', {}, s.access)).ok;
+    } catch (e) { /* 下面會說沒成功 */ }
+    b.disabled = false; b.textContent = ok ? '登出其他地方' : '沒有成功，請再試一次';
+    if (ok) { b.hidden = true; $('places').textContent = '其他地方都登出了。'; }
+  });
+  // iPhone 上從不同 App 點開網頁，登入是分開記的；從主畫面圖示開就固定是同一個
+  $('tip').hidden = !/iPhone|iPad/.test(navigator.userAgent) || navigator.standalone === true;
   show(!!load());
 })();
