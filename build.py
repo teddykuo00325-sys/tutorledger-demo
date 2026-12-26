@@ -101,7 +101,7 @@ def with_videos(text, up):
 # 產出 articles/<slug>.html、articles/index.html,並更新 sitemap.xml 與 llms.txt。
 
 ARTICLE_ORDER = ["tutor-student-management", "tutor-lesson-count", "tuition-receipt", "month-end-reconcile",
-                 "tutor-leave-rules", "tutor-fee-methods", "tutor-app-comparison", "piano-lesson-leave", "talent-class-refund",
+                 "tutor-leave-rules", "tutor-fee-methods", "first-time-tutor", "tutor-app-comparison", "piano-lesson-leave", "talent-class-refund",
                  "coach-contract-refund", "beauty-course-refund", "nail-booking-rules"]
 ARTICLE_GROUPS = ["堂數、收據、對帳", "家教", "音樂、才藝", "健身、瑜珈、游泳", "美容、美甲"]
 ACCENT = ('<div class="accent" aria-hidden="true"><span style="background:#9FDCD2"></span>'
