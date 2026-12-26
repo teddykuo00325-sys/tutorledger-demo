@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src https://bmlmzobzusrcfhazvtbh.supabase.co; base-uri 'none'; form-action 'none'">
+<title>課約辦公室</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="課約辦公室">
+<link rel="stylesheet" href="style.css?v=0a3948c5">
+</head><body>
+<form id="login" hidden>
+<h1>課約辦公室</h1><p>用看使用統計的那組帳號登入</p>
+<label for="email">Email</label>
+<input id="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+<label for="password">密碼</label>
+<input id="password" type="password" autocomplete="current-password" required>
+<button class="btn main" id="submit">登入</button>
+</form>
+<p id="msg" role="alert" hidden></p>
+<div id="app" hidden>
+<p id="wait">讀取中…</p>
+<header>
+  <h1>課約辦公室</h1>
+  <div class="chips" id="chips"></div>
+  <div id="live" role="status">連線中</div>
+</header>
+<main>
+  <div id="stageWrap"><div id="stage">
+    <canvas id="cv" role="img" aria-label="像素風辦公室，每個人物是一個對話。右側和下方清單有同樣的內容。"></canvas>
+    <div id="layer" aria-hidden="true"></div>
+    <div id="dialog" role="dialog" aria-label="對話內容" hidden></div>
+  </div></div>
+  <aside>
+    <section class="first"><h2><label for="order">交代總司令</label></h2>
+      <div class="talkbox">
+        <p class="last" id="chiefLast"></p>
+        <textarea id="order" placeholder="例：1.7.0 的英文、日文用詞檢查一遍，有錯請 App 開發改好"></textarea>
+        <div class="btns"><a class="btn main" id="orderGo" href="#">複製並打開總司令</a></div>
+        <p class="hint" id="orderHint" role="status">不用寫要給誰做，總司令會自己分派。</p>
+        <ul class="orders" id="orders" hidden></ul>
+      </div></section>
+    <section class="first"><h2>等你處理 <span id="askN"></span></h2><div id="asks"></div></section>
+    <section><h2>總司令派的工作 <span>最近 3 天</span></h2><ul class="rows" id="jobs"></ul></section>
+    <section><h2>每個人在做什麼</h2><ul class="rows" id="rows"></ul></section>
+    <section><h2>同事之間的訊息 <span>最近 12 則</span></h2><ul class="rows talks" id="talks"></ul></section>
+  </aside>
+</main>
+<footer><button class="btn" id="logout" type="button">登出</button></footer>
+</div>
+<noscript><p>這一頁需要開啟 JavaScript。</p></noscript>
+<script src="remote.js?v=0a3948c5"></script><script src="office.js?v=0a3948c5"></script>
+</body></html>
