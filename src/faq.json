@@ -45,7 +45,7 @@
   },
   {
     "q": "有 Android 版嗎？",
-    "a": "有。Android 版已在 Google Play 上架，功能和 iPhone 版相同；只有「AI 整理回報」要用支援 Apple Intelligence 的 iPhone，Android 版先用範本產生回報。"
+    "a": "有。Android 版已在 Google Play 上架，{{IF android-1.8.0}}主要功能和 iPhone 版相同。{{ELSE}}簽到扣堂、課後回報卡和對帳都有；收月費、每位學生自己的回報卡，目前只有 iPhone 版。{{END}}「AI 整理回報」要用支援 Apple Intelligence 的 iPhone，Android 版用範本產生回報。"
   },
   {
     "q": "有問題或建議要找誰？",

@@ -761,7 +761,7 @@ textarea.csv { margin-top: 4px; border-radius: 14px; border: 0; background: var(
   --paper-muted: #776d63;
   --paper-accent: #0f7a70;
   --paper-line: #ebe2d4;
-  --num: "Quicksand", "Noto Sans TC", sans-serif;
+  --num: ui-rounded, "Noto Sans TC", -apple-system, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-skin="studio"]:not([data-theme="light"]) {

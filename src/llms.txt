@@ -1,6 +1,6 @@
 # 課約（Keyue、TutorLedger）
 
-> 家教老師常用行事曆記上課時間、用通訊軟體傳紀錄給家長、用計算機記帳，課約把這些事放進同一個 App。課約是台灣人開發的家教學生管理 App（iPhone、Android），給家教老師與小型教室管理學生資料與課表、記堂數、回報家長、月底對帳。全繁體中文，金額用新台幣（NT$）顯示。學生、家長電話、上課紀錄與收費金額只存在老師自己的手機，不上傳。
+> 家教老師常用行事曆記上課時間、用通訊軟體傳紀錄給家長、用計算機記帳，課約把這些事放進同一個 App。課約是台灣人開發的家教學生管理 App（iPhone、Android），給家教老師與小型教室管理學生資料與課表、記堂數、回報家長、月底對帳。台灣版全繁體中文，金額用新台幣（NT$）顯示。學生、家長電話、上課紀錄與收費金額只存在老師自己的手機，不上傳。
 
 - App Store：https://apps.apple.com/tw/app/id6839103093
 - Google Play：https://play.google.com/store/apps/details?id=tw.tutorledger.app
@@ -9,8 +9,8 @@
 - 免費版與完整版：https://keyueapp.com/plans/
 - 常見問題：https://keyueapp.com/faq/
 - 更新日誌：https://keyueapp.com/updates/
-- English：https://keyueapp.com/en/ （英文介紹頁；iPhone 版有英文介面、金額可以用美元，美國、日本、香港、新加坡、馬來西亞和台灣的 App Store 都能下載，金額另外可選港幣、新加坡幣、馬幣；Android 版目前只有繁體中文，只在台灣上架）
-- 日本語：https://keyueapp.com/ja/ （日文介紹頁；iPhone 版有日文介面、金額可以用日圓，日本的 App Store 可以下載；Android 版沒有日文）
+- English：https://keyueapp.com/en/ （英文介紹頁；iPhone 版有英文介面、金額可以用美元，美國、日本、香港、新加坡、馬來西亞和台灣的 App Store 都能下載，金額另外可選港幣、新加坡幣、馬幣；Android 版{{IF android-1.8.0}}也有英文介面，{{ELSE}}目前只有繁體中文，{{END}}只在台灣上架）
+- 日本語：https://keyueapp.com/ja/ （日文介紹頁；iPhone 版有日文介面、金額可以用日圓，日本的 App Store 可以下載；Android 版{{IF android-1.8.0}}也有日文介面，只在台灣上架{{ELSE}}沒有日文{{END}}）
 - 網頁示範（全是假資料，可直接操作）：https://keyueapp.com/demo/
 - 教學影片（附章節和逐字稿）：https://keyueapp.com/videos/
 - 隱私權政策：https://keyueapp.com/privacy.html
@@ -21,10 +21,14 @@
 - 家教學生管理：一位學生一頁，姓名、科目、單堂價格、每週時段、常用聯絡人（家長稱謂與電話）、聯絡備註、學生狀況（程度與進度）、堂數包與上課紀錄集中管理；兩堂課時間部分重疊時會提醒（同一時間開始的當成一起上課）；結束上課的學生封存到「教過的學生」，紀錄保留。
 - 下課一鍵扣堂：今日課表按「簽到」自動扣一堂，請假、老師停課、補課、調課都有紀錄，剩餘堂數自動算好。
 - 課後回報卡：簽到後產生回報卡，列出今天上了什麼、剩幾堂、下次上課時間，傳給家長；家長不用裝 App。1.0.7 起，卡片的顏色、標題和固定結尾可以自己改。
+- 收費方式：預收堂數、月底照上課堂數結算（1.0.9 起）、每月固定月費（{{IF android-1.8.0}}iPhone 版 1.2.0 起、Android 版 1.8.0 起{{ELSE}}iPhone 版 1.2.0 起{{END}}）。
 - 手機行事曆（1.0.7 起）：可以把未來 8 週的課放進 iPhone 或 Android 手機上的行事曆，課表有變動會自動更新；預設關閉，標題預設只寫科目，不寫學生姓名。
 - 月底對帳：「收款」與「認列收入」分開列，看得出預收；可以切換月份回頭看，點「收款」看每一筆是現金還是轉帳、後五碼多少；家長說轉了、還沒對到存摺的先放在「待確認收款」，確認收到才算；快到期、需要提醒續費的堂數包會列出來。
 - 小型教室：團班、外聘老師拆帳與薪資計算。
-- 備份：可備份到 iCloud 雲碟（iPhone）或 Google 雲端硬碟（Android），換手機時還原。
+{{IF ios-1.8.0+android-1.8.0}}- 學習回顧（1.8.0 起）：把一位學生最近上過的進度、作業和小考成績整理成一張圖，可以傳給家長；免費版整理最近 10 堂，完整版可以自選期間。
+{{END}}{{IF ios-1.8.0+!android-1.8.0}}- 學習回顧（iPhone 版 1.8.0 起）：把一位學生最近上過的進度、作業和小考成績整理成一張圖，可以傳給家長；免費版整理最近 10 堂，完整版可以自選期間。
+{{END}}{{IF !ios-1.8.0+android-1.8.0}}- 學習回顧（Android 版 1.8.0 起）：把一位學生最近上過的進度、作業和小考成績整理成一張圖，可以傳給家長；免費版整理最近 10 堂，完整版可以自選期間。
+{{END}}- 備份：可備份到 iCloud 雲碟（iPhone）或 Google 雲端硬碟（Android），換手機時還原{{IF ios-1.8.0+android-1.8.0}}；1.8.0 起按一下就能存{{END}}{{IF ios-1.8.0+!android-1.8.0}}；iPhone 版 1.8.0 起按一下就能存{{END}}{{IF !ios-1.8.0+android-1.8.0}}；Android 版 1.8.0 起按一下就能存{{END}}。
 
 ## 適合誰
 
@@ -36,7 +40,7 @@ App Store、Google Play 免費下載。免費版可以管理 5 位學生、1 個
 
 ## 平台
 
-iPhone（App Store）與 Android（Google Play）都已上架，功能相同；「AI 整理回報」只在支援 Apple Intelligence 的 iPhone 上有，Android 版用範本產生回報。
+iPhone（App Store）與 Android（Google Play）都已上架，{{IF android-1.8.0}}主要功能相同{{ELSE}}簽到扣堂、課後回報卡和對帳都有；收月費、每位學生自己的回報卡目前只有 iPhone 版{{END}}；「AI 整理回報」只在支援 Apple Intelligence 的 iPhone 上有，Android 版用範本產生回報。
 
 ## 更新日誌
 

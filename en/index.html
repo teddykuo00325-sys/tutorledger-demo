@@ -168,7 +168,7 @@ h3 { font-size: 17px; line-height: 1.6; }
 .ga-ask { position: fixed; left: 16px; bottom: 16px; z-index: 30; width: 340px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: 0 4px 20px rgba(0, 0, 0, .12); font-size: 14px; line-height: 1.6; }
 .ga-ask[hidden] { display: none; }
 .ga-ask p { margin: 0; color: var(--slate); word-break: normal; }
-.ga-ask a { color: var(--primary); white-space: nowrap; }
+.ga-ask a { margin-left: 4px; color: var(--primary); white-space: nowrap; }
 .ga-ask div { display: flex; gap: 8px; margin-top: 10px; }
 .ga-ask button { flex: 1; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
 .ga-ask button:hover, .ga-ask button[aria-pressed="true"] { border-color: var(--primary); }
@@ -463,7 +463,7 @@ section.band { background: var(--band); }
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.0.9';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.8.0-a';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
@@ -480,7 +480,7 @@ section.band { background: var(--band); }
     <p class="sub">Keyue keeps your lesson times, your reports to parents and your tuition totals. Tap “Check in” after a lesson to count it and get a report you can send to the parent.</p>
     <div class="stores"><a class="badge" href="https://apps.apple.com/us/app/id6839103093?pt=129869390&amp;mt=8&amp;ct=web"><img src="../img/badge/app-store-en.svg" height="48" alt="Download on the App Store"></a><a class="badge" href="https://play.google.com/store/apps/details?id=tw.tutorledger.app&amp;referrer=utm_source%3Dweb"><img src="../img/badge/google-play-en.svg" height="48" alt="Get it on Google Play"></a><a class="store web" href="../demo/"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17zM3.500 12h17M12 3.500c2.500 2.300 3.700 5.100 3.700 8.500s-1.200 6.200-3.700 8.500c-2.500-2.300-3.700-5.100-3.700-8.500s1.200-6.200 3.700-8.500z"/></svg><span><small>In Chinese</small><b>Web demo</b></span></a></div>
     <p class="free">Free for up to 5 students and 1 group class. No account to create, nothing for parents to install, and student records stay on your phone.</p>
-    <p class="need">Made in Taiwan. The iPhone app is in English and works in your local currency. You can download it in the US, Japan, Hong Kong, Singapore, Malaysia and Taiwan. The Android app is only in Taiwan for now, in Traditional Chinese.</p>
+    <p class="need">Made in Taiwan. The iPhone app is in English and works in your local currency. You can download it in the US, Japan, Hong Kong, Singapore, Malaysia and Taiwan. The Android app is only in Taiwan for now.</p>
   </div>
 
   <div class="play" id="play">
@@ -565,7 +565,7 @@ section.band { background: var(--band); }
   <h2>Download Keyue</h2>
   <div class="cols three">
     <div class="box"><h3><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8"/><path d="M10.5 5h3"/></svg>iPhone</h3><p class="for">iOS 17 or later. Works on iPad too.</p><a id="appStoreButton" class="store" href="https://apps.apple.com/us/app/id6839103093?pt=129869390&amp;mt=8&amp;ct=web"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7.200 10.600 12 15.400l4.800-4.800M5 20h14"/></svg><b>Free download</b></a></div>
-    <div class="box"><h3><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="1.8"/><path d="M12 5h.01"/></svg>Android</h3><p class="for">Android 7.0 or later. Taiwan only, in Traditional Chinese.</p><a id="googlePlayButton" class="store" href="https://play.google.com/store/apps/details?id=tw.tutorledger.app&amp;referrer=utm_source%3Dweb"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7.200 10.600 12 15.400l4.800-4.800M5 20h14"/></svg><b>Free download</b></a></div>
+    <div class="box"><h3><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="1.8"/><path d="M12 5h.01"/></svg>Android</h3><p class="for">Android 7.0 or later. Taiwan only.</p><a id="googlePlayButton" class="store" href="https://play.google.com/store/apps/details?id=tw.tutorledger.app&amp;referrer=utm_source%3Dweb"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7.200 10.600 12 15.400l4.800-4.800M5 20h14"/></svg><b>Free download</b></a></div>
     <div class="box scan"><img src="../img/qr.svg" loading="lazy" width="132" height="132" alt="QR code to download Keyue"><div><h3>Scan with your phone</h3><p class="for">Opens the store for your phone</p></div></div>
   </div>
   <p class="small">The iPhone app is on the App Store in the US, Japan, Hong Kong, Singapore, Malaysia and Taiwan. The Android app is on Google Play in Taiwan only. AI-written reports need an iPhone with Apple Intelligence; Android uses templates.</p>
@@ -647,7 +647,7 @@ section.band { background: var(--band); }
 </script>
 </main>
 <footer class="foot"><div class="in">
-  <div><a class="brand" href="./"><img src="../icon-192.png" alt="" width="30" height="30">Keyue</a><p>Lesson tracking for private tutors, made in Taiwan.</p></div>
+  <div><a class="brand" href="./"><img src="../icon-192.png" alt="" width="30" height="30">Keyue</a><p>Student management for private tutors, made in Taiwan.</p></div>
   <nav aria-label="Product"><b>Product</b><a href="features/">Features</a><a href="plans/">Plans</a><a href="#download">Download</a><a href="../demo/">Web demo</a></nav>
   
   <nav aria-label="Help"><b>Help</b><a href="faq/">FAQ</a><a href="privacy.html">Privacy policy</a><a href="mailto:tutorledger.app@gmail.com">Email us</a><a href="https://www.instagram.com/tutorledger.app">Instagram</a><a href="https://www.threads.com/@tutorledger.app">Threads</a><button type="button" class="ga-set">Analytics settings</button></nav>

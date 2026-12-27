@@ -167,7 +167,7 @@ h3 { font-size: 17px; line-height: 1.6; }
 .ga-ask { position: fixed; left: 16px; bottom: 16px; z-index: 30; width: 340px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: 0 4px 20px rgba(0, 0, 0, .12); font-size: 14px; line-height: 1.6; }
 .ga-ask[hidden] { display: none; }
 .ga-ask p { margin: 0; color: var(--slate); word-break: normal; }
-.ga-ask a { color: var(--primary); white-space: nowrap; }
+.ga-ask a { margin-left: 4px; color: var(--primary); white-space: nowrap; }
 .ga-ask div { display: flex; gap: 8px; margin-top: 10px; }
 .ga-ask button { flex: 1; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
 .ga-ask button:hover, .ga-ask button[aria-pressed="true"] { border-color: var(--primary); }
@@ -462,7 +462,7 @@ section.band { background: var(--band); }
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.0.9';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.8.0-a';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
@@ -491,6 +491,7 @@ section.band { background: var(--band); }
     </tbody>
   </table></div>
   
+  
   <h2>How to upgrade</h2>
   <p>Download the free version first, then choose quarterly, yearly or one-time purchase in the app. The App Store or Google Play handles payment, and that is also where you cancel.</p>
   <p>Eligible new subscribers get a 14-day free trial or a first-year offer. Prices and trials are as shown on the App Store or Google Play.</p>
@@ -501,7 +502,7 @@ section.band { background: var(--band); }
 </div></section>
 </main>
 <footer class="foot"><div class="in">
-  <div><a class="brand" href="../"><img src="../../icon-192.png" alt="" width="30" height="30">Keyue</a><p>Lesson tracking for private tutors, made in Taiwan.</p></div>
+  <div><a class="brand" href="../"><img src="../../icon-192.png" alt="" width="30" height="30">Keyue</a><p>Student management for private tutors, made in Taiwan.</p></div>
   <nav aria-label="Product"><b>Product</b><a href="../features/">Features</a><a href="../plans/">Plans</a><a href="../#download">Download</a><a href="../../demo/">Web demo</a></nav>
   
   <nav aria-label="Help"><b>Help</b><a href="../faq/">FAQ</a><a href="../privacy.html">Privacy policy</a><a href="mailto:tutorledger.app@gmail.com">Email us</a><a href="https://www.instagram.com/tutorledger.app">Instagram</a><a href="https://www.threads.com/@tutorledger.app">Threads</a><button type="button" class="ga-set">Analytics settings</button></nav>

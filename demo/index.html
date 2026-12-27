@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>html,body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
-<title>網頁示範｜課約 家教堂數帳本</title>
+<title>網頁示範｜課約 家教學生管理 App</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -19,7 +19,8 @@
 <meta property="og:url" content="https://keyueapp.com/demo/">
 <meta property="og:image" content="https://keyueapp.com/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Quicksand:wght@500;600;700&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "課約網頁示範", "url": "https://keyueapp.com/demo/", "inLanguage": "zh-Hant-TW", "description": "用假資料操作課約：簽到扣堂、看課後回報卡、對帳，不用下載。", "isPartOf": {"@id": "https://keyueapp.com/#website"}, "publisher": {"@id": "https://keyueapp.com/#org"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "課約", "item": "https://keyueapp.com/"}, {"@type": "ListItem", "position": 2, "name": "網頁示範", "item": "https://keyueapp.com/demo/"}]}</script>
 <style>
 /* 版面:桌機上是一支置中的手機,內容在手機裡捲動,分頁列是浮在內容上方的玻璃。
    色票對齊 iOS 版:BrandPrimary 淺 #2563EB / 深 #3B82F6 / 高對比淺 #1D4ED8 / 高對比深 #60A5FA。
@@ -784,7 +785,7 @@ textarea.csv { margin-top: 4px; border-radius: 14px; border: 0; background: var(
   --paper-muted: #776d63;
   --paper-accent: #0f7a70;
   --paper-line: #ebe2d4;
-  --num: "Quicksand", "Noto Sans TC", sans-serif;
+  --num: ui-rounded, "Noto Sans TC", -apple-system, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root[data-skin="studio"]:not([data-theme="light"]) {
@@ -1047,7 +1048,7 @@ button.row.tbtn.picked::after { content: "✓"; margin-left: auto; color: var(--
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.0.9';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.8.0-a';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
@@ -1098,7 +1099,6 @@ button.row.tbtn.picked::after { content: "✓"; margin-left: auto; color: var(--
     <h2>免費下載，5 位學生以內不用付費</h2>
     <p>簽到扣堂、回報卡、最近 6 個月的對帳都能用。學生資料只存在你的手機裡。</p>
     <div class="get-badges"><a href="https://apps.apple.com/tw/app/id6839103093?pt=129869390&amp;mt=8&amp;ct=web" target="_blank" rel="noopener"><img src="../img/badge/app-store-zh.svg" height="48" alt="在 App Store 下載"></a><a href="https://play.google.com/store/apps/details?id=tw.tutorledger.app&amp;referrer=utm_source%3Dweb" target="_blank" rel="noopener"><img src="../img/badge/google-play-zh.svg" height="48" alt="在 Google Play 立即下載"></a></div>
-    <p class="get-v">這裡示範的是 1.2.0 版。月費和補課額度，iPhone 更新到 1.2.0 就能用，Android 版還沒有。</p>
   </section>
 
   <div class="notes">

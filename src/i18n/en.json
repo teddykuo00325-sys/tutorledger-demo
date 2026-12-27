@@ -2,7 +2,7 @@
  "strings": {
   "課約：家教學生管理與堂數帳本 App": "Keyue (課約): lesson tracking for private tutors",
   "免費下載": "Free download",
-  "台灣人開發，全繁體中文。iPhone 和 Android 都能用。": "Made in Taiwan. The iPhone app is in English and works in your local currency. You can download it in the US, Japan, Hong Kong, Singapore, Malaysia and Taiwan. The Android app is only in Taiwan for now, in Traditional Chinese.",
+  "台灣人開發，全繁體中文。iPhone 和 Android 都能用。": "Made in Taiwan. The iPhone app is in English and works in your local currency. You can download it in the US, Japan, Hong Kong, Singapore, Malaysia and Taiwan. The Android app is only in Taiwan for now{{IF !android-1.8.0}}, in Traditional Chinese{{END}}.",
   "2026年11月26日": "Nov 26, 2026",
   "週四": "Thu",
   "小明": "Emma",
@@ -24,7 +24,7 @@
   "電話": "Phone",
   "小明還有幾堂、繳了什麼、學到哪裡、怎麼聯絡家長，都在這一頁。": "Lessons left, payments, progress and the parent's contact details, all on Emma's page.",
   "上課通知": "Class reminders",
-  "今日頁按鈴鐺、選學生，就能把上課時間做成提醒小卡傳給家長。到「設定」打開課前通知，上課前你的手機也會提醒。": "Tap the bell, pick a student, and send the parent a card with the class time. On iPhone, you can also get a reminder on your own phone before each lesson.",
+  "今日頁按鈴鐺、選學生，就能把上課時間做成提醒小卡傳給家長。到「設定」打開課前通知，上課前你的手機也會提醒。": "Tap the bell, pick a student, and send the parent a card with the class time. {{IF android-1.8.0}}You{{ELSE}}On iPhone, you{{END}} can also get a reminder on your own phone before each lesson.",
   "兒童鋼琴班": "Kids piano",
   "宥宥": "Ella",
   "17:00–18:00 · 剩 5 堂": "5:00–6:00 PM · 5 left",
@@ -62,7 +62,7 @@
   "iPhone 版": "iPhone",
   "iOS 17 以上，iPad 也能用": "iOS 17 or later. Works on iPad too.",
   "Android 版": "Android",
-  "Android 7.0 以上": "Android 7.0 or later. Taiwan only, in Traditional Chinese.",
+  "Android 7.0 以上": "Android 7.0 or later. Taiwan only{{IF !android-1.8.0}}, in Traditional Chinese{{END}}.",
   "用手機掃描": "Scan with your phone",
   "會打開你手機的商店": "Opens the store for your phone",
   "「AI 整理回報」要用支援 Apple Intelligence 的 iPhone，Android 版用範本產生回報。": "The iPhone app is on the App Store in the US, Japan, Hong Kong, Singapore, Malaysia and Taiwan. The Android app is on Google Play in Taiwan only. AI-written reports need an iPhone with Apple Intelligence; Android uses templates.",
@@ -152,11 +152,11 @@
   "沒有": "Not included",
   "先用免費版記一位學生": "Start with one student on the free version",
   "課約": "Keyue",
-  "台灣人開發的家教堂數帳本。": "Lesson tracking for private tutors, made in Taiwan.",
   "網站統計設定": "Analytics settings",
   "想用 Google Analytics 了解這個網站哪些頁面有人看。你按同意才會開始，不同意也能照常使用網站。": "We'd like to use Google Analytics to see which pages on this website people read. It starts only if you allow it, and the site works the same either way.",
   "不同意": "Don't allow",
   "同意": "Allow",
+  "台灣人開發的家教學生管理 App。": "Student management for private tutors, made in Taiwan.",
   "產品": "Product",
   "功能": "Features",
   "方案": "Plans",
@@ -168,7 +168,7 @@
   "主選單": "Main menu",
   "語言": "Language",
   "關閉公告": "Dismiss notice",
-  "新功能：學費可以月底再結算，上課前手機會通知你": "Keyue for iPhone is now available in Hong Kong, Singapore and Malaysia",
+  "{{IF ios-1.8.0+android-1.8.0}}新功能：一鍵備份、學習回顧{{END}}{{IF ios-1.8.0+!android-1.8.0}}iPhone 版新功能：一鍵備份、學習回顧{{END}}{{IF !ios-1.8.0+android-1.8.0}}Android 版新功能：月費、一鍵備份{{END}}{{IF !ios-1.8.0+!android-1.8.0}}新功能：學費可以月底再結算，上課前手機會通知你{{END}}": "{{IF ios-1.8.0}}New on iPhone: one-tap backup and progress reports for parents{{ELSE}}Keyue for iPhone is now available in Hong Kong, Singapore and Malaysia{{END}}",
   "行事曆記時間": "Lesson times in a calendar",
   "原本分三個地方記，": "Your calendar, chats and calculator,\u00a0",
   "現在都在課約裡": "replaced by one app",
@@ -198,7 +198,7 @@
   },
   {
    "q": "Is the app available in English?",
-   "a": "Yes, on iPhone and iPad. If your phone is set to English and its region is outside Taiwan, Keyue opens in English. Amounts can be in US dollars, Hong Kong dollars, Singapore dollars, Malaysian ringgit, Japanese yen or New Taiwan dollars. To change either one, go to Settings and tap “Language and currency”. The Android app is in Traditional Chinese only for now."
+   "a": "Yes{{IF !android-1.8.0}}, on iPhone and iPad{{END}}. If your phone is set to English and its region is outside Taiwan, Keyue opens in English. Amounts can be in US dollars, Hong Kong dollars, Singapore dollars, Canadian dollars, Australian dollars, New Zealand dollars, Malaysian ringgit, Japanese yen or New Taiwan dollars. To change either one, go to Settings and tap “Language and currency”.{{IF !android-1.8.0}} The Android app is in Traditional Chinese only for now.{{END}}"
   },
   {
    "q": "Which countries can download it?",

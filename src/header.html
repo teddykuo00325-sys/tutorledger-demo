@@ -1,4 +1,4 @@
-<!--NOTICE--><div class="notice"><a href="{{NOTICE}}">新功能：學費可以月底再結算，上課前手機會通知你</a><button type="button" aria-label="關閉公告">&times;</button></div>
+<!--NOTICE--><div class="notice"><a href="{{NOTICE}}">{{IF ios-1.8.0+android-1.8.0}}新功能：一鍵備份、學習回顧{{END}}{{IF ios-1.8.0+!android-1.8.0}}iPhone 版新功能：一鍵備份、學習回顧{{END}}{{IF !ios-1.8.0+android-1.8.0}}Android 版新功能：月費、一鍵備份{{END}}{{IF !ios-1.8.0+!android-1.8.0}}新功能：學費可以月底再結算，上課前手機會通知你{{END}}</a><button type="button" aria-label="關閉公告">&times;</button></div>
 <!--/NOTICE--><header class="sitebar"><div class="sb-in">
   <a class="sb-brand" href="{{HOME}}"><img src="{{UP}}icon-192.png" alt="" width="30" height="30">課約</a>
   <nav class="sb-nav" aria-label="主選單">
@@ -14,7 +14,7 @@
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.0.9';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-{{IF ios-1.8.0+android-1.8.0}}1.8.0{{END}}{{IF ios-1.8.0+!android-1.8.0}}1.8.0-i{{END}}{{IF !ios-1.8.0+android-1.8.0}}1.8.0-a{{END}}{{IF !ios-1.8.0+!android-1.8.0}}1.0.9{{END}}';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();

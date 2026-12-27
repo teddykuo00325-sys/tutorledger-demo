@@ -16,8 +16,33 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+# ---------- 哪一版上架了 ----------
+# src/live.json 寫每個平台、每一版的上架日期,還沒上架就留空白。上架後填日期、重跑 build,下面這些會自己換:
+#   {{IF android-1.8.0}}上架後的句子{{ELSE}}上架前的句子{{END}}
+#   條件可以用 + 接(都要成立)、| 接(有一個就好),前面加 ! 表示還沒上架。不能一層包一層。
+#   src/log.json 的 "on" 寫這一則要等哪些版本:都沒上架就不出現,只有一邊上架會自動加「目前只有 … 版」。
+# 預覽時不要改檔案,用環境變數:KEYUE_LIVE="ios-1.8.0=2026-12-28,android-1.8.0=2026-12-29" python3 build.py
+LIVE = json.loads(io.open(os.path.join(HERE, "src", "live.json"), encoding="utf-8").read())
+LIVE.update(x.split("=") for x in os.environ.get("KEYUE_LIVE", "").split(",") if x)
+RELEASE_DAY = max(LIVE.values())  # 最近一次上架的日期,給 sitemap 用
+
+
+def is_live(rule):
+    def one(key):
+        assert key.lstrip("!") in LIVE, key + " 不在 src/live.json"
+        return bool(LIVE[key.lstrip("!")]) != key.startswith("!")
+    return any(all(one(k) for k in part.split("+")) for part in rule.split("|"))
+
+
+def by_live(text):
+    text = re.sub(r"\{\{IF ([^}]+)\}\}(.*?)(?:\{\{ELSE\}\}(.*?))?\{\{END\}\}",
+                  lambda m: m.group(2) if is_live(m.group(1)) else (m.group(3) or ""), text, flags=re.S)
+    assert "{{IF" not in text and "{{END" not in text, "{{IF}} 沒有成對"
+    return text
+
+
 def src(name):
-    text = io.open(os.path.join(HERE, "src", name), encoding="utf-8").read()
+    text = by_live(io.open(os.path.join(HERE, "src", name), encoding="utf-8").read())
     # {{BADGES}} 是 App Store、Google Play 的官方徽章加上網頁試用體驗。
     # 徽章是官方原檔(img/badge/),不能改色、不能改圖;Apple 規定一個版面只放一個,所以每頁只用一次。
     return text.replace("{{BADGES}}", src("badges.html")) if "{{BADGES}}" in text else text
@@ -47,7 +72,20 @@ faq_html = "".join(
 )
 
 # 開發者日誌也只寫在 src/log.json(新的放最前面):同時產生首頁的最新 3 則、/updates/ 與 llms.txt。
-log = json.loads(src("log.json"))
+def log_entries():
+    out = []
+    for x in json.loads(src("log.json")):
+        days = [LIVE[k] for k in x.get("on", [])]
+        if "on" in x and not any(days):
+            continue
+        x.setdefault("date", min(d for d in days if d) if days else "")
+        if not all(days):  # 只有一邊上架
+            x["text"] += "目前只有 %s 版。" % ("iPhone" if any(k.startswith("ios") and LIVE[k] for k in x["on"]) else "Android")
+        out.append(x)
+    return sorted(out, key=lambda x: x["date"], reverse=True)  # 同一天的照檔案裡的順序
+
+
+log = log_entries()
 
 
 def log_day(d):
@@ -267,7 +305,7 @@ ld = [
         "@type": "WebSite",
         "@id": SITE + "#website",
         "name": "課約",
-        "alternateName": ["Keyue", "TutorLedger", "課約 家教堂數帳本"],
+        "alternateName": ["Keyue", "TutorLedger", "課約 家教學生管理"],
         "url": SITE,
         "inLanguage": "zh-Hant-TW",
         "publisher": {"@id": SITE + "#org"},
@@ -276,7 +314,8 @@ ld = [
         "@context": "https://schema.org",
         "@type": "MobileApplication",
         "publisher": {"@id": SITE + "#org"},
-        "name": "課約：家教堂數帳本",
+        # App Store 的名稱跟著 iPhone 1.8.0 一起換
+        "name": "課約：家教學生管理・堂數帳本" if is_live("ios-1.8.0") else "課約：家教堂數帳本",
         "alternateName": ["Keyue", "TutorLedger"],
         "description": DESC,
         "operatingSystem": "iOS, Android",
@@ -323,9 +362,7 @@ def icon_links(prefix):
 
 
 title = "<title>課約｜家教學生管理・堂數帳本 App（台灣人開發）</title>\n"
-demo_title = "<title>網頁示範｜課約 家教堂數帳本</title>\n"
-font = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
-        'family=Noto+Sans+TC:wght@400;500;700&family=Quicksand:wght@500;600;700&display=swap">\n')
+demo_title = "<title>網頁示範｜課約 家教學生管理 App</title>\n"
 style = "<style>\n" + css + "</style>\n"
 body = fill(shell, "../") + '\n<script>\n' + rules + "\n" + app + "\n</script>\n"
 
@@ -377,11 +414,18 @@ demo_meta = ('<meta name="description" content="%s">\n' % e(DEMO_DESC)
              + '<meta property="og:description" content="%s">\n' % e(DEMO_DESC)
              + '<meta property="og:url" content="%sdemo/">\n<meta property="og:image" content="%sog.jpg">\n' % (SITE, SITE)
              + '<meta name="twitter:card" content="summary_large_image">\n')
+demo_ld = "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + "</script>\n" for x in (
+    {"@context": "https://schema.org", "@type": "WebPage", "name": "課約網頁示範", "url": SITE + "demo/", "inLanguage": "zh-Hant-TW",
+     "description": "用假資料操作課約：簽到扣堂、看課後回報卡、對帳，不用下載。", "isPartOf": {"@id": SITE + "#website"},
+     "publisher": {"@id": SITE + "#org"}},
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "課約", "item": SITE},
+        {"@type": "ListItem", "position": 2, "name": "網頁示範", "item": SITE + "demo/"}]}))
 demo = ('<!doctype html>\n<html lang="zh-Hant">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
         '<style>html,body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);'
         'padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>\n'
-        + demo_title + icon_links('../') + demo_meta + font + style
+        + demo_title + icon_links('../') + demo_meta + demo_ld + style
         # 示範頁的手機要留完整高度,上方列跟著頁面捲走
         + "<style>\n" + src("bar.css") + ".sitebar { position: static; }\n"
         # 首頁用 demo/?embed 把這頁嵌進去,只留手機
@@ -394,7 +438,7 @@ io.open(os.path.join(HERE, "demo", "index.html"), "w", encoding="utf-8").write(d
 print("demo/index.html", len(demo.encode("utf-8")), "bytes")
 
 if len(sys.argv) > 1:
-    fragment = demo_title + '<meta name="claude:viewport-fit-sides" content="cover">\n' + font + style + body
+    fragment = demo_title + '<meta name="claude:viewport-fit-sides" content="cover">\n' + style + body
     io.open(sys.argv[1], "w", encoding="utf-8").write(fragment)
     print(sys.argv[1], len(fragment.encode("utf-8")), "bytes")
 
@@ -431,7 +475,7 @@ def page_head(title, desc, url, image, image_w, image_h, og_type, extra_ld, shee
 
 UP = '..' + '/'
 CTA = '<section class="cta">\n<h2>下課按一下，堂數、回報、對帳都記好</h2>\n'
-CTA += '<p>課約是台灣人開發的家教堂數帳本 App，iPhone、Android 都能用。<strong>免費版可以管理 5 位學生</strong>，'
+CTA += '<p>課約是台灣人開發的家教學生管理 App，iPhone、Android 都能用。<strong>免費版可以管理 5 位學生</strong>，'
 CTA += '簽到扣堂、回報家長、月底對帳都能用；學生資料只存在你的手機。</p>\n'
 CTA += '<a class="btn" href="' + APP_STORE_CTA + '">到 App Store 免費下載</a>'
 CTA += '<a class="btn" href="' + GOOGLE_PLAY_CTA + '">到 Google Play 免費下載</a>'
@@ -498,7 +542,7 @@ def simple_head(h1, sub):
 write_page("features", "家教學生管理功能：簽到扣堂、課後回報卡、月底對帳｜課約", "功能",
            "課約的功能：下課簽到自動扣堂、課後回報卡傳給家長、月底收款與認列收入分開對帳，還有請假補課調課、收據、團班與外聘老師拆帳。",
            src("pages/features.html"))
-write_page("plans", "免費版和完整版差在哪｜課約 家教堂數帳本 App", "方案",
+write_page("plans", "免費版和完整版差在哪｜課約 家教學生管理 App", "方案",
            "課約免費版可以管理 5 位學生、1 個團班，簽到扣堂和課後回報卡都能用。完整版不限學生數，季訂 NT$599、年訂 NT$1,880、買斷 NT$2,490。",
            src("pages/plans.html"))
 write_page("faq", "常見問題：費用、學生資料、換手機、對帳｜課約", "常見問題",
@@ -572,7 +616,7 @@ for a in articles:
                      [ld_article, ld_crumbs] + video_ld)
     page += '<nav class="crumbs"><a href="' + UP + '">課約</a> &rsaquo; <a href="./">教學文章</a></nav>\n'
     page += '<article>\n<h1>' + e(a["title"]) + '</h1>\n' + ACCENT + '\n'
-    page += '<p class="meta">課約教學文章 &middot; ' + day + '</p>\n'
+    page += '<p class="meta">課約教學文章 &middot; 更新日期 <time datetime="' + day + '">' + day + '</time></p>\n'
     page += '<p class="answer">' + e(a["answer"]) + '</p>\n'  # 開頭直接回答標題的問題
     page += '<figure class="hero"><img src="img/' + a["hero"] + '" alt="' + e(a["hero_alt"])
     page += '" width="720" height="900"></figure>\n'
@@ -673,6 +717,9 @@ for a in articles:
     pages.append(("articles/" + a["slug"] + ".html", a.get("updated", a["date"])))
 for path in [""] + [videos[n]["slug"] + ".html" for n in WATCH]:
     pages.append(("videos/" + path, VIDEO_DAY))
+# 這幾頁有跟著上架日期換的句子
+pages = [(p, max(d, RELEASE_DAY) if p in ("", "features/", "plans/", "faq/", "updates/", "demo/", "en/", "ja/", "en/faq/", "ja/faq/", "en/features/", "ja/features/") else d)
+         for p, d in pages]
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'
 sitemap += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for path, day in pages:

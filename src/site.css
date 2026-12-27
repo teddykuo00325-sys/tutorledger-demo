@@ -72,7 +72,7 @@ h3 { font-size: 17px; line-height: 1.6; }
 .ga-ask { position: fixed; left: 16px; bottom: 16px; z-index: 30; width: 340px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: 0 4px 20px rgba(0, 0, 0, .12); font-size: 14px; line-height: 1.6; }
 .ga-ask[hidden] { display: none; }
 .ga-ask p { margin: 0; color: var(--slate); word-break: normal; }
-.ga-ask a { color: var(--primary); white-space: nowrap; }
+.ga-ask a { margin-left: 4px; color: var(--primary); white-space: nowrap; }
 .ga-ask div { display: flex; gap: 8px; margin-top: 10px; }
 .ga-ask button { flex: 1; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
 .ga-ask button:hover, .ga-ask button[aria-pressed="true"] { border-color: var(--primary); }
