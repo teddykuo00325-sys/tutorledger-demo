@@ -319,6 +319,13 @@ function overlay(){
       spot=[[cx+11*css,mid],[cx-11*css-w,mid],[cx-w/2,low],[cx-w*.2,low],[cx-w*.8,low]].map(([x,y])=>[Math.max(3,Math.min(SW-w-3,x)),y])
         .find(([x,y])=>y>2&&y+h<H*css-2&&!boxes.some(b=>x<b[0]+b[2]+1&&x+w+1>b[0]&&y<b[1]+b[3]+1&&y+h+1>b[1]));
     }
+    if(!spot&&tiny){   // 還是放不下：在人物附近找最近的空位，太遠就看不出是誰說的，寧可不放
+      let near=26; const l=ac.x*css-8*css,r=ac.x*css+8*css,t=(ac.top-12)*css,m=ac.y*css;
+      for(let y=2;y+h<H*css-2;y+=5)for(let x=3;x+w<=SW-3;x+=6){
+        const far=Math.max(0,l-x-w,x-r)+Math.max(0,t-y-h,y-m);
+        if(far<near&&!boxes.some(b=>x<b[0]+b[2]+1&&x+w+1>b[0]&&y<b[1]+b[3]+1&&y+h+1>b[1])){near=far;spot=[x,y]}
+      }
+    }
     if(!spot)continue;
     boxes.push([spot[0],spot[1],w,h]); shown.add(ac);
     ac.say.style.transform=`translate(${spot[0]}px,${spot[1]}px)`;
@@ -443,11 +450,15 @@ async function replySign(s,word,btn){
   btn.textContent=ok?'已複製，按 ⌘V 貼上送出':`複製不了，請輸入「${s.id} ${word}」`;
   openTalk('chief',()=>{});
 }
+function changed(list,open){
+  const d=el('details','moved'),u=el('ul');d.open=!!open;d.append(el('summary','','看是哪幾件'),u);
+  list.forEach(c=>{const [m,col,name]=MARK[c.state],l=el('li'),i=el('span','m',m);i.style.color=col;i.setAttribute('role','img');i.setAttribute('aria-label',name);l.append(i,el('span','',c.title+(c.state!=='done'&&c.step?`：${c.step}`:'')));u.append(l)});return d;
+}
 function renderHand(){
   const h=data.handoff; $('handBox').hidden=!h; if(!h)return;
-  const moved=(data.board?data.board.cards:[]).flatMap(c=>c.kids.length?c.kids:[c]).filter(k=>k.touched>h.at+60).length;
-  once('hand',[h,ago(h.at),moved],()=>{$('handAt').textContent=`${when(h.at)}・${ago(h.at)}`;
-    $('hand').replaceChildren(...(moved?[el('p','foot',`寫完之後又有 ${moved} 件任務更新過，跟任務卡不一樣的，以任務卡為準。`)]:[]),...[['先做','接手後先做'],['沒做完','還沒做完'],['決定','你決定的事'],['注意','要注意'],['做完','這一班做完的']].filter(([k])=>(h[k]||[]).length)
+  const moved=h.moved||[], old=data.now-h.at>86400&&moved.length;
+  once('hand',[h,ago(h.at)],()=>{const was=$('hand').querySelector('details');$('handAt').textContent=`${when(h.at)}・${ago(h.at)}`;
+    $('hand').replaceChildren(...(moved.length?[el('p','foot',`${old?'超過一天沒寫新的。':''}寫完之後又變了 ${moved.length} 件，跟下面不一樣的，以任務卡為準。`),changed(moved,was&&was.open)]:[]),...[['先做','接手後先做'],['沒做完','還沒做完'],['決定','你決定的事'],['注意','要注意'],['做完','這一班做完的']].filter(([k])=>(h[k]||[]).length)
       .flatMap(([k,t])=>{const u=el('ul');u.append(...h[k].map(x=>el('li','',x)));return [el('h3','',t),u]}))});
 }
 const usd=n=>'US$'+(n<9.995?n.toFixed(2):Math.round(n).toLocaleString('en-US'));
@@ -514,6 +525,12 @@ function renderRelease(){
     const d=el('div'),on=el('dd','on');on.append('線上　',el('b','',p.live||'還沒有標記'));d.append(el('dt','',p.name),on);
     if(p.store)d.append(el('dd','late',`商店上已經是 ${p.store}，還沒登記和加標記`));
     p.next.forEach((n,i)=>{const x=el('dd');x.append(i?'再來　':'下一版　',el('b','',n.build),el('span','',`　${n.step}`));d.append(x)});return d})));
+  const t=data.board.then||[]; $('then').hidden=!t.length;
+  once('then',t,()=>{const was=[...$('then').querySelectorAll('details')].map(d=>[d.dataset.v,d.open]);
+    $('then').replaceChildren(...t.map((g,i)=>{const d=el('details'),u=el('ul'),go=g.items.filter(x=>x.ready).length,old=was.find(w=>w[0]===g.version);
+    d.dataset.v=g.version;d.open=old?old[1]:!i||go>0;d.append(el('summary','',`${g.version} 上架後接著做　${g.items.length} 件${go?`，${go} 件可以做了`:''}`),u);
+    g.items.forEach(x=>{const l=el('li',x.ready?'go':''),w={both:'要兩個平台都上架',iPhone:'要 iPhone 上架',Android:'要 Android 上架'}[x.need];
+      l.append(el('b','',x.owner==='you'?'你':x.owner?nameOf(x.owner):'沒指定'),el('span','',x.title),...(x.ready?[el('small','','可以做了')]:w?[el('small','',w)]:[]));u.append(l)});return d}))});
 }
 function renderBoard(){
   const b=data.board; $('signBox').hidden=$('cardBox').hidden=!b; if(!b)return;

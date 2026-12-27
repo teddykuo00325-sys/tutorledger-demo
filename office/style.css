@@ -126,6 +126,8 @@ section h2 span{color:var(--mute);font-weight:400;font-size:13px}
 .rel>div:last-child{border:0}
 .rel dt{font-weight:700}.rel dd{margin:0;grid-column:2;overflow-wrap:anywhere}
 .rel dd b{font-variant-numeric:tabular-nums}.rel dd span{color:#4d485a;font-size:13px}
+.then{background:var(--card);border:2px solid var(--line);border-top:0;font-size:13px}.then details+details{border-top:1px solid var(--line)}.then summary{padding:8px 12px;cursor:pointer;font-weight:700}
+.then ul{list-style:none;margin:0;padding:0 12px 8px}.then li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 8px;padding:4px 0;overflow-wrap:anywhere}.then small{grid-column:2;color:var(--mute)}.then .go small{color:#3d7a1f;font-weight:700}
 .rel .on b{color:#3d7a1f}.rel .late{color:#b4540a}
 .more{font-size:13px}.more summary{cursor:pointer;color:var(--mute);padding:4px 10px}
 .card .more{border-top:1px dashed var(--line)}
@@ -154,6 +156,7 @@ section h2 span{color:var(--mute);font-weight:400;font-size:13px}
 .goal .late{color:#b4540a}
 .goal .meter{height:8px;background:var(--line);margin-top:4px}.goal .meter i{display:block;height:100%;background:var(--teal)}
 .for{border:1px solid currentColor;color:#8a5a00!important;font-size:12px!important;padding:0 5px}
+.hand .moved{margin-bottom:6px}.hand .moved summary{cursor:pointer}.hand .moved ul{list-style:none;padding:0}.hand .moved li{display:flex;gap:6px}.hand .moved .m{flex:none;width:14px;text-align:center}
 .hand .foot{margin:0 0 4px;color:#b4540a}
 .cost .foot{margin:10px 0 0;color:var(--mute);font-size:12px}
 .talks li{padding:7px 10px;border-bottom:1px solid var(--line);font-size:13px}
