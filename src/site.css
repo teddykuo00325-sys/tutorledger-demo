@@ -67,6 +67,17 @@ h3 { font-size: 17px; line-height: 1.6; }
 .foot p { margin-top: 10px; color: var(--slate); }
 .foot nav b { font-weight: 600; }
 .foot nav a { display: block; padding: 5px 0; color: var(--slate); text-decoration: none; }
+.foot .ga-set { display: block; padding: 5px 0; border: 0; background: none; color: var(--slate); font: inherit; cursor: pointer; }
+.foot .ga-set:hover { color: var(--ink); text-decoration: underline; }
+.ga-ask { position: fixed; left: 16px; bottom: 16px; z-index: 30; width: 340px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: 0 4px 20px rgba(0, 0, 0, .12); font-size: 14px; line-height: 1.6; }
+.ga-ask[hidden] { display: none; }
+.ga-ask p { margin: 0; color: var(--slate); word-break: normal; }
+.ga-ask a { color: var(--primary); white-space: nowrap; }
+.ga-ask div { display: flex; gap: 8px; margin-top: 10px; }
+.ga-ask button { flex: 1; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.ga-ask button:hover, .ga-ask button[aria-pressed="true"] { border-color: var(--primary); }
+@media (max-width: 600px) { .ga-ask { left: 10px; right: 10px; bottom: 10px; width: auto; } }
+@media print { .ga-ask { display: none; } }
 .foot nav a:hover { color: var(--ink); text-decoration: underline; }
 
 @media (max-width: 960px) {

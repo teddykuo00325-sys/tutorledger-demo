@@ -162,6 +162,17 @@ h3 { font-size: 17px; line-height: 1.6; }
 .foot p { margin-top: 10px; color: var(--slate); }
 .foot nav b { font-weight: 600; }
 .foot nav a { display: block; padding: 5px 0; color: var(--slate); text-decoration: none; }
+.foot .ga-set { display: block; padding: 5px 0; border: 0; background: none; color: var(--slate); font: inherit; cursor: pointer; }
+.foot .ga-set:hover { color: var(--ink); text-decoration: underline; }
+.ga-ask { position: fixed; left: 16px; bottom: 16px; z-index: 30; width: 340px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: 0 4px 20px rgba(0, 0, 0, .12); font-size: 14px; line-height: 1.6; }
+.ga-ask[hidden] { display: none; }
+.ga-ask p { margin: 0; color: var(--slate); word-break: normal; }
+.ga-ask a { color: var(--primary); white-space: nowrap; }
+.ga-ask div { display: flex; gap: 8px; margin-top: 10px; }
+.ga-ask button { flex: 1; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.ga-ask button:hover, .ga-ask button[aria-pressed="true"] { border-color: var(--primary); }
+@media (max-width: 600px) { .ga-ask { left: 10px; right: 10px; bottom: 10px; width: auto; } }
+@media print { .ga-ask { display: none; } }
 .foot nav a:hover { color: var(--ink); text-decoration: underline; }
 
 @media (max-width: 960px) {
@@ -500,7 +511,94 @@ section.band { background: var(--band); }
   <div><a class="brand" href="../"><img src="../icon-192.png" alt="" width="30" height="30">課約</a><p>台灣人開發的家教堂數帳本。</p></div>
   <nav aria-label="產品"><b>產品</b><a href="../features/">功能</a><a href="../plans/">方案</a><a href="../get/">下載</a><a href="../demo/">網頁試用體驗</a></nav>
   <nav aria-label="教學文章"><b>教學文章</b><a href="../articles/tutor-student-management.html">家教學生管理怎麼做？</a><a href="../articles/tutor-leave-rules.html">家教請假規則怎麼訂？</a><a href="../articles/piano-lesson-leave.html">鋼琴課請假、調學費怎麼說？</a><a href="../articles/coach-contract-refund.html">自由教練合約要寫什麼？</a><a href="../articles/beauty-course-refund.html">美容課程退費標準怎麼算？</a><a href="../articles/">全部文章</a><a href="../videos/">教學影片</a></nav>
-  <nav aria-label="說明"><b>說明</b><a href="../faq/">常見問題</a><a href="../updates/">更新日誌</a><a href="../privacy.html">隱私權政策</a><a href="mailto:tutorledger.app@gmail.com">寫信給我們</a><a href="https://www.instagram.com/tutorledger.app">Instagram</a><a href="https://www.threads.com/@tutorledger.app">Threads</a></nav>
+  <nav aria-label="說明"><b>說明</b><a href="../faq/">常見問題</a><a href="../updates/">更新日誌</a><a href="../privacy.html">隱私權政策</a><a href="mailto:tutorledger.app@gmail.com">寫信給我們</a><a href="https://www.instagram.com/tutorledger.app">Instagram</a><a href="https://www.threads.com/@tutorledger.app">Threads</a><button type="button" class="ga-set">網站統計設定</button></nav>
 </div></footer>
+<aside class="ga-ask" aria-label="網站統計設定" hidden>
+  <p>想用 Google Analytics 了解這個網站哪些頁面有人看。你按同意才會開始，不同意也能照常使用網站。<a href="../privacy.html">隱私權政策</a></p>
+  <div><button type="button" data-ga="no">不同意</button><button type="button" data-ga="yes">同意</button></div>
+</aside>
+<script>
+(function () {
+  var ID = 'G-YMVVC3M1VY', KEY = 'ga-consent', YEAR = 31536000, on = false, shut = false;
+  var box = document.querySelector('.ga-ask'), open = document.querySelector('.ga-set');
+  function choice(v) {
+    try {
+      if (v) { localStorage.setItem(KEY, v + ':' + Date.now()); return v; }
+      var s = (localStorage.getItem(KEY) || '').split(':');
+      return Date.now() - s[1] < YEAR * 1000 ? s[0] : '';
+    } catch (e) { return v || ''; }
+  }
+  function show(yes) {
+    box.hidden = !yes;
+    var now = choice();
+    box.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.ga === now)); });
+    document.body.style.paddingBottom = yes ? box.offsetHeight + 24 + 'px' : '';
+  }
+  function clean(u) {
+    var x = new URL(u), keep = new URLSearchParams();
+    x.searchParams.forEach(function (v, k) { if (/^utm_/.test(k)) keep.append(k, v); });
+    return x.origin + x.pathname + (String(keep) ? '?' + keep : '');
+  }
+  function start() {
+    if (location.hostname !== 'keyueapp.com') return;
+    if (shut) return location.reload();
+    if (on) return;
+    on = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('set', {
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      page_location: clean(location.href), page_referrer: document.referrer.split(/[?#]/)[0],
+      cookie_expires: YEAR, cookie_flags: 'SameSite=Lax;Secure'
+    });
+    gtag('js', new Date());
+    gtag('config', ID);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(s);
+  }
+  function stop() {
+    window['ga-disable-' + ID] = true;
+    if (on && !shut) {
+      var m = document.createElement('meta');
+      m.httpEquiv = 'Content-Security-Policy';
+      m.content = "connect-src 'self'; img-src 'self' data:";
+      document.head.appendChild(m);
+      shut = true;
+    }
+    document.cookie.split('; ').forEach(function (c) {
+      var n = c.split('=')[0];
+      if (/^_ga/.test(n)) ['', '; domain=.keyueapp.com'].forEach(function (d) { document.cookie = n + '=; path=/; max-age=0' + d; });
+    });
+  }
+  box.addEventListener('click', function (ev) {
+    var v = ev.target.dataset.ga;
+    if (!v) return;
+    choice(v); show(false);
+    if (v === 'yes') start(); else stop();
+  });
+  open.addEventListener('click', function () { show(true); box.querySelector('button').focus(); });
+  document.addEventListener('click', function (ev) {
+    if (!on || shut) return;
+    var a = ev.target.closest && ev.target.closest('a[href]'), u = navigator.userAgent, name = '';
+    if (!a) return;
+    if (a.matches('.yt[data-id]')) name = 'play_video';
+    else if (a.hostname === 'apps.apple.com') name = 'click_app_store';
+    else if (a.hostname === 'play.google.com') name = 'click_google_play';
+    else if (/\/demo\/$/.test(a.pathname)) name = 'open_demo';
+    else if (/\/get\/$/.test(a.pathname)) name = /android/i.test(u) ? 'click_google_play' : /iPhone|iPad|iPod/.test(u) ? 'click_app_store' : '';
+    if (!name) return;
+    var p = { from_page: location.pathname };
+    if (name === 'play_video') p.video_id = a.dataset.id;
+    gtag('event', name, p);
+  }, true);
+
+  var c = choice();
+  if (c === 'yes') start();
+  if (!c) show(true);
+})();
+</script>
 </body>
 </html>

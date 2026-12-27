@@ -163,6 +163,17 @@ h3 { font-size: 17px; line-height: 1.6; }
 .foot p { margin-top: 10px; color: var(--slate); }
 .foot nav b { font-weight: 600; }
 .foot nav a { display: block; padding: 5px 0; color: var(--slate); text-decoration: none; }
+.foot .ga-set { display: block; padding: 5px 0; border: 0; background: none; color: var(--slate); font: inherit; cursor: pointer; }
+.foot .ga-set:hover { color: var(--ink); text-decoration: underline; }
+.ga-ask { position: fixed; left: 16px; bottom: 16px; z-index: 30; width: 340px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: 0 4px 20px rgba(0, 0, 0, .12); font-size: 14px; line-height: 1.6; }
+.ga-ask[hidden] { display: none; }
+.ga-ask p { margin: 0; color: var(--slate); word-break: normal; }
+.ga-ask a { color: var(--primary); white-space: nowrap; }
+.ga-ask div { display: flex; gap: 8px; margin-top: 10px; }
+.ga-ask button { flex: 1; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.ga-ask button:hover, .ga-ask button[aria-pressed="true"] { border-color: var(--primary); }
+@media (max-width: 600px) { .ga-ask { left: 10px; right: 10px; bottom: 10px; width: auto; } }
+@media print { .ga-ask { display: none; } }
 .foot nav a:hover { color: var(--ink); text-decoration: underline; }
 
 @media (max-width: 960px) {
@@ -489,7 +500,94 @@ section.band { background: var(--band); }
   <div><a class="brand" href="../"><img src="../../icon-192.png" alt="" width="30" height="30">Keyue</a><p>個人教室の先生のためのレッスン帳。台湾で開発しています。</p></div>
   <nav aria-label="製品"><b>製品</b><a href="../features/">機能</a><a href="../plans/">プラン</a><a href="../#download">ダウンロード</a><a href="../../demo/">Webデモ</a></nav>
   
-  <nav aria-label="ヘルプ"><b>ヘルプ</b><a href="../faq/">よくある質問</a><a href="../privacy.html">プライバシーポリシー</a><a href="mailto:tutorledger.app@gmail.com">メールで問い合わせ</a><a href="https://www.instagram.com/tutorledger.app">Instagram</a><a href="https://www.threads.com/@tutorledger.app">Threads</a></nav>
+  <nav aria-label="ヘルプ"><b>ヘルプ</b><a href="../faq/">よくある質問</a><a href="../privacy.html">プライバシーポリシー</a><a href="mailto:tutorledger.app@gmail.com">メールで問い合わせ</a><a href="https://www.instagram.com/tutorledger.app">Instagram</a><a href="https://www.threads.com/@tutorledger.app">Threads</a><button type="button" class="ga-set">アクセス解析の設定</button></nav>
 </div></footer>
+<aside class="ga-ask" aria-label="アクセス解析の設定" hidden>
+  <p>このサイトのどのページが読まれているかを知るため、許可いただいた場合だけGoogle アナリティクスを使用します。許可しなくてもサイトは同じようにご利用いただけます。<a href="../privacy.html">プライバシーポリシー</a></p>
+  <div><button type="button" data-ga="no">許可しない</button><button type="button" data-ga="yes">許可する</button></div>
+</aside>
+<script>
+(function () {
+  var ID = 'G-YMVVC3M1VY', KEY = 'ga-consent', YEAR = 31536000, on = false, shut = false;
+  var box = document.querySelector('.ga-ask'), open = document.querySelector('.ga-set');
+  function choice(v) {
+    try {
+      if (v) { localStorage.setItem(KEY, v + ':' + Date.now()); return v; }
+      var s = (localStorage.getItem(KEY) || '').split(':');
+      return Date.now() - s[1] < YEAR * 1000 ? s[0] : '';
+    } catch (e) { return v || ''; }
+  }
+  function show(yes) {
+    box.hidden = !yes;
+    var now = choice();
+    box.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.ga === now)); });
+    document.body.style.paddingBottom = yes ? box.offsetHeight + 24 + 'px' : '';
+  }
+  function clean(u) {
+    var x = new URL(u), keep = new URLSearchParams();
+    x.searchParams.forEach(function (v, k) { if (/^utm_/.test(k)) keep.append(k, v); });
+    return x.origin + x.pathname + (String(keep) ? '?' + keep : '');
+  }
+  function start() {
+    if (location.hostname !== 'keyueapp.com') return;
+    if (shut) return location.reload();
+    if (on) return;
+    on = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('set', {
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      page_location: clean(location.href), page_referrer: document.referrer.split(/[?#]/)[0],
+      cookie_expires: YEAR, cookie_flags: 'SameSite=Lax;Secure'
+    });
+    gtag('js', new Date());
+    gtag('config', ID);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+    document.head.appendChild(s);
+  }
+  function stop() {
+    window['ga-disable-' + ID] = true;
+    if (on && !shut) {
+      var m = document.createElement('meta');
+      m.httpEquiv = 'Content-Security-Policy';
+      m.content = "connect-src 'self'; img-src 'self' data:";
+      document.head.appendChild(m);
+      shut = true;
+    }
+    document.cookie.split('; ').forEach(function (c) {
+      var n = c.split('=')[0];
+      if (/^_ga/.test(n)) ['', '; domain=.keyueapp.com'].forEach(function (d) { document.cookie = n + '=; path=/; max-age=0' + d; });
+    });
+  }
+  box.addEventListener('click', function (ev) {
+    var v = ev.target.dataset.ga;
+    if (!v) return;
+    choice(v); show(false);
+    if (v === 'yes') start(); else stop();
+  });
+  open.addEventListener('click', function () { show(true); box.querySelector('button').focus(); });
+  document.addEventListener('click', function (ev) {
+    if (!on || shut) return;
+    var a = ev.target.closest && ev.target.closest('a[href]'), u = navigator.userAgent, name = '';
+    if (!a) return;
+    if (a.matches('.yt[data-id]')) name = 'play_video';
+    else if (a.hostname === 'apps.apple.com') name = 'click_app_store';
+    else if (a.hostname === 'play.google.com') name = 'click_google_play';
+    else if (/\/demo\/$/.test(a.pathname)) name = 'open_demo';
+    else if (/\/get\/$/.test(a.pathname)) name = /android/i.test(u) ? 'click_google_play' : /iPhone|iPad|iPod/.test(u) ? 'click_app_store' : '';
+    if (!name) return;
+    var p = { from_page: location.pathname };
+    if (name === 'play_video') p.video_id = a.dataset.id;
+    gtag('event', name, p);
+  }, true);
+
+  var c = choice();
+  if (c === 'yes') start();
+  if (!c) show(true);
+})();
+</script>
 </body>
 </html>

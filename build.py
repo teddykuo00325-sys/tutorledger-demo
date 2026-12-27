@@ -206,6 +206,14 @@ def fill(text, up, lang="zh"):
             .replace("{{HOME}}", root or "./").replace("{{NOTICE}}", up + "updates/" if lang == "zh" else root + "faq/"))
 
 
+# ---------- 官網的瀏覽統計(GA4) ----------
+# 填評估 ID(G- 開頭)才會有提示條和頁尾的「網站統計設定」,留空就什麼都不放。
+# 只放在有頁尾的頁:示範頁、下載頁、隱私權頁、/stats/、/office/ 都沒有。
+# KEYUE_GA= python3 build.py 可以做出沒有統計的版本;KEYUE_GA_DEBUG=1 只給本機測試用,資料會標成除錯
+GA_ID = os.environ.get("KEYUE_GA", "G-YMVVC3M1VY")
+assert re.fullmatch(r"(G-[A-Z0-9]+)?", GA_ID), GA_ID
+
+
 def site_part(name, up, here="", lang="zh", notice=True):
     """name 是 header.html 或 footer.html;here 是目前所在的頁"""
     nav = ""
@@ -230,11 +238,14 @@ def site_part(name, up, here="", lang="zh", notice=True):
         text = re.sub(r"<!--STORES-->.*?<!--/STORES-->", "", text, flags=re.S)
     text = text.replace("<!--STORES-->", "").replace("<!--/STORES-->", "")
     text = text.replace("<!--NOTICE-->", "").replace("<!--/NOTICE-->", "")
+    if name == "footer.html":
+        text = text.replace("{{GA_SET}}", '<button type="button" class="ga-set">網站統計設定</button>' if GA_ID else "")
+        text += src("ga.html") if GA_ID else ""
     text = translate(text.replace("{{NAV}}", nav).replace("{{READS}}", reads), lang)
     text = text.replace("{{LANGS}}", langs).replace("{{LANG}}", LANGS[lang]["label"])
     for c in LANGS:
         text = text.replace("{{%s}}" % c, LANGS[c]["label"])
-    return fill(text, up, lang)
+    return fill(text, up, lang).replace("{{GA_JS}}", re.sub(r"(?m)^\s*//.*\n|\s{2}// .*$", "", src("ga.js")).replace("{{GA_ID}}", GA_ID).replace("/*DEBUG*/", "debug_mode: true, " if os.environ.get("KEYUE_GA_DEBUG") else ""))
 
 
 # 開發者/網站本身:給搜尋引擎與 AI 助理知道「課約」是誰、怎麼聯絡、App 在哪裡下載
