@@ -139,7 +139,8 @@ def with_videos(text, up):
 # 產出 articles/<slug>.html、articles/index.html,並更新 sitemap.xml 與 llms.txt。
 
 ARTICLE_ORDER = ["tutor-student-management", "tutor-lesson-count", "tuition-receipt", "month-end-reconcile",
-                 "tutor-leave-rules", "tutor-fee-methods", "first-time-tutor", "tutor-app-comparison", "piano-lesson-leave", "talent-class-refund",
+                 "tutor-leave-rules", "tutor-fee-methods", "first-time-tutor", "exam-schedule-116", "cap-hard-questions", "freshman-tutor",
+                 "tutor-app-comparison", "piano-lesson-leave", "talent-class-refund",
                  "coach-contract-refund", "beauty-course-refund", "nail-booking-rules"]
 ARTICLE_GROUPS = ["堂數、收據、對帳", "家教", "音樂、才藝", "健身、瑜珈、游泳", "美容、美甲"]
 ACCENT = ('<div class="accent" aria-hidden="true"><span style="background:#9FDCD2"></span>'
@@ -587,6 +588,21 @@ for code in ("en", "ja"):
                simple_head("常見問題", t["faq_sub"].replace("{mail}", MAIL_LINK)) + '  <div class="qa">\n' + qa + '  </div>\n</div></section>\n',
                [faq_ld(t["faq"])], lang=code)
 
+
+
+def article_cta(line):
+    return ('<section class="cta">\n<p>' + e(line) + '</p>\n<a class="btn" href="' + APP_STORE_CTA + '">App Store 下載</a>'
+            '<a class="btn" href="' + GOOGLE_PLAY_CTA + '">Google Play 下載</a>\n</section>\n')
+
+
+# 升學資訊的來源標記。Apple 一個標記要滿 5 次首次下載才顯示,所以共用 web-edu;Google Play 每頁各自一個。
+def store_tags(page, campaign):
+    page, n = re.subn(r'ct=web(?=")', "ct=web-edu", page)
+    page, m = re.subn(r'utm_source%3Dweb(?=")', "utm_source%3Dweb%26utm_medium%3Darticle%26utm_campaign%3D" + campaign, page)
+    assert n and m, "找不到商店按鈕"
+    return page
+
+
 os.makedirs(os.path.join(HERE, "articles"), exist_ok=True)
 for a in articles:
     url = SITE + "articles/" + a["slug"] + ".html"
@@ -620,9 +636,11 @@ for a in articles:
     page += '<p class="answer">' + e(a["answer"]) + '</p>\n'  # 開頭直接回答標題的問題
     page += '<figure class="hero"><img src="img/' + a["hero"] + '" alt="' + e(a["hero_alt"])
     page += '" width="720" height="900"></figure>\n'
-    page += article_body + '</article>\n' + CTA
+    page += article_body + '</article>\n' + (article_cta(a["cta"]) if a.get("cta") else CTA)
     page += '<section class="related"><h2>延伸閱讀</h2>\n' + list_cards(others) + '</section>\n'
     page += FOOTER
+    if a.get("campaign"):  # 整頁的商店按鈕(含上方選單)換成這一頁的來源標記
+        page = store_tags(page, a["campaign"])
     out_path = os.path.join(HERE, "articles", a["slug"] + ".html")
     io.open(out_path, "w", encoding="utf-8").write(page)
     print("articles/" + a["slug"] + ".html", len(page.encode("utf-8")), "bytes")
