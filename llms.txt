@@ -77,6 +77,10 @@ iPhone（App Store）與 Android（Google Play）都已上架，主要功能相�
 - [116 學年度升學日程表：學測、統測、會考和放榜日](https://keyueapp.com/articles/exam-schedule-116.html)：116 學年度（2027 年）學測、統測、會考、分科測驗的考試日、成績日和放榜日，加上每個階段家教老師可以先準備的事。日期都附官方連結。
 - [會考哪些題目最多人錯？110～114 年各科通過率整理](https://keyueapp.com/articles/cap-hard-questions.html)：用教育部公開的國中教育會考各科試題通過率，整理 110 到 114 年數學、英語、國文、自然、社會答對的人最少的題目，還有家教課可以怎麼排。
 - [放榜後第一次接家教：準大學生怎麼找學生、可以教到幾月](https://keyueapp.com/articles/freshman-tutor.html)：大學放榜後想接家教的準大學生，先算清楚暑假能上幾堂、開學後還能不能教，再決定教哪一科、去哪裡找第一位學生。附可以直接複製的訊息。
+- [115 學測五標、分科測驗五標：跟 114 年比差多少](https://keyueapp.com/articles/gsat-standards.html)：115 學年度學測和分科測驗各科的頂標、前標、均標、後標、底標，跟 114 年比哪幾科變了，還有家教老師怎麼用五標排課。數字來自大考中心。
+- [115 學年度放榜結果：繁星、申請入學、大學分發、四技二專各收多少人](https://keyueapp.com/articles/admission-results.html)：115 學年度大學繁星推薦、申請入學、分發入學和四技二專聯合登記分發的名額、錄取人數和缺額，還有三種官方錄取率的算法差在哪。數字來自各招生委員會。
+- [落點分析怎麼看？學測、分科、統測成績出來後要查的官方資料](https://keyueapp.com/articles/score-placement-guide.html)：落點分析是用往年資料推估的結果。這頁整理繁星、申請入學、大學分發、四技二專各要查哪些官方標準，還有家教老師陪學生看成績的做法。
+- [115 統測前標、均標、後標：國文、英文、數學跟 114 年比](https://keyueapp.com/articles/tcte-standards.html)：115 學年度四技二專統測國文、英文、數學A、數學B、數學C 的前標、均標和後標，跟 114 年比差多少，專業科目去哪裡查，還有 116 年自主選考要先確認的事。
 - [家教 App 推薦怎麼挑？三款老師記堂數、收學費的 App 比較](https://keyueapp.com/articles/tutor-app-comparison.html)：給老師管理學生用的家教 App 怎麼挑？比較課約、LessonPocket、家教補習助手的免費人數、價格、課表、回報家長和備份，附挑選前先確認的 6 件事。
 - [鋼琴課請假、停課、調學費怎麼跟家長說？音樂老師的訊息範例](https://keyueapp.com/articles/piano-lesson-leave.html)：給鋼琴、小提琴、吉他等一對一音樂老師：學生請假怎麼補、寒暑假停課要不要保留時段、學費怎麼分級、調學費怎麼通知，附可以直接改的訊息範例。
 - [才藝課退費怎麼算？才藝教室要不要立案？老師先看這兩件事](https://keyueapp.com/articles/talent-class-refund.html)：才藝課學生中途不上了要退多少？整理補習班準則的退費級距和計算例子、個人才藝老師的退費算法、買 10 送 1 怎麼退，以及才藝教室什麼情況要立案。

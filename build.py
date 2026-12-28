@@ -140,6 +140,7 @@ def with_videos(text, up):
 
 ARTICLE_ORDER = ["tutor-student-management", "tutor-lesson-count", "tuition-receipt", "month-end-reconcile",
                  "tutor-leave-rules", "tutor-fee-methods", "first-time-tutor", "exam-schedule-116", "cap-hard-questions", "freshman-tutor",
+    "gsat-standards", "admission-results", "score-placement-guide", "tcte-standards",
                  "tutor-app-comparison", "piano-lesson-leave", "talent-class-refund",
                  "coach-contract-refund", "beauty-course-refund", "nail-booking-rules"]
 ARTICLE_GROUPS = ["堂數、收據、對帳", "家教", "音樂、才藝", "健身、瑜珈、游泳", "美容、美甲"]
