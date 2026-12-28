@@ -438,7 +438,7 @@ section.band { background: var(--band); }
 </style>
 </head>
 <body>
-<div class="notice"><a href="../updates/">Android 版新功能：月費、一鍵備份</a><button type="button" aria-label="關閉公告">&times;</button></div>
+<div class="notice"><a href="../updates/">新功能：一鍵備份、學習回顧</a><button type="button" aria-label="關閉公告">&times;</button></div>
 <header class="sitebar"><div class="sb-in">
   <a class="sb-brand" href="../"><img src="../icon-192.png" alt="" width="30" height="30">課約</a>
   <nav class="sb-nav" aria-label="主選單">
@@ -459,7 +459,7 @@ section.band { background: var(--band); }
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.8.0-a';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.8.0';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
@@ -474,12 +474,13 @@ section.band { background: var(--band); }
   <h1>更新日誌</h1>
   <p class="sub">每一版改了什麼、為什麼這樣改。用起來哪裡不順，寫信跟我說：<a href="mailto:tutorledger.app@gmail.com">tutorledger.app@gmail.com</a></p>
     <ol class="entries">
-      <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>按一下就備份好</h3><p>Android 存進 Google 雲端硬碟，不用再選資料夾。存好會跳出「備份成功」，沒存成會寫出原因。目前只有 Android 版。</p></div></li>
-      <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>學習回顧</h3><p>把一位學生最近上過的進度、作業和小考成績整理成一張圖，續費前可以傳給家長。免費版整理最近 10 堂，完整版可以自選期間。目前只有 Android 版。</p></div></li>
-      <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>學生的生日、學校也能記</h3><p>都是選填，還可以自己加欄位，例如簽約到期日。這些只有你看得到，不會印在回報卡、收據和通知上。目前只有 Android 版。</p></div></li>
-      <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>外聘老師每個月有一頁明細</h3><p>教了誰、哪幾天上課、幾堂、應付多少，可以做成圖片傳給老師核對。付款也能分次記。外聘老師是完整版功能。目前只有 Android 版。</p></div></li>
-      <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>團班鐘點費可以整班算一份</h3><p>以前是每位學生各算一份。原本的團班先照舊，今日頁會請你確認一次。目前只有 Android 版。</p></div></li>
-      <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>修正：付給外聘老師的錢，前一個月也顯示已付</h3><p>更新後請到對帳頁看一下之前幾個月，有沒有漏付的。目前只有 Android 版。</p></div></li>
+      <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>按一下就備份好</h3><p>iPhone 存進 iCloud 雲碟，Android 存進 Google 雲端硬碟，不用再選資料夾。存好會跳出「備份成功」，沒存成會寫出原因。</p></div></li>
+      <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>學習回顧</h3><p>把一位學生最近上過的進度、作業和小考成績整理成一張圖，續費前可以傳給家長。免費版整理最近 10 堂，完整版可以自選期間。</p></div></li>
+      <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>第一次當家教，有現成的訊息可以複製</h3><p>約試教、請假和繳費的訊息範本放在學生頁，學生 3 位以內會看到。之後要找，在「功能教學」最下面。目前只有 iPhone 版。</p></div></li>
+      <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>學生的生日、學校也能記</h3><p>都是選填，還可以自己加欄位，例如簽約到期日。這些只有你看得到，不會印在回報卡、收據和通知上。</p></div></li>
+      <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>外聘老師每個月有一頁明細</h3><p>教了誰、哪幾天上課、幾堂、應付多少，可以做成圖片傳給老師核對。付款也能分次記。外聘老師是完整版功能。</p></div></li>
+      <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>團班鐘點費可以整班算一份</h3><p>以前是每位學生各算一份。原本的團班先照舊，今日頁會請你確認一次。</p></div></li>
+      <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>修正：付給外聘老師的錢，前一個月也顯示已付</h3><p>更新後請到對帳頁看一下之前幾個月，有沒有漏付的。</p></div></li>
       <li><div><time datetime="2026-12-28">12/28</time><small>Android</small></div><div><h3>Android 版這次一起補上的功能</h3><p>iPhone 版 1.2.0 到 1.4.0 加的月費、補課次數、每位學生自己的回報卡，還有英文、日文介面和其他幣別，Android 版更新到 1.8.0 就有。</p></div></li>
       <li><div><time datetime="2026-12-27">12/27</time><small>1.4.0</small></div><div><h3>每位學生可以有自己的回報卡</h3><p>怎麼稱呼、放哪些內容、結尾寫什麼，可以一位一位設定。沒設定的學生維持原樣。</p></div></li>
       <li><div><time datetime="2026-12-27">12/27</time><small>1.4.0</small></div><div><h3>新增學生時，一起記這次買的堂數</h3><p>收款方式也在同一頁填。學生頁多了「看繳費紀錄」，收據編號預設不顯示，要用再打開。</p></div></li>

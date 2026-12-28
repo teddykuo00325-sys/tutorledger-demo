@@ -442,7 +442,7 @@ section.band { background: var(--band); }
 </style>
 </head>
 <body>
-<div class="notice"><a href="../faq/">iPhone版が日本語と日本円に対応し、日本でもダウンロードできるようになりました</a><button type="button" aria-label="お知らせを閉じる">&times;</button></div>
+<div class="notice"><a href="../faq/">iPhone版の新機能：ワンタップでバックアップ。最近のレッスンを1枚にまとめて保護者に送れます</a><button type="button" aria-label="お知らせを閉じる">&times;</button></div>
 <header class="sitebar"><div class="sb-in">
   <a class="sb-brand" href="../"><img src="../../icon-192.png" alt="" width="30" height="30">Keyue</a>
   <nav class="sb-nav" aria-label="メインメニュー">
@@ -462,7 +462,7 @@ section.band { background: var(--band); }
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.8.0-a';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.8.0';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
