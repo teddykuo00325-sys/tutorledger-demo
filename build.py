@@ -186,13 +186,19 @@ PRIVACY = ("zh", "en", "ja")  # 隱私權政策有哪些語言
 
 
 def has_page(page, lang):
-    return page in SHARED or (page == "privacy.html" and lang in PRIVACY)
+    return page in SHARED or (page == "tokushoho/" and lang == "ja") or (page == "privacy.html" and lang in PRIVACY)
 
 
 CJK = re.compile("[\u3400-\u9fff]")
 
 
 def translate(text, lang):
+    if lang != "ja":  # <!--JA--> 裡面直接寫日文,只放在日文頁
+        text = re.sub(r"[ \t]*<!--JA-->.*?<!--/JA-->\n|<!--JA-->.*?<!--/JA-->", "", text, flags=re.S)
+    else:
+        for block in re.findall(r"<!--JA-->(.*?)<!--/JA-->", text, re.S):
+            LANGS["ja"]["strings"].update({x.strip(): x.strip() for x in re.findall(r">([^<]+)<", block)})
+        text = text.replace("<!--JA-->", "").replace("<!--/JA-->", "")
     if lang == "zh":
         return text.replace("<!--ZH-->", "").replace("<!--/ZH-->", "").replace("<!--NOTE-->", "")
     table, missing = LANGS[lang]["strings"], set()
@@ -228,7 +234,7 @@ def lang_url(code, page):
 
 def alternates(page):
     langs = [c for c in LANGS if has_page(page, c)]
-    if not langs:
+    if len(langs) < 2:
         return ""
     out = "".join('<link rel="alternate" hreflang="%s" href="%s">\n' % (LANGS[c]["html"], lang_url(c, page)) for c in langs)
     return out + '<link rel="alternate" hreflang="x-default" href="%s">\n' % lang_url("en", page)
@@ -604,6 +610,26 @@ for code in ("en", "ja"):
 
 
 
+# ---------- 日文:特定商取引法に基づく表記 ----------
+# 日本法律規定賣家要公開的資料,只有日文。姓名、地址、電話不要寫進網頁或這個 repo,有人來信要求才用 email 提供。
+# 價格要跟日本 App Store 一致;動作環境要跟 App 專案的設定一致。
+LAW_DAY = "2026-12-29"
+LAW_CSS = (".law { margin: 32px 0 0; border-top: 1px solid var(--line); }\n"
+           ".law > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 28px; padding: 18px 0; border-bottom: 1px solid var(--line); }\n"
+           ".law dt { font-weight: 600; }\n.law dd { margin: 0; }\n.ph .law p { margin: 0; }\n.ph .law p + p, .ph .law ul + p { margin-top: 10px; }\n"
+           ".law ul { margin: 0; padding-left: 1.2em; list-style: disc; }\n.law a { overflow-wrap: anywhere; }\n"
+           "@media (max-width: 700px) { .law > div { grid-template-columns: minmax(0, 1fr); } }\n")
+law_name, law_url = "特定商取引法に基づく表記", lang_url("ja", "tokushoho/")
+law = page_head(law_name + "｜Keyue", "Keyue完全版の価格、お支払い、自動更新、解約、返金、動作環境のご案内です。", law_url, SITE + "og.jpg", 1200, 628, "website",
+                [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                    crumb(1, "Keyue", lang_url("ja", "")), crumb(2, law_name, law_url)]}], "home.css", "tokushoho/", "../../", "ja")
+law = law.replace("</style>\n</head>", LAW_CSS + "</style>\n</head>", 1) + fill(src("pages/tokushoho.html"), "../../", "ja")
+law += '</main>\n' + site_part("footer.html", "../../", "tokushoho/", "ja") + '</body>\n</html>\n'
+os.makedirs(os.path.join(HERE, "ja", "tokushoho"), exist_ok=True)
+io.open(os.path.join(HERE, "ja", "tokushoho", "index.html"), "w", encoding="utf-8").write(law)
+print("ja/tokushoho/index.html", len(law.encode("utf-8")), "bytes")
+
+
 def article_cta(line):
     return ('<section class="cta">\n<p>' + e(line) + '</p>\n<a class="btn" href="' + APP_STORE_CTA + '">App Store 下載</a>'
             '<a class="btn" href="' + GOOGLE_PLAY_CTA + '">Google Play 下載</a>\n</section>\n')
@@ -741,6 +767,7 @@ for slug, day in (("features/", "2026-12-27"), ("plans/", "2026-12-24"), ("faq/"
 for code in ("en/", "ja/"):
     for slug in SHARED:
         pages.append((code + slug, "2026-12-27" if slug == "features/" else "2026-12-25"))
+pages.append(("ja/tokushoho/", LAW_DAY))
 pages.append(("demo/", "2026-12-25"))
 for code in PRIVACY:
     pages.append((("" if code == "zh" else code + "/") + "privacy.html", policy_day))
