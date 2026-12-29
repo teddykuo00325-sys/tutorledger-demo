@@ -464,7 +464,7 @@ section.band { background: var(--band); }
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0-i';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
@@ -561,7 +561,6 @@ section.band { background: var(--band); }
     <p class="tag">月謝と回数券</p>
     <h2>残り1回になったら、継続のご案内を</h2>
     <p class="lede">前回の回数と金額が入っているので、確認してすぐ送れます。受け取ったら「入金を記録」を押すと、領収書が開きます。</p>
-    <p class="small">今はiPhone版のみです。Android版でも、次のアップデートで使えるようになります。</p>
     <p class="link"><a href="features/#fee">お支払い案内と入金の流れを見る</a></p>
   </div>
   <div class="panel two"><div class="phone "><img src="../img/ja/student.jpg" loading="lazy" width="680" height="1478" alt="陽翔さんの画面：上に「お支払い案内」「入金を記録」「レッスン報告」のボタン、残り1回"></div><div class="phone "><img src="../img/ja/renew.jpg" loading="lazy" width="680" height="1478" alt="継続のご案内：数学は残り1回、次回分は8回で合計25,600円。回数と金額は変更できる"></div></div>
@@ -572,7 +571,6 @@ section.band { background: var(--band); }
     <p class="tag">週間表示</p>
     <h2>自分の生徒も勤務先のクラスも、ひとつの予定表に</h2>
     <p class="lede">塾などの授業は、終わったら「実施済み」を押すだけで今月の給与が計算されます。家賃や教材費を支出に入れると、「集計」に差引収入が出ます。</p>
-    <p class="small">今はiPhone版のみです。Android版でも、次のアップデートで使えるようになります。</p>
     <p class="link"><a href="features/#week">週間表示と勤務先を見る</a></p>
   </div>
   <div class="panel two"><div class="phone "><img src="../img/ja/week.jpg" loading="lazy" width="680" height="1478" alt="週間表示：7日分のレッスンが並び、自分、外部講師、勤務先のレッスンが色で分かれている"></div><div class="phone "><img src="../img/ja/partner.jpg" loading="lazy" width="680" height="1478" alt="勤務先の画面：時給、担当クラス2つ、12月のレッスン10回分の給与と「未入金」の表示"></div></div>

@@ -443,7 +443,7 @@ section.band { background: var(--band); }
 </style>
 </head>
 <body>
-<div class="notice"><a href="../updates/">iPhone 版新功能：提醒繳費、一週課表、支出</a><button type="button" aria-label="關閉公告">&times;</button></div>
+<div class="notice"><a href="../updates/">新功能：提醒繳費、一週課表、支出</a><button type="button" aria-label="關閉公告">&times;</button></div>
 <header class="sitebar"><div class="sb-in">
   <a class="sb-brand" href="../"><img src="../icon-192.png" alt="" width="30" height="30">課約</a>
   <nav class="sb-nav" aria-label="主選單">
@@ -464,7 +464,7 @@ section.band { background: var(--band); }
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0-i';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
@@ -498,7 +498,7 @@ section.band { background: var(--band); }
       <tr><th scope="row">匯出 Excel 報表</th><td><span aria-label="沒有">–</span></td><td><span class="yes" role="img" aria-label="有"></span></td></tr>
     </tbody>
   </table></div>
-  <p class="small">提醒繳費、一週課表、合作教室和支出目前只有 iPhone 版，Android 版更新後也會有。</p>
+  
   <p class="small"><a href="../articles/tutor-app-comparison.html">跟其他家教 App 比較免費人數和價格</a></p>
   <h2 id="price">完整版價格</h2>
   <ul class="price">

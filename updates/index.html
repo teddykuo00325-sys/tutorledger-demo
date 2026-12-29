@@ -439,7 +439,7 @@ section.band { background: var(--band); }
 </style>
 </head>
 <body>
-<div class="notice"><a href="../updates/">iPhone 版新功能：提醒繳費、一週課表、支出</a><button type="button" aria-label="關閉公告">&times;</button></div>
+<div class="notice"><a href="../updates/">新功能：提醒繳費、一週課表、支出</a><button type="button" aria-label="關閉公告">&times;</button></div>
 <header class="sitebar"><div class="sb-in">
   <a class="sb-brand" href="../"><img src="../icon-192.png" alt="" width="30" height="30">課約</a>
   <nav class="sb-nav" aria-label="主選單">
@@ -460,7 +460,7 @@ section.band { background: var(--band); }
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0-i';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
@@ -475,16 +475,16 @@ section.band { background: var(--band); }
   <h1>更新日誌</h1>
   <p class="sub">每一版改了什麼、為什麼這樣改。用起來哪裡不順，寫信跟我說：<a href="mailto:tutorledger.app@gmail.com">tutorledger.app@gmail.com</a></p>
     <ol class="entries">
-      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>學生頁最上面多了三個按鈕</h3><p>「提醒繳費」會把上次買的堂數和金額帶好，做成續費提醒；收月費、月底結算的學生會做成學費通知。「收到學費」記好就跳出收據。「上課回報」打開最近一堂的回報卡。目前只有 iPhone 版。</p></div></li>
-      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>一週課表</h3><p>今日頁上面切到「一週」，七天的課排在一起。時間有部分重疊的課會標紅框。目前只有 iPhone 版。</p></div></li>
-      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>在補習班教的課也能記</h3><p>新增一間合作教室，照小時、抽成或人頭算每一堂的錢，月底跟薪資單核對。免費版 1 間，完整版不限。目前只有 iPhone 版。</p></div></li>
-      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>記支出，算出本月淨收入</h3><p>房租、教材、交通都能記。每個月固定的支出，完整版可以自動記。目前只有 iPhone 版。</p></div></li>
-      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>新增團班一頁設好</h3><p>以前要先建班，再加學生、選老師。現在同一頁就能選。目前只有 iPhone 版。</p></div></li>
-      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>回報開頭按一下就能改</h3><p>整句都可以自己寫，例如把「您好」換成「晚安」。清空就變回原本的。目前只有 iPhone 版。</p></div></li>
-      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>學生頁右上角改成「⋯」和「＋」</h3><p>團班、外聘老師、合作教室和教過的學生都收在「⋯」裡，用文字列出來。目前只有 iPhone 版。</p></div></li>
+      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>學生頁最上面多了三個按鈕</h3><p>「提醒繳費」會把上次買的堂數和金額帶好，做成續費提醒；收月費、月底結算的學生會做成學費通知。「收到學費」記好就跳出收據。「上課回報」打開最近一堂的回報卡。</p></div></li>
+      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>一週課表</h3><p>今日頁上面切到「一週」，七天的課排在一起。時間有部分重疊的課會標紅框。</p></div></li>
+      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>在補習班教的課也能記</h3><p>新增一間合作教室，照小時、抽成或人頭算每一堂的錢，月底跟薪資單核對。免費版 1 間，完整版不限。</p></div></li>
+      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>記支出，算出本月淨收入</h3><p>房租、教材、交通都能記。每個月固定的支出，完整版可以自動記。</p></div></li>
+      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>新增團班一頁設好</h3><p>以前要先建班，再加學生、選老師。現在同一頁就能選。</p></div></li>
+      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>回報開頭按一下就能改</h3><p>整句都可以自己寫，例如把「您好」換成「晚安」。清空就變回原本的。</p></div></li>
+      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>學生頁右上角改成「⋯」和「＋」</h3><p>團班、外聘老師、合作教室和教過的學生都收在「⋯」裡，用文字列出來。</p></div></li>
       <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>按一下就備份好</h3><p>iPhone 存進 iCloud 雲碟，Android 存進 Google 雲端硬碟，不用再選資料夾。存好會跳出「備份成功」，沒存成會寫出原因。</p></div></li>
       <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>學習回顧</h3><p>把一位學生最近上過的進度、作業和小考成績整理成一張圖，續費前可以傳給家長。免費版整理最近 10 堂，完整版可以自選期間。</p></div></li>
-      <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>第一次當家教，有現成的訊息可以複製</h3><p>約試教、請假和繳費的訊息範本放在學生頁，學生 3 位以內會看到。之後要找，在「功能教學」最下面。目前只有 iPhone 版。</p></div></li>
+      <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>第一次當家教，有現成的訊息可以複製</h3><p>約試教、請假和繳費的訊息範本放在學生頁，學生 3 位以內會看到。之後要找，在「功能教學」最下面。</p></div></li>
       <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>學生的生日、學校也能記</h3><p>都是選填，還可以自己加欄位，例如簽約到期日。這些只有你看得到，不會印在回報卡、收據和通知上。</p></div></li>
       <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>外聘老師每個月有一頁明細</h3><p>教了誰、哪幾天上課、幾堂、應付多少，可以做成圖片傳給老師核對。付款也能分次記。外聘老師是完整版功能。</p></div></li>
       <li><div><time datetime="2026-12-28">12/28</time><small>1.8.0</small></div><div><h3>團班鐘點費可以整班算一份</h3><p>以前是每位學生各算一份。原本的團班先照舊，今日頁會請你確認一次。</p></div></li>

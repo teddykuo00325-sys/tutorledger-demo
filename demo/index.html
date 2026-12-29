@@ -1062,7 +1062,7 @@ button.row.tbtn.picked::after { content: "✓"; margin-left: auto; color: var(--
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0-i';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
@@ -1126,7 +1126,7 @@ button.row.tbtn.picked::after { content: "✓"; margin-left: auto; color: var(--
     </ul>
     <h2>網頁和 App 不一樣的地方</h2>
     <ul>
-      <li>月底結算、提醒繳費、一週課表、合作教室和支出，這個網頁沒有做，要在 App 裡才能用。提醒繳費、一週課表、合作教室和支出目前只有 iPhone 版。</li>
+      <li>月底結算、提醒繳費、一週課表、合作教室和支出，這個網頁沒有做，要在 App 裡才能用。</li>
       <li>網頁匯出 CSV，App 匯出 Excel。通知、行事曆、AI 整理和換語言，要在 App 裡才能用。</li>
       <li>這個頁面不用帳號，你按了什麼、輸入什麼都不會傳出去。</li>
     </ul>

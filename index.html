@@ -467,7 +467,7 @@ article ol.chapters time { min-width: 3em; color: #0F7A6E; font-weight: 700; fon
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "家教管理 App 課約：上課簽到、月底算學費、學費通知單一次做好", "description": "用課約記家教課：下課按「簽到」記堂數和學費，回報卡傳給家長，月底按「結算」列出每次上課的日期和金額，做成學費通知。", "thumbnailUrl": ["https://keyueapp.com/img/video/settle.jpg"], "uploadDate": "2026-12-25T00:07:59+08:00", "duration": "PT2M10S", "embedUrl": "https://www.youtube.com/embed/oD9d0vBEc3A", "inLanguage": "zh-Hant-TW", "publisher": {"@type": "Organization", "@id": "https://keyueapp.com/#org", "name": "課約"}}</script>
 </head>
 <body>
-<div class="notice"><a href="updates/">iPhone 版新功能：提醒繳費、一週課表、支出</a><button type="button" aria-label="關閉公告">&times;</button></div>
+<div class="notice"><a href="updates/">新功能：提醒繳費、一週課表、支出</a><button type="button" aria-label="關閉公告">&times;</button></div>
 <header class="sitebar"><div class="sb-in">
   <a class="sb-brand" href="./"><img src="icon-192.png" alt="" width="30" height="30">課約</a>
   <nav class="sb-nav" aria-label="主選單">
@@ -488,7 +488,7 @@ article ol.chapters time { min-width: 3em; color: #0F7A6E; font-weight: 700; fon
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0-i';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
@@ -585,7 +585,6 @@ article ol.chapters time { min-width: 3em; color: #0F7A6E; font-weight: 700; fon
     <p class="tag">收學費</p>
     <h2>剩 1 堂的時候，先傳一張續費提醒</h2>
     <p class="lede">上次買幾堂、多少錢都帶好了，看過就能傳。收到錢按「收到學費」，收據接著跳出來。</p>
-    <p class="small">目前只有 iPhone 版，Android 版更新後也會有。</p>
     <p class="link"><a href="features/#fee">看怎麼收學費</a></p>
   </div>
   <div class="panel two"><div class="phone "><img src="img/student.jpg" loading="lazy" width="680" height="1478" alt="小明的學生頁：最上面是提醒繳費、收到學費、上課回報三個按鈕，可用堂數剩 1 堂"></div><div class="phone "><img src="img/renew.jpg" loading="lazy" width="680" height="1478" alt="續費提醒：數學課還剩 1 堂，下一期 8 堂，合計 6,400 元，堂數和金額都可以改"></div></div>
@@ -596,7 +595,6 @@ article ol.chapters time { min-width: 3em; color: #0F7A6E; font-weight: 700; fon
     <p class="tag">一週課表</p>
     <h2>自己的學生和補習班的課，排在同一張課表</h2>
     <p class="lede">補習班的課下課按「上完了」，這個月該領多少也算好了。房租和教材記進支出，對帳頁會算出淨收入。</p>
-    <p class="small">目前只有 iPhone 版，Android 版更新後也會有。</p>
     <p class="link"><a href="features/#week">看一週課表和合作教室</a></p>
   </div>
   <div class="panel two"><div class="phone "><img src="img/week.jpg" loading="lazy" width="680" height="1478" alt="一週課表：七天的課排在一起，自己的課、外聘老師的課和教室的課是三種顏色"></div><div class="phone "><img src="img/partner.jpg" loading="lazy" width="680" height="1478" alt="合作教室的頁面：一小時 500 元，兩個班，12 月 10 堂共 8,340 元，還沒收到"></div></div>
@@ -633,9 +631,9 @@ article ol.chapters time { min-width: 3em; color: #0F7A6E; font-weight: 700; fon
 <section class="news" id="log"><div class="in">
   <div><h2>更新日誌</h2><p class="lede">每一版改了什麼、為什麼這樣改。</p><p class="link"><a href="updates/">看全部更新</a></p></div>
     <ol class="entries">
-      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>學生頁最上面多了三個按鈕</h3><p>「提醒繳費」會把上次買的堂數和金額帶好，做成續費提醒；收月費、月底結算的學生會做成學費通知。「收到學費」記好就跳出收據。「上課回報」打開最近一堂的回報卡。目前只有 iPhone 版。</p></div></li>
-      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>一週課表</h3><p>今日頁上面切到「一週」，七天的課排在一起。時間有部分重疊的課會標紅框。目前只有 iPhone 版。</p></div></li>
-      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>在補習班教的課也能記</h3><p>新增一間合作教室，照小時、抽成或人頭算每一堂的錢，月底跟薪資單核對。免費版 1 間，完整版不限。目前只有 iPhone 版。</p></div></li>
+      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>學生頁最上面多了三個按鈕</h3><p>「提醒繳費」會把上次買的堂數和金額帶好，做成續費提醒；收月費、月底結算的學生會做成學費通知。「收到學費」記好就跳出收據。「上課回報」打開最近一堂的回報卡。</p></div></li>
+      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>一週課表</h3><p>今日頁上面切到「一週」，七天的課排在一起。時間有部分重疊的課會標紅框。</p></div></li>
+      <li><div><time datetime="2026-12-29">12/29</time><small>1.9.0</small></div><div><h3>在補習班教的課也能記</h3><p>新增一間合作教室，照小時、抽成或人頭算每一堂的錢，月底跟薪資單核對。免費版 1 間，完整版不限。</p></div></li>
     </ol>
 </div></section>
 

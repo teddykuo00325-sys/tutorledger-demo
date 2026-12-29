@@ -260,7 +260,7 @@ article ol.chapters time { min-width: 3em; color: #0F7A6E; font-weight: 700; fon
 </style>
 </head>
 <body>
-<div class="notice"><a href="../updates/">iPhone 版新功能：提醒繳費、一週課表、支出</a><button type="button" aria-label="關閉公告">&times;</button></div>
+<div class="notice"><a href="../updates/">新功能：提醒繳費、一週課表、支出</a><button type="button" aria-label="關閉公告">&times;</button></div>
 <header class="sitebar"><div class="sb-in">
   <a class="sb-brand" href="../"><img src="../icon-192.png" alt="" width="30" height="30">課約</a>
   <nav class="sb-nav" aria-label="主選單">
@@ -281,7 +281,7 @@ article ol.chapters time { min-width: 3em; color: #0F7A6E; font-weight: 700; fon
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0-i';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();

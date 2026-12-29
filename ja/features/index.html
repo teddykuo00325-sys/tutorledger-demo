@@ -463,7 +463,7 @@ section.band { background: var(--band); }
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0-i';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
@@ -495,7 +495,6 @@ section.band { background: var(--band); }
     <h2>1週間のレッスンを1画面で</h2>
     <p class="lede">「今日」の画面上部で「週間」に切り替えると、7日分のレッスンが並びます。自分、外部講師、勤務先のレッスンは色で見分けられます。</p>
     <ul class="ticks"><li>時間が一部重なるレッスンは赤い枠で表示。押すと、どのレッスンと重なっているかわかります</li><li>欠席、休講、実施済みのレッスンは表の上で見分けられます</li><li>レッスンを押すと、その日の画面から出席や欠席を記録できます</li></ul>
-    <p class="small">今はiPhone版のみです。Android版でも、次のアップデートで使えるようになります。</p>
   </div>
   <div class="panel two"><div class="phone "><img src="../../img/ja/week.jpg" loading="lazy" width="680" height="1478" alt="週間表示：7日分のレッスンが並び、自分、外部講師、勤務先のレッスンが色で分かれている"></div><div class="phone "><img src="../../img/ja/workday.jpg" loading="lazy" width="680" height="1478" alt="今日：14:00は勤務先の中学数学クラスで出席人数を入力、18:00は陽翔さんのレッスン"></div></div>
 </div></section>
@@ -516,7 +515,6 @@ section.band { background: var(--band); }
     <h2>回数券がなくなる前に、継続のご案内を</h2>
     <p class="lede">生徒の画面で「お支払い案内」を押します。前回の回数と金額が入っていて、変更もできます。</p>
     <ul class="ticks"><li>受け取ったら「入金を記録」。保存すると領収書が開きます</li><li>ご案内も領収書も、画像かテキストで送れます</li><li>月謝制や月末請求の生徒は、同じボタンで「レッスン料のご案内」を作れます</li></ul>
-    <p class="small">今はiPhone版のみです。Android版でも、次のアップデートで使えるようになります。</p>
   </div>
   <div class="panel two"><div class="phone "><img src="../../img/ja/student.jpg" loading="lazy" width="680" height="1478" alt="陽翔さんの画面：上に「お支払い案内」「入金を記録」「レッスン報告」のボタン、残り1回"></div><div class="phone "><img src="../../img/ja/renew.jpg" loading="lazy" width="680" height="1478" alt="継続のご案内：数学は残り1回、次回分は8回で合計25,600円。回数と金額は変更できる"></div></div>
 </div></section>
@@ -526,7 +524,7 @@ section.band { background: var(--band); }
     <p class="tag">月末の集計</p>
     <h2>入金と売上を分けて集計</h2>
     <p class="lede">毎月の月謝を決めておくと、その月に受け取る分が一覧に入り、まだの生徒は名前が残ります。10回分をまとめて受け取ったときは、受け取った金額を「入金」、終わったレッスンの分を「実施分の売上」として別々に出します。</p>
-    <ul class="ticks"><li>過去の月にさかのぼれます</li><li>体験レッスン、教材費、欠席は別に表示します</li><li>家賃、教材、交通費などの支出を入れると、今月の差引収入が出ます<br><small>今はiPhone版のみです。Android版でも、次のアップデートで使えるようになります。</small></li><li>完全版では、外部講師に支払う金額も計算します</li></ul>
+    <ul class="ticks"><li>過去の月にさかのぼれます</li><li>体験レッスン、教材費、欠席は別に表示します</li><li>家賃、教材、交通費などの支出を入れると、今月の差引収入が出ます</li><li>完全版では、外部講師に支払う金額も計算します</li></ul>
     <p class="link"><a href="../../articles/month-end-reconcile.html">集計のしくみ（中国語）</a></p>
   </div>
   <div class="panel two"><div class="phone "><img src="../../img/ja/totals.jpg" loading="lazy" width="680" height="1478" alt="12月の集計：入金59,200円、実施分の売上53,600円、レッスン17回"></div><div class="phone "><img src="../../img/ja/net.jpg" loading="lazy" width="680" height="1478" alt="集計の下半分：家賃、教材、交通費の支出と、今月の差引収入64,960円"></div></div>
@@ -538,7 +536,6 @@ section.band { background: var(--band); }
     <h2>塾や教室で教えた分も、いっしょに記録</h2>
     <p class="lede">給与の計算方法を、時給、歩合、人数制から選びます。授業のあとに「実施済み」を押すと、その回の金額が計算されます。</p>
     <ul class="ticks"><li>月末に給与明細の金額を入れると、差額が出ます</li><li>クラス名と人数だけでOK。勤務先の生徒の名前は入力不要です</li><li>無料版は1か所、完全版は制限なし</li></ul>
-    <p class="small">今はiPhone版のみです。Android版でも、次のアップデートで使えるようになります。</p>
   </div>
   <div class="panel two"><div class="phone "><img src="../../img/ja/partner.jpg" loading="lazy" width="680" height="1478" alt="勤務先の画面：時給、担当クラス2つ、12月のレッスン10回分の給与と「未入金」の表示"></div><div class="phone "><img src="../../img/ja/payslip.jpg" loading="lazy" width="680" height="1478" alt="給与明細の確認：Keyueの計算額、明細の金額、その差額"></div></div>
 </div></section>
@@ -568,10 +565,10 @@ section.band { background: var(--band); }
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.500h14a1.500 1.500 0 0 1 1.500 1.500v9a1.500 1.500 0 0 1-1.500 1.500h-7l-4 3v-3H5A1.500 1.500 0 0 1 3.500 16V7A1.500 1.500 0 0 1 5 5.500zM8 10h8M8 13.500h5"/></svg><h3>レッスンのお知らせ</h3><p>ベルを押して生徒を選ぶと、レッスンの日時を書いたカードを保護者に送れます。レッスン前に自分のスマホへ通知を出すこともできます。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h12v17l-3-2-3 2-3-2-3 2zM9 8.500h6M9 12.500h6"/></svg><h3>領収書と返金</h3><p>支払日と実際の受取日を分けて記録し、教材費は別に表示します。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.500v4M15.5 3.500v4"/></svg><h3>スマホのカレンダー</h3><p>レッスンの予定をスマホのカレンダーに追加できます。Keyueで時間を変えると、カレンダーも更新されます。</p></li>
-    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.4-3.3 2.6-5 5.5-5s5.1 1.7 5.5 5M15.5 6.300a3 3 0 0 1 0 5.500M17 14.300c2 .6 3.2 2.2 3.5 4.7"/></svg><h3>グループクラス</h3><p>全員をまとめて出席にでき、残り回数は一人ずつ減ります。</p></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3.5 19c.4-3.3 2.6-5 5.5-5s5.1 1.7 5.5 5M15.5 6.300a3 3 0 0 1 0 5.500M17 14.300c2 .6 3.2 2.2 3.5 4.7"/></svg><h3>グループクラス</h3><p>クラスを作るときに、生徒と講師もまとめて選べます。出席は全員分を一度に記録でき、残り回数は生徒ごとに減ります。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.500v4M15.5 3.500v4M9 15.5l2.200 2.200 4-4.200"/></svg><h3>月謝制の生徒</h3><p>毎月の月謝は自動で「集計」に並びます。欠席すると、振替の残り回数と期限が記録されます。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.500h16M6 16l4-5 3.500 3L19 7"/><path d="M14.500 7H19v4.500"/></svg><h3>レッスンのまとめ</h3><p>最近の進み具合、宿題、小テストの結果を1枚の画像にまとめ、更新の前に保護者へ送れます。</p></li>
-    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.500h14v11H5zM8 8.500V6a4 4 0 0 1 8 0v2.500"/></svg><h3>支出</h3><p>家賃、教材、交通費などを記録できます。毎月決まった支出は、完全版なら自動で記録されます。</p><p class="small">今はiPhone版のみです。Android版でも、次のアップデートで使えるようになります。</p></li>
+    <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.500h14v11H5zM8 8.500V6a4 4 0 0 1 8 0v2.500"/></svg><h3>支出</h3><p>家賃、教材、交通費などを記録できます。毎月決まった支出は、完全版なら自動で記録されます。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 9.500h16M4 14.500h16M10 9.500V20"/></svg><h3>外部講師とExcel</h3><p>完全版では外部講師の取り分と給与を計算し、Excelに書き出せます。</p></li>
     <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.500a4.5 4.5 0 0 1-.5-9 5.5 5.5 0 0 1 10.6 1A4 4 0 0 1 17 18.500M12 12v8.500M9.3 17.8 12 20.500l2.7-2.7"/></svg><h3>バックアップと機種変更</h3><p>iPhoneで作ったバックアップをAndroidで、Androidで作ったバックアップをiPhoneで復元できます。</p></li>
   </ul>
