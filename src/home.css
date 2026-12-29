@@ -90,6 +90,7 @@ section.band { background: var(--band); }
 .flip .txt { order: 2; }
 .flip .in { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 .txt .lede { margin-top: 12px; }
+.split .txt:only-child { grid-column: 1 / -1; max-width: 42em; }
 .txt .ticks { margin-top: 20px; color: var(--slate); font-size: 16px; }
 .txt .small { margin-top: 20px; }
 .txt .link { margin-top: 12px; }

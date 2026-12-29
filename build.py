@@ -159,7 +159,7 @@ def load_articles():
         m = re.match(r"<!--(\{.*?\})-->\n", raw, re.S)
         assert m, name
         meta = json.loads(m.group(1))
-        meta["body"] = raw[m.end():]
+        meta["body"] = by_live(raw[m.end():])
         meta.setdefault("group", ARTICLE_GROUPS[0])
         assert meta["group"] in ARTICLE_GROUPS, name
         found[meta["slug"]] = meta
@@ -176,6 +176,8 @@ VIDEO_DAY = "2026-12-27"  # 影片頁最後改的日期,給 sitemap 用
 # ---------- 語言 ----------
 # 中文是唯一的原稿。英文、日文用 src/i18n/<語言>.json 的對照表逐句換掉,
 # 中文改了一句、對照表沒跟著改,build 會停下來列出缺的句子,不會漏出半中半英的頁面。
+TOTALS_ALT = {"en": "Totals for December: $740 received, $670 earned, 17 lessons",
+              "ja": "12月の集計：入金59,200円、実施分の売上53,600円、レッスン17回"}
 LANGS = {"zh": {"label": "中文", "og": "zh_TW", "html": "zh-Hant"}}
 for code in ("en", "ja"):
     LANGS[code] = dict(json.loads(src("i18n/" + code + ".json")), html=code)
@@ -328,7 +330,8 @@ ld = [
         "downloadUrl": [APP_STORE, GOOGLE_PLAY],
         "installUrl": [APP_STORE, GOOGLE_PLAY],
         "featureList": ["家教學生管理", "簽到扣堂", "課後回報卡", "課表放進手機行事曆", "請假、補課與調課紀錄", "課程時間部分重疊提醒",
-                        "收款與認列收入分開對帳", "收據與退費", "團班", "外聘老師拆帳"],
+                        "收款與認列收入分開對帳", "續費提醒", "收據與退費", "一週課表", "團班", "外聘老師拆帳",
+                        "合作教室薪資核對", "支出與本月淨收入"],
         "screenshot": [SITE + "img/" + n + ".jpg" for n in ("today", "report", "reconcile", "students", "month")],
         "image": SITE + "og.jpg",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"},
@@ -519,7 +522,17 @@ def write_page(slug, title, name, desc, content, extra_ld=(), lang="zh"):
     body = fill(translate(content + (src("pages/cta.html") if slug else ""), lang), up, lang)
     for old, new in LANGS[lang].get("amounts", {}).items():  # 示範手機裡的金額和電話換成當地的
         body = body.replace(old, new)
-    # 語言有自己的 App 截圖(img/en/)就換過去,沒有的沿用中文截圖
+    if lang != "zh":  # 還沒有這個語言的截圖:先不放那支手機,並列出缺哪一張,不要讓中文截圖混進英日文頁
+        for name in re.findall(r'<div class="phone "><img src="(?:\.\./)*img/([a-z-]+\.jpg)"', body):
+            if not os.path.exists(os.path.join(HERE, "img", lang, name)):
+                print("  缺圖 img/%s/%s(%s)" % (lang, name, out + "index.html"))
+                body = re.sub(r'<div class="phone "><img src="(?:\.\./)*img/%s"[^>]*></div>' % re.escape(name), "", body)
+        body = body.replace('<div class="panel two"></div>', "")
+    if slug == "features" and lang in TOTALS_ALT:  # 功能頁的對帳圖要跟旁邊的淨收入圖同一份資料;首頁繼續用 reconcile.jpg
+        body, n = re.subn(r'(<img src="(?:\.\./)*img/)reconcile\.jpg("[^>]*? alt=)"[^"]*"',
+                          lambda m: m.group(1) + "totals.jpg" + m.group(2) + '"' + TOTALS_ALT[lang] + '"', body)
+        assert n == 1, "功能頁的對帳圖找不到"
+    # 語言有自己的 App 截圖(img/en/)就換過去
     page += re.sub(r'((?:\.\./)*)img/([a-z-]+\.jpg)', lambda m: m.group(1) + "img/" + lang + "/" + m.group(2)
                    if os.path.exists(os.path.join(HERE, "img", lang, m.group(2))) else m.group(0), body)
     if lang == "en":  # 英文截圖的版面和中文不同,首頁小圖裁切的位置另外調
@@ -542,10 +555,10 @@ def simple_head(h1, sub):
 
 
 write_page("features", "家教學生管理功能：簽到扣堂、課後回報卡、月底對帳｜課約", "功能",
-           "課約的功能：下課簽到自動扣堂、課後回報卡傳給家長、月底收款與認列收入分開對帳，還有請假補課調課、收據、團班與外聘老師拆帳。",
+           "課約的功能：下課簽到自動扣堂、課後回報卡傳給家長、續費提醒和收據、一週課表、月底對帳，補習班的薪資和房租支出也能一起算。",
            src("pages/features.html"))
 write_page("plans", "免費版和完整版差在哪｜課約 家教學生管理 App", "方案",
-           "課約免費版可以管理 5 位學生、1 個團班，簽到扣堂和課後回報卡都能用。完整版不限學生數，季訂 NT$599、年訂 NT$1,880、買斷 NT$2,490。",
+           "課約免費版可以管理 5 位學生、1 個團班、1 間合作教室，簽到扣堂和課後回報卡都能用。完整版不限學生數，季訂 NT$599、年訂 NT$1,880、買斷 NT$2,490。",
            src("pages/plans.html"))
 write_page("faq", "常見問題：費用、學生資料、換手機、對帳｜課約", "常見問題",
            "課約要錢嗎、學生資料會不會上傳、家長要不要裝 App、從 iPhone 換到 Android 資料怎麼帶、月底對帳怎麼算，13 個常見問題的回答。".replace("13", str(len(faq))),
@@ -737,7 +750,8 @@ for a in articles:
 for path in [""] + [videos[n]["slug"] + ".html" for n in WATCH]:
     pages.append(("videos/" + path, VIDEO_DAY))
 # 這幾頁有跟著上架日期換的句子
-pages = [(p, max(d, RELEASE_DAY) if p in ("", "features/", "plans/", "faq/", "updates/", "demo/", "en/", "ja/", "en/faq/", "ja/faq/", "en/features/", "ja/features/") else d)
+pages = [(p, max(d, RELEASE_DAY) if p in ("", "updates/", "demo/", "features/", "plans/", "faq/", "articles/tutor-app-comparison.html")
+          or p.startswith(("en/", "ja/")) and "privacy" not in p else d)
          for p, d in pages]
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'
 sitemap += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

@@ -276,6 +276,7 @@ section.band { background: var(--band); }
 .flip .txt { order: 2; }
 .flip .in { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 .txt .lede { margin-top: 12px; }
+.split .txt:only-child { grid-column: 1 / -1; max-width: 42em; }
 .txt .ticks { margin-top: 20px; color: var(--slate); font-size: 16px; }
 .txt .small { margin-top: 20px; }
 .txt .link { margin-top: 12px; }
@@ -442,7 +443,7 @@ section.band { background: var(--band); }
 </style>
 </head>
 <body>
-<div class="notice"><a href="../faq/">New on iPhone: one-tap backup and progress reports for parents</a><button type="button" aria-label="Dismiss notice">&times;</button></div>
+<div class="notice"><a href="../faq/">New on iPhone: payment reminders, a week view and expenses</a><button type="button" aria-label="Dismiss notice">&times;</button></div>
 <header class="sitebar"><div class="sb-in">
   <a class="sb-brand" href="../"><img src="../../icon-192.png" alt="" width="30" height="30">Keyue</a>
   <nav class="sb-nav" aria-label="Main menu">
@@ -462,7 +463,7 @@ section.band { background: var(--band); }
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.8.0';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0-i';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
@@ -483,13 +484,20 @@ section.band { background: var(--band); }
       <tr><th scope="row">Group classes</th><td>1</td><td>No limit</td></tr>
       <tr><th scope="row">Check-ins, absences, make-ups and rescheduling</th><td><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
       <tr><th scope="row">Lesson reports</th><td><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Payment reminders and receipts</th><td><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Week view</th><td><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Workplaces</th><td>1</td><td>No limit</td></tr>
       <tr><th scope="row">Lessons in your phone calendar</th><td><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
       <tr><th scope="row">Backup and restore</th><td><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
       <tr><th scope="row">Totals</th><td>Last 6 months, including this one</td><td>All months</td></tr>
+      <tr><th scope="row">Progress report</th><td>Last 10 lessons</td><td>Choose any period</td></tr>
+      <tr><th scope="row">Expenses and net income</th><td><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Automatic monthly expenses</th><td><span aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
       <tr><th scope="row">Hired teachers, shares and pay</th><td><span aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
       <tr><th scope="row">Excel export</th><td><span aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
     </tbody>
   </table></div>
+  <p class="small">Payment reminders, the week view, workplaces and expenses are on iPhone only for now. They're coming to Android in the next update.</p>
   
   
   <h2>How to upgrade</h2>

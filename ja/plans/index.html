@@ -276,6 +276,7 @@ section.band { background: var(--band); }
 .flip .txt { order: 2; }
 .flip .in { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 .txt .lede { margin-top: 12px; }
+.split .txt:only-child { grid-column: 1 / -1; max-width: 42em; }
 .txt .ticks { margin-top: 20px; color: var(--slate); font-size: 16px; }
 .txt .small { margin-top: 20px; }
 .txt .link { margin-top: 12px; }
@@ -442,7 +443,7 @@ section.band { background: var(--band); }
 </style>
 </head>
 <body>
-<div class="notice"><a href="../faq/">iPhone版の新機能：ワンタップでバックアップ。最近のレッスンを1枚にまとめて保護者に送れます</a><button type="button" aria-label="お知らせを閉じる">&times;</button></div>
+<div class="notice"><a href="../faq/">iPhone版の新機能：お支払い案内、週間表示、支出の記録</a><button type="button" aria-label="お知らせを閉じる">&times;</button></div>
 <header class="sitebar"><div class="sb-in">
   <a class="sb-brand" href="../"><img src="../../icon-192.png" alt="" width="30" height="30">Keyue</a>
   <nav class="sb-nav" aria-label="メインメニュー">
@@ -462,7 +463,7 @@ section.band { background: var(--band); }
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.8.0';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0-i';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
@@ -483,13 +484,20 @@ section.band { background: var(--band); }
       <tr><th scope="row">グループクラス</th><td>1つ</td><td>制限なし</td></tr>
       <tr><th scope="row">出席、欠席、振替、日程変更</th><td><span class="yes" role="img" aria-label="あり"></span></td><td><span class="yes" role="img" aria-label="あり"></span></td></tr>
       <tr><th scope="row">レッスン報告カード</th><td><span class="yes" role="img" aria-label="あり"></span></td><td><span class="yes" role="img" aria-label="あり"></span></td></tr>
+      <tr><th scope="row">お支払い案内と領収書</th><td><span class="yes" role="img" aria-label="あり"></span></td><td><span class="yes" role="img" aria-label="あり"></span></td></tr>
+      <tr><th scope="row">週間表示</th><td><span class="yes" role="img" aria-label="あり"></span></td><td><span class="yes" role="img" aria-label="あり"></span></td></tr>
+      <tr><th scope="row">勤務先</th><td>1か所</td><td>制限なし</td></tr>
       <tr><th scope="row">スマホのカレンダーに追加</th><td><span class="yes" role="img" aria-label="あり"></span></td><td><span class="yes" role="img" aria-label="あり"></span></td></tr>
       <tr><th scope="row">バックアップと復元</th><td><span class="yes" role="img" aria-label="あり"></span></td><td><span class="yes" role="img" aria-label="あり"></span></td></tr>
       <tr><th scope="row">集計</th><td>直近6か月（今月を含む）</td><td>すべての月</td></tr>
+      <tr><th scope="row">レッスンのまとめ</th><td>直近10回</td><td>期間を選べます</td></tr>
+      <tr><th scope="row">支出と差引収入</th><td><span class="yes" role="img" aria-label="あり"></span></td><td><span class="yes" role="img" aria-label="あり"></span></td></tr>
+      <tr><th scope="row">支出の毎月自動記録</th><td><span aria-label="なし">–</span></td><td><span class="yes" role="img" aria-label="あり"></span></td></tr>
       <tr><th scope="row">外部講師の取り分と給与</th><td><span aria-label="なし">–</span></td><td><span class="yes" role="img" aria-label="あり"></span></td></tr>
       <tr><th scope="row">Excelへの書き出し</th><td><span aria-label="なし">–</span></td><td><span class="yes" role="img" aria-label="あり"></span></td></tr>
     </tbody>
   </table></div>
+  <p class="small">お支払い案内、週間表示、勤務先、支出は、今はiPhone版のみです。Android版にも次のアップデートで使えるようになります。</p>
   
   
   <h2>完全版にする方法</h2>

@@ -11,14 +11,14 @@
 <link rel="alternate" hreflang="en" href="https://keyueapp.com/en/plans/">
 <link rel="alternate" hreflang="ja" href="https://keyueapp.com/ja/plans/">
 <link rel="alternate" hreflang="x-default" href="https://keyueapp.com/en/plans/">
-<meta name="description" content="課約免費版可以管理 5 位學生、1 個團班，簽到扣堂和課後回報卡都能用。完整版不限學生數，季訂 NT$599、年訂 NT$1,880、買斷 NT$2,490。">
+<meta name="description" content="課約免費版可以管理 5 位學生、1 個團班、1 間合作教室，簽到扣堂和課後回報卡都能用。完整版不限學生數，季訂 NT$599、年訂 NT$1,880、買斷 NT$2,490。">
 <link rel="canonical" href="https://keyueapp.com/plans/">
 <meta name="apple-itunes-app" content="app-id=6839103093">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:site_name" content="課約">
 <meta property="og:title" content="免費版和完整版差在哪｜課約 家教學生管理 App">
-<meta property="og:description" content="課約免費版可以管理 5 位學生、1 個團班，簽到扣堂和課後回報卡都能用。完整版不限學生數，季訂 NT$599、年訂 NT$1,880、買斷 NT$2,490。">
+<meta property="og:description" content="課約免費版可以管理 5 位學生、1 個團班、1 間合作教室，簽到扣堂和課後回報卡都能用。完整版不限學生數，季訂 NT$599、年訂 NT$1,880、買斷 NT$2,490。">
 <meta property="og:url" content="https://keyueapp.com/plans/">
 <meta property="og:image" content="https://keyueapp.com/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -276,6 +276,7 @@ section.band { background: var(--band); }
 .flip .txt { order: 2; }
 .flip .in { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 .txt .lede { margin-top: 12px; }
+.split .txt:only-child { grid-column: 1 / -1; max-width: 42em; }
 .txt .ticks { margin-top: 20px; color: var(--slate); font-size: 16px; }
 .txt .small { margin-top: 20px; }
 .txt .link { margin-top: 12px; }
@@ -442,7 +443,7 @@ section.band { background: var(--band); }
 </style>
 </head>
 <body>
-<div class="notice"><a href="../updates/">新功能：一鍵備份、學習回顧</a><button type="button" aria-label="關閉公告">&times;</button></div>
+<div class="notice"><a href="../updates/">iPhone 版新功能：提醒繳費、一週課表、支出</a><button type="button" aria-label="關閉公告">&times;</button></div>
 <header class="sitebar"><div class="sb-in">
   <a class="sb-brand" href="../"><img src="../icon-192.png" alt="" width="30" height="30">課約</a>
   <nav class="sb-nav" aria-label="主選單">
@@ -463,7 +464,7 @@ section.band { background: var(--band); }
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.8.0';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0-i';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
@@ -484,13 +485,20 @@ section.band { background: var(--band); }
       <tr><th scope="row">團班</th><td>1 個</td><td>不限</td></tr>
       <tr><th scope="row">簽到扣堂、請假補課調課</th><td><span class="yes" role="img" aria-label="有"></span></td><td><span class="yes" role="img" aria-label="有"></span></td></tr>
       <tr><th scope="row">課後回報卡</th><td><span class="yes" role="img" aria-label="有"></span></td><td><span class="yes" role="img" aria-label="有"></span></td></tr>
+      <tr><th scope="row">提醒繳費、收據</th><td><span class="yes" role="img" aria-label="有"></span></td><td><span class="yes" role="img" aria-label="有"></span></td></tr>
+      <tr><th scope="row">一週課表</th><td><span class="yes" role="img" aria-label="有"></span></td><td><span class="yes" role="img" aria-label="有"></span></td></tr>
+      <tr><th scope="row">合作教室</th><td>1 間</td><td>不限</td></tr>
       <tr><th scope="row">課表放進手機行事曆</th><td><span class="yes" role="img" aria-label="有"></span></td><td><span class="yes" role="img" aria-label="有"></span></td></tr>
       <tr><th scope="row">備份與還原</th><td><span class="yes" role="img" aria-label="有"></span></td><td><span class="yes" role="img" aria-label="有"></span></td></tr>
       <tr><th scope="row">對帳</th><td>最近 6 個月（含本月）</td><td>所有月份</td></tr>
+      <tr><th scope="row">學習回顧</th><td>最近 10 堂</td><td>可以自選期間</td></tr>
+      <tr><th scope="row">記支出、算淨收入</th><td><span class="yes" role="img" aria-label="有"></span></td><td><span class="yes" role="img" aria-label="有"></span></td></tr>
+      <tr><th scope="row">每個月自動記支出</th><td><span aria-label="沒有">–</span></td><td><span class="yes" role="img" aria-label="有"></span></td></tr>
       <tr><th scope="row">外聘老師、拆帳與薪資</th><td><span aria-label="沒有">–</span></td><td><span class="yes" role="img" aria-label="有"></span></td></tr>
       <tr><th scope="row">匯出 Excel 報表</th><td><span aria-label="沒有">–</span></td><td><span class="yes" role="img" aria-label="有"></span></td></tr>
     </tbody>
   </table></div>
+  <p class="small">提醒繳費、一週課表、合作教室和支出目前只有 iPhone 版，Android 版更新後也會有。</p>
   <p class="small"><a href="../articles/tutor-app-comparison.html">跟其他家教 App 比較免費人數和價格</a></p>
   <h2 id="price">完整版價格</h2>
   <ul class="price">

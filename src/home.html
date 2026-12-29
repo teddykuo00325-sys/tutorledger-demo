@@ -75,9 +75,33 @@
   <ul>
     <li><div class="was"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.500v4M15.5 3.500v4"/></svg><p><strong>行事曆記時間</strong><span>行事曆只寫幾點上課，小明還剩幾堂要去翻另一本。</span></p></div><a href="{{L}}features/#checkin"><span class="crop"><img src="{{UP}}img/today.jpg" loading="lazy" style="object-position:0 25%" width="680" height="1478" alt="今日課清單：小明 16:00 到 17:00，剩 9 堂"></span><b>打開就是今天的課</b><span>每個學生的名字下面就寫著剩幾堂，下課按「簽到」會自己扣。</span></a></li>
     <li><div class="was"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.500h14a1.500 1.500 0 0 1 1.500 1.500v9a1.500 1.500 0 0 1-1.500 1.500h-7l-4 3v-3H5A1.500 1.500 0 0 1 3.500 16V7A1.500 1.500 0 0 1 5 5.500zM8 10h8M8 13.500h5"/></svg><p><strong>傳訊息給家長</strong><span>下課一位一位打字。下次上課前想看上次教到哪，又要翻聊天紀錄。</span></p></div><a href="{{L}}features/#report"><span class="crop"><img src="{{UP}}img/report.jpg" loading="lazy" style="object-position:0 30.5%" width="680" height="1478" alt="課後回報卡：剩餘 8 堂、每週時段、下次上課時間與給家長的話"></span><b>課後回報卡</b><span>按完簽到就有一張圖可以傳，剩幾堂、下次幾點上課都寫在上面。上次教了什麼，在學生那一頁找得到。</span></a></li>
-    <li><div class="was"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.500" width="14" height="17" rx="2.500"/><path d="M8.500 7.500h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16h.01M12 16h.01M15.500 16h.01"/></svg><p><strong>計算機算學費</strong><span>月底把學費和教材費加一遍，漏掉一筆就要重來。</span></p></div><a href="{{L}}features/#reconcile"><span class="crop"><img src="{{UP}}img/reconcile.jpg" loading="lazy" style="object-position:0 32%" width="680" height="1478" alt="對帳頁：11 月收款 5,300 元，認列收入 9,500 元，上課 13 堂"></span><b>月底對帳</b><span>這個月收了多少錢、上了幾堂課，打開就有。教材費和請假也有列出來。</span></a></li>
+    <li><div class="was"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.500" width="14" height="17" rx="2.500"/><path d="M8.500 7.500h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16h.01M12 16h.01M15.500 16h.01"/></svg><p><strong>計算機算學費</strong><span>月底把學費和教材費加一遍，漏掉一筆就要重來。</span></p></div><a href="{{L}}features/#reconcile"><span class="crop"><img src="{{UP}}img/reconcile.jpg" loading="lazy" style="object-position:0 32%" width="680" height="1478" alt="對帳頁：12 月收款 14,800 元，認列收入 13,400 元，上課 17 堂"></span><b>月底對帳</b><span>這個月收了多少錢、上了幾堂課，打開就有。教材費和請假也有列出來。</span></a></li>
   </ul>
   <p class="link"><a href="{{L}}features/">看全部功能</a></p>
+</div></section>
+
+<section class="split band" id="fee"><div class="in">
+  <div class="txt">
+    <p class="tag">收學費</p>
+    <h2>剩 1 堂的時候，先傳一張續費提醒</h2>
+    <p class="lede">上次買幾堂、多少錢都帶好了，看過就能傳。收到錢按「收到學費」，收據接著跳出來。</p>{{IF ios-1.9.0+!android-1.9.0}}
+    <p class="small">目前只有 iPhone 版，Android 版更新後也會有。</p>{{END}}{{IF !ios-1.9.0+android-1.9.0}}
+    <p class="small">目前只有 Android 版，iPhone 版更新後也會有。</p>{{END}}
+    <p class="link"><a href="{{L}}features/#fee">看怎麼收學費</a></p>
+  </div>
+  <div class="panel two"><div class="phone "><img src="{{UP}}img/student.jpg" loading="lazy" width="680" height="1478" alt="小明的學生頁：最上面是提醒繳費、收到學費、上課回報三個按鈕，可用堂數剩 1 堂"></div><div class="phone "><img src="{{UP}}img/renew.jpg" loading="lazy" width="680" height="1478" alt="續費提醒：數學課還剩 1 堂，下一期 8 堂，合計 6,400 元，堂數和金額都可以改"></div></div>
+</div></section>
+
+<section class="split flip" id="week"><div class="in">
+  <div class="txt">
+    <p class="tag">一週課表</p>
+    <h2>自己的學生和補習班的課，排在同一張課表</h2>
+    <p class="lede">補習班的課下課按「上完了」，這個月該領多少也算好了。房租和教材記進支出，對帳頁會算出淨收入。</p>{{IF ios-1.9.0+!android-1.9.0}}
+    <p class="small">目前只有 iPhone 版，Android 版更新後也會有。</p>{{END}}{{IF !ios-1.9.0+android-1.9.0}}
+    <p class="small">目前只有 Android 版，iPhone 版更新後也會有。</p>{{END}}
+    <p class="link"><a href="{{L}}features/#week">看一週課表和合作教室</a></p>
+  </div>
+  <div class="panel two"><div class="phone "><img src="{{UP}}img/week.jpg" loading="lazy" width="680" height="1478" alt="一週課表：七天的課排在一起，自己的課、外聘老師的課和教室的課是三種顏色"></div><div class="phone "><img src="{{UP}}img/partner.jpg" loading="lazy" width="680" height="1478" alt="合作教室的頁面：一小時 500 元，兩個班，12 月 10 堂共 8,340 元，還沒收到"></div></div>
 </div></section>
 
 <!--ZH--><section class="split band" id="video"><div class="in">
