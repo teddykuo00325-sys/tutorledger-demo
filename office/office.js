@@ -1,6 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const W = 384, H = 272;
+const W = 384, H = 352;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const ST = {
@@ -27,6 +27,9 @@ const LOOK = {
   marketing:{skin:'#f6d0a8',hair:'#a8542a',top:'#f2a03c',dark:'#cc7f22',pants:'#5a3a3a',acc:'bun',long:1},
   android:  {skin:'#c98a5c',hair:'#1f1c26',top:'#6aa84f',dark:'#4c8436',pants:'#3a4a3a',acc:'beanie',cap:'#3f8f5a',brim:'#2d6d43'},
   builder:  {skin:'#f0c090',hair:'#6b4a2a',top:'#d8697f',dark:'#b54c62',pants:'#3f6aa0',acc:'beret',cap:'#b13a4f',brim:'#8a2a3c'},
+  vwriter:  {skin:'#f2c79b',hair:'#4a2f4a',top:'#d9a441',dark:'#b5832a',pants:'#4a3f5a',acc:'glasses',pencil:1,long:1},
+  veditor:  {skin:'#e8b182',hair:'#23222e',top:'#5a4a9a',dark:'#44377a',pants:'#2f2f45',acc:'phones'},
+  vreview:  {skin:'#f6d0a8',hair:'#6b3a2a',top:'#3f8fa8',dark:'#2d6d82',pants:'#3a3f55',acc:'glasses'},
   patrol:   {robot:1,top:'#b9c4d4',dark:'#8593a8',pants:'#5f6b80'},
 };
 const HAIRS=['#3b2a26','#5a3a22','#23222e','#a8542a'], TOPS=[['#4aa3a0','#33807d'],['#c0739b','#99557a'],['#8f9a45','#6f7932'],['#7c86d0','#5c66ad']];
@@ -105,20 +108,23 @@ function sprite(k,dir,pose,blink,talk){
 
 /* ── 辦公室擺設 ─────────────────────────── */
 const DESKS=[]; for(let r=0;r<2;r++)for(let i=0;i<5;i++)DESKS.push({x:12+i*52,y:158+r*52});
-const SEAT=['chief','app','feedback','words','youtube','tech','marketing','android','builder','patrol'];
+for(let i=0;i<4;i++)DESKS.push({x:12+i*52,y:316});   // 影片室
+const SEAT=['chief','app','feedback','words','patrol','tech','marketing','android','builder',null,'youtube','vwriter','veditor','vreview'];   // null：留給新加入的人
 const SLOT={
   decision:[[212,96,'right'],[300,96,'left'],[238,122,'up'],[272,122,'up'],[206,122,'right'],[306,122,'left']],
   help:[[150,104,'up'],[174,104,'up'],[162,124,'up'],[138,124,'up'],[186,124,'up']],
   talk:[[38,78,'down'],[82,78,'down'],[14,98,'right'],[108,98,'left'],[38,124,'up'],[82,124,'up'],[60,78,'down'],[60,124,'up']],
+  film:[[280,334,'right'],[348,334,'left'],[299,317,'down'],[329,317,'down']],
   wait:[[327,92,'up'],[366,92,'up'],[347,131,'up'],[374,131,'up'],[318,131,'up']],
   rest:[[307,176,'down'],[327,176,'down'],[347,176,'down'],[298,232,'right'],[346,236,'left'],[368,212,'up'],[322,254,'up'],[300,258,'right']],
 };
-const BLOCK=[[24,84,72,26],[222,84,68,18],[142,72,40,18],[322,58,62,14],[296,160,60,16],[308,216,28,14],[360,164,24,28]]
+const BLOCK=[[24,84,72,26],[222,84,68,18],[142,72,40,18],[322,58,62,14],[296,160,60,16],[308,216,28,14],[360,164,24,28],
+  [0,270,128,22],[164,270,220,22],[294,322,40,14],[360,328,16,10],[242,328,12,10]]
   .concat(DESKS.map(d=>[d.x,d.y,40,16]));
-const GX=48,GY=34, grid=new Uint8Array(GX*GY);
+const GX=48,GY=H/8, grid=new Uint8Array(GX*GY);
 for(let y=0;y<GY;y++)for(let x=0;x<GX;x++){
   const cx=x*8+4,cy=y*8+4;
-  if(cy<62||cy>266)grid[y*GX+x]=1;
+  if(cy<62||cy>H-6)grid[y*GX+x]=1;
   for(const b of BLOCK)if(cx>b[0]-3&&cx<b[0]+b[2]+3&&cy>b[1]-2&&cy<b[1]+b[3]+4)grid[y*GX+x]=1;
 }
 function free(px,py){ // 離這裡最近、走得過去的格子
@@ -160,6 +166,14 @@ function buildRoom(){
   box(6,68,114,68,'#7a6aa8','#5a4c85');R(9,71,108,62,'#8878b8');for(let x=12;x<116;x+=8){R(x,73,4,1,'#a99bd3');R(x,130,4,1,'#a99bd3')}
   box(200,68,112,66,'#b84a52','#8a2f3a');R(203,71,106,60,'#c85b60');for(let x=206;x<308;x+=8){R(x,73,4,1,'#f0b27e');R(x,128,4,1,'#f0b27e')}
   box(288,150,92,118,'#5f9a86','#44786a');R(291,153,86,112,'#6fab96');for(let y=158;y<262;y+=10)R(294,y,80,1,'#7fbaa5');
+  // 影片室：矮牆、門、深色地板
+  R(0,292,W,H-292,'#5d5680');for(let y=292;y<H;y+=10){R(0,y+9,W,1,'#514a72');for(let x=(y/10&1)*20;x<W;x+=40)R(x,y,1,9,'#514a72')}
+  R(0,270,W,22,'#3b3556');R(0,270,W,2,'#6b6394');R(0,290,W,2,'#2b2640');
+  R(130,270,32,22,'#d3a368');R(130,282,32,10,'#8f7a86');R(128,268,2,24,'#8a5a34');R(162,268,2,24,'#8a5a34');
+  box(12,274,30,14,'#f5f0e6');for(let i=0;i<5;i++)R(13+i*6,275,3,3,'#2b2433');R(16,281,16,1,'#9aa3b5');R(16,284,11,1,'#9aa3b5');   // 場記板
+  for(let i=0;i<4;i++){box(56+i*16,275,13,11,['#8fd0ee','#f2b632','#ef9fb0','#7ed8a8'][i]);R(58+i*16,282,9,2,'rgba(43,36,51,.35)')}   // 分鏡圖
+  box(288,272,52,18,'#1c1a2e');R(290,274,48,14,'#2f2b4a');R(310,277,2,8,'#ff5a5f');R(312,278,2,6,'#ff5a5f');R(314,279,2,4,'#ff5a5f');R(316,280,2,2,'#ff5a5f');   // 螢幕
+  box(262,320,116,30,'#8a4a72','#6a3557');R(265,323,110,24,'#9a5a82');
   room=document.createElement('canvas');room.width=W;room.height=H;room.getContext('2d').drawImage(buf,0,0);
 }
 function plant(x,y,t){const s=reduce?0:Math.round(Math.sin(t/900+x)*.6);box(x,y-8,12,9,'#c96b45');R(x+1,y-7,10,2,'#e08a60');R(x+4,y-18,4,10,'#2f7a4a');R(x-2+s,y-20,6,6,'#3f9a5c');R(x+8+s,y-21,6,7,'#3f9a5c');R(x+2+s,y-26,8,8,'#55b873')}
@@ -178,13 +192,17 @@ const PROPS=[
   {y:170,f:()=>{box(294,150,64,14,'#3f6a9a');R(296,152,60,3,'#5f8abb');box(290,156,8,20,'#35597f');box(354,156,8,20,'#35597f');box(297,162,58,12,'#4f7bab');R(316,163,1,10,'#35597f');R(335,163,1,10,'#35597f')}},
   {y:192,f:t=>{box(362,158,20,34,'#4a4458');R(364,160,16,8,'#2b2433');R(366,162,4,2,'#e2483d');R(372,162,4,2,'#7ff0d0');R(366,172,12,12,'#2b2433');box(369,178,6,6,'#fff');if(!reduce)for(let i=0;i<3;i++){const q=(t/60+i*9)%26;R(371+Math.round(Math.sin(q/4+i)),176-q*.5,1,1,'rgba(255,255,255,'+(1-q/26)+')')}}},
   {y:232,f:()=>{box(308,216,28,10,'#d9a566');R(309,217,26,2,'#efc48c');box(311,225,4,6,'#a56d3a');box(329,225,4,6,'#a56d3a');box(314,212,5,6,'#c92a5f');R(322,215,8,3,'#2f5fa8')}},
+  {y:336,f:()=>{box(294,322,40,10,'#d9a566');R(296,323,36,2,'#efc48c');box(296,331,5,6,'#a56d3a');box(327,331,5,6,'#a56d3a');box(307,316,13,9,'#e7ecf4');R(312,319,3,3,'#ff5a5f');R(323,325,7,3,'#fff')}},
+  {y:340,f:t=>{R(371,326,2,8,'#2b2433');R(366,334,2,6,'#2b2433');R(371,334,2,6,'#2b2433');R(376,334,2,6,'#2b2433');box(364,317,17,10,'#4a4458');box(359,319,6,6,'#7f9bcc');if(data&&data.agents.some(a=>a.team==='video'&&a.busy)&&(reduce||(t/600|0)%2))R(377,319,2,2,'#ff5a5f')}},
+  {y:340,f:()=>{R(247,320,2,17,'#2b2433');R(243,337,10,2,'#2b2433');box(240,308,16,13,'#fff3c4');R(242,310,12,9,'#ffe08a')}},
   {y:142,f:t=>plant(126,142,t)},{y:142,f:t=>plant(316,142,t)},{y:266,f:t=>plant(272,266,t)},{y:264,f:t=>plant(366,264,t)},
 ];
 
 /* ── 人物移動 ──────────────────────────── */
 const actors=new Map(); let data=null, picked=null;
 const doneKeys=new Set(JSON.parse(localStorage.getItem('officeDone')||'[]'));
-const seatOf=k=>{let i=SEAT.indexOf(k);if(i<0){SEAT.push(k);i=SEAT.length-1}return i};
+const seatOf=k=>{let i=SEAT.indexOf(k);if(i<0){i=SEAT.indexOf(null);if(i<0)i=SEAT.length;SEAT[i]=k}return i};
+const crew=k=>!!data&&data.agents.some(a=>a.key===k&&a.team==='video');
 function eff(a){ // 使用者標示處理過的，就回到原本的狀態
   return a.needId&&doneKeys.has(a.needId)?Object.assign({},a,{needId:null,items:[]},a.after||{status:'rest'}):a;
 }
@@ -207,7 +225,8 @@ function place(){
     }
   }
 }
-const zoneOf=a=>({decision:'decision',help:'help',talk:'talk',wait:'wait',rest:'rest'})[a.status]||'desk';
+// 影片室的人：自己人討論就在影片室，沒事就待在自己位子
+const zoneOf=a=>a.team==='video'&&a.status==='rest'?'desk':a.team==='video'&&a.status==='talk'&&crew(a.partner)?'film':({decision:'decision',help:'help',talk:'talk',wait:'wait',rest:'rest'})[a.status]||'desk';
 let lastT=0;
 function step(t){
   const dt=Math.min(120,t-lastT); lastT=t;
@@ -245,7 +264,7 @@ function person(ac,t){
   g.drawImage(sprite(a.key,dir,pose,blink,talk),Math.round(ac.x)-11,Math.round(ac.y)-28-up+br);
   ac.top=Math.round(ac.y)-26-up;
 }
-const SHORT={android:'Android',builder:'裝潢'};   // 手機上名牌放不下的用短名
+const SHORT={android:'Android',builder:'裝潢',youtube:'總監',vwriter:'編劇',veditor:'剪輯',vreview:'審查'};   // 手機上名牌放不下的用短名
 let scale=2,css=2;
 function fit(){
   const dpr=window.devicePixelRatio||1,w=$('stageWrap').clientWidth-8;
@@ -254,7 +273,7 @@ function fit(){
   css=scale/dpr; cv.width=Math.round(W*scale);cv.height=Math.round(H*scale);$('stage').classList.toggle('tiny',css<1.25);cv.style.width=W*css+'px';cv.style.height=H*css+'px';
   for(const z of document.querySelectorAll('.zone')){z.style.left=z.dataset.x*css+'px';z.style.top=z.dataset.y*css+'px'}
 }
-for(const [t,x,y] of[['會議桌',60,62],['協助櫃台',162,61],['你的辦公桌',256,111],['審查櫃台',340,51],['休息區',334,146]]){
+for(const [t,x,y] of[['會議桌',60,62],['協助櫃台',162,61],['你的辦公桌',256,111],['審查櫃台',340,51],['休息區',334,146],['影片室',226,281]]){
   const z=document.createElement('div');z.className='zone';z.textContent=t;z.dataset.x=x;z.dataset.y=y;$('layer').append(z)}
 
 function draw(t){
@@ -402,7 +421,7 @@ function render(){
   const mine=waiting(), n=need.filter(a=>!(mine&&a.key==='chief')).length+mine;
   document.title=(n?`(${n}) `:'')+'課約辦公室';
   $('goalBox').style.setProperty('--o',n?3:0);   // 手機上：有人等你回覆時，目標往後排
-  renderGoals(); renderBots(); renderRelease(); renderBoard(); renderHand(); renderCost();
+  renderGoals(); renderBots(); renderRelease(); renderFilm(); renderBoard(); renderHand(); renderCost();
   const count={};list.forEach(a=>count[a.status]=(count[a.status]||0)+1);
   once('chips',count,()=>$('chips').replaceChildren(...Object.entries(ST).map(([k,s])=>{const c=el('span','chip'+(count[k]?'':' zero'));c.style.setProperty('--c',s.c);c.append(el('i'),s.t,el('b','',count[k]||0));return c})));
   once('asks',[need.map(a=>[a.key,a.needId,a.items,a.status,ago(a.since)]),todo,mine],()=>{
@@ -421,10 +440,7 @@ function render(){
     ...data.orders.map(o=>{const l=el('li'),top=el('div','top'),j=o.done?['處理完','#3d7a1f']:o.taken?['總司令收到了','#0f7a70']:['等總司令收','#6d6677'];
       const s=el('span','badge',j[0]);s.style.background=j[1];top.append(s,el('time','',ago(o.at)));l.append(top,el('p','',o.body));
       o.replies.forEach(r=>l.append(el('p','re',r.text)));return l})));
-  once('jobs',data.jobs.map(j=>[j.at,j.state,j.reply,j.more,ago(j.at)]),()=>{const was=$('jobs').querySelector('details'),row=j=>{
-    const l=el('li','job'),top=el('div','top'),s=el('span','badge',JOB[j.state][0]);s.style.background=JOB[j.state][1];
-    top.append(s,el('b','',nameOf(j.to)),j.more?el('span','re',`前面還有 ${j.more} 則`):'',el('time','',ago(j.at)));l.append(top,el('p','',j.title));
-    if(j.reply)l.append(el('p','re','回報：'+j.reply.replace(/^\s*回報\s*[：:]\s*/,'')));return l};
+  once('jobs',data.jobs.map(j=>[j.at,j.state,j.reply,j.more,ago(j.at)]),()=>{const was=$('jobs').querySelector('details'),row=jobRow;
     // 回報超過 6 小時的收起來，先看還在做的
     const old=data.jobs.filter(j=>j.state==='done'&&data.now-(j.doneAt||j.at)>21600), now=data.jobs.filter(j=>!old.includes(j)).sort((a,b)=>(a.state==='done')-(b.state==='done')||b.at-a.at);
     const out=now.length?now.map(row):[el('li','job',old.length?'派出去的都回報了。':'還沒有派工。')];
@@ -435,12 +451,28 @@ function render(){
     const r=el('li','row');r.style.setProperty('--c',ST[a.status].c);
     const c=el('canvas');c.width=22;c.height=30;c.setAttribute('aria-hidden','true');c.getContext('2d').drawImage(sprite(a.key,'down',a.status==='sleep'?'sleep':'stand',false,false),0,0);
     const top=el('div','top'),n=el('button','nm',a.name);n.onclick=()=>pick(a.key);
+    if(a.team==='video')n.append(el('small','team','影片室'));
     top.append(n,el('span','st',a.status==='talk'&&a.partner?`跟${nameOf(a.partner)}討論`:ST[a.status].t),el('time','',ago(a.since)));
     r.append(c,top,el('p','',a.status==='work'&&a.tool&&a.headline!==a.tool?`${a.headline}（${a.tool}）`:a.headline||(a.scheduled?'排程時間到才會上工。':'還沒有紀錄。')));return r})));
   once('talks',data.talks.map(t=>[t.at,ago(t.at)]),()=>$('talks').replaceChildren(...(data.talks.length?data.talks.map(t=>{
     const l=el('li'),top=el('div','top');top.append(el('b','',`${nameOf(t.frm)} → ${nameOf(t.to)}`),el('time','',ago(t.at)));top.lastChild.style.cssText='margin-left:auto;color:var(--mute);font-size:12px';
     l.append(top,el('p','',t.text||'（只有檔案或代碼，沒有文字）'));return l}):[el('li','','最近沒有人傳訊息。')])));
   if(picked)pick(picked,true);
+}
+function jobRow(j){
+  const l=el('li','job'),top=el('div','top'),s=el('span','badge',JOB[j.state][0]);s.style.background=JOB[j.state][1];
+  top.append(s,el('b','',nameOf(j.to)),j.more?el('span','re',`前面還有 ${j.more} 則`):'',el('time','',ago(j.at)));l.append(top,el('p','',j.title));
+  if(j.reply)l.append(el('p','re','回報：'+j.reply.replace(/^\s*回報\s*[：:]\s*/,'')));return l;
+}
+function renderFilm(){
+  const f=data.film; $('filmBox').hidden=!f; if(!f)return;
+  once('film',[f,f.jobs.map(j=>ago(j.at)),ago(f.at)],()=>{
+    $('filmJobs').replaceChildren(...(f.jobs.length?f.jobs.map(jobRow):[el('li','job','總監最近三天沒有派工。')]));
+    const was=[...$('films').querySelectorAll('details')].map(d=>d.open), todo=f.videos.filter(v=>!v.live), pub=f.videos.filter(v=>v.live);
+    const fold=(name,list,open)=>{const d=el('details'),u=el('ul');d.open=open;d.append(el('summary','',name),u);
+      list.forEach(v=>{const l=el('li');l.append(el('b',v.live?'pub':'',v.name),el('p','',v.state),el('p','',v.next?`下一步：${v.next}`:''));u.append(l)});return d};
+    $('films').hidden=!f.videos.length;
+    $('films').replaceChildren(...(todo.length?[fold(`還沒公開或還要處理　${todo.length} 支`,todo,was.length?was[0]:true)]:[]),...(pub.length?[fold(`已經公開　${pub.length} 支`,pub,!!was[1])]:[]))});
 }
 const waiting=()=>data&&data.board?data.board.signs.filter(s=>s.state==='wait').length:0;
 const when=t=>new Date(t*1000).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
@@ -481,23 +513,27 @@ function renderCost(){
       el('p','foot',`這是換算金額，你付的是 Claude 方案的月費，不會照這個數字收錢。定價查於 ${mday(u.priced)}。`+(u.unknown.length?`有些模型查不到定價，沒算進去：${u.unknown.join('、')}`:'')));
   });
 }
-const GOAL={rank:'第一名',paid:'有人付費'};
+const GOAL={rank:'搜尋排名',paid:'有人付費',start:'加了學生'};
 function renderGoals(){
   const o=data.goals; $('goalBox').hidden=!o; if(!o)return;
-  const cards=k=>(data.board?data.board.cards:[]).filter(c=>c.goal===k&&c.state!=='done'&&c.state!=='drop').map(c=>c.title);
-  const late=x=>x&&data.now-x.at>7*86400;
-  once('goals',[o,cards('rank'),cards('paid'),late(o.paid),late(o.teachers)],()=>{
+  const cards=k=>(data.board?data.board.cards:[]).filter(c=>c.goal===k&&c.state!=='done'&&c.state!=='drop'&&c.state!=='hold').map(c=>c.title);
+  const late=x=>x&&data.now-x.at>8*86400, K=['paid','start','rank'];
+  once('goals',[o,K.map(cards),late(o.paid),late(o.started)],()=>{
     $('goalAt').textContent=o.at?`名次每天自動查，${when(o.at)}`:'';
     const box=(t,big,to,lines,work)=>{const d=el('div','goal'),n=el('div','now');n.append(el('b','',big),el('span','',to));d.append(el('h3','',t),n,...lines);
-      d.append(el('p','',work.length?`正在為它做：${work.join('、')}`:'還沒有任務卡是為了這個目標。'));return d};
-    const [ip,an]=['iPhone','Android'].map(n=>o.rank.find(r=>r.name===n)), pos=r=>r.pos?`第 ${r.pos} 名`:`前 ${r.of} 名沒有`;
-    const a=[]; if(ip){const s=[];if(ip.first)s.push(`${mday(ip.first[0])} 是${ip.first[1]?`第 ${ip.first[1]} 名`:'榜外'}`);if(ip.pos!==1&&ip.top)s.push(`現在第 1 是「${ip.top}」`);if(s.length)a.push(el('p','',s.join('，')))}
-    if(an)a.push(el('p','',`Android：${pos(an)}`));
-    const b=[]; if(o.paid)b.push(el('p',late(o.paid)?'late':'',o.paid.how+(late(o.paid)?'。超過一週沒更新了。':'')));
-    if(o.teachers){const t=o.teachers,m=el('div','meter'),i=el('i');i.style.width=Math.min(100,t.n/(t.of||10)*100)+'%';m.append(i);
-      b.push(el('p',late(t)?'late':'',`先有 ${t.of||10} 位真的在用的老師：${t.n} 位${t.by?`，${mday(t.by)} 前`:''}`),m)}
-    $('goals').replaceChildren(box('台灣家教學生管理 App 第一名',ip?pos(ip):'還沒查',`目標第 1 名，看 iPhone 搜「${o.word}」`,a,cards('rank')),
-      box('真的有外部用戶付費訂閱',o.paid?`${o.paid.n} 人`:'還沒記','目標先有第 1 人',b,cards('paid')))});
+      if(work.length)d.append(el('p','',`正在為它做：${work.join('、')}`));return d};
+    const from=x=>el('p',late(x)?'late':'',x.how+(late(x)?'。超過一週沒更新了。':''));
+    const pos=r=>!r?'還沒查':r.pos?`第 ${r.pos}`:'榜外', main=n=>o.rank.find(r=>r.name===n), ip=main('iPhone'), an=main('Android'), top=ip&&an&&ip.pos===1&&an.pos===1;
+    const s=o.started, bar=[]; if(s){const m=el('div','meter'),i=el('i');i.style.width=Math.min(100,s.n/s.of*100)+'%';m.append(i);bar.push(m,from(s))}
+    const t=el('table','ranks'),row=(w,a,b,goal,tag='td')=>{const r=el('tr');r.append(el(tag==='th'?'th':'td','',w));
+      for(const x of[a,b]){const c=el(tag,'',tag==='th'?x:pos(x));if(tag==='td')c.className=x&&x.pos&&x.pos<=goal?'ok':'no';r.append(c)}r.append(el(tag,'',tag==='th'?goal:goal===1?'第 1':`前 ${goal}`));t.append(r)};
+    row('搜尋的詞','iPhone','Google Play','目標','th'); row(o.word,ip,an,1); (o.words||[]).forEach(w=>row(w.word,w.iPhone,w.Android,o.near));
+    const cells=(o.words||[]).flatMap(w=>[w.iPhone,w.Android]), hit=cells.filter(x=>x&&x.pos&&x.pos<=o.near).length;
+    const first=[]; if(ip&&ip.first)first.push(el('p','',`「${o.word}」${mday(ip.first[0])} 在 iPhone 是${ip.first[1]?`第 ${ip.first[1]} 名`:'榜外'}`));
+    $('goals').replaceChildren(
+      box('主要目標：有外部用戶付費',o.paid?`${o.paid.n} 人`:'還沒記','先有第 1 位',o.paid?[from(o.paid)]:[],cards('paid')),
+      box('中間目標：老師裝了有加學生',s?`${s.n} 台`:'還沒記',s?`近 30 天用過、已加學生，${mday(s.by)} 前要有 ${s.of} 台`:'',bar,cards('start')),
+      box('搜尋目標：守住第 1，其他詞進前 '+o.near,top?'守住第 1 名':ip&&ip.pos?`第 ${ip.pos} 名`:'榜外',cells.length?`其他詞 ${cells.length} 個名次，${hit} 個達標`:'',[t,...first],cards('rank')))});
 }
 function renderBots(){
   const o=data.bots; $('botBox').hidden=!o; if(!o)return;
@@ -625,6 +661,7 @@ async function poll(){
     else{const r=await fetch('/api/state',{cache:'no-store'}); if(!r.ok)throw 0; next=await r.json()}
     data=next; fails=0; render(); newMail();
     $('live').className='';if(!cv.dataset.ok){cv.dataset.ok=1;fit()}$('live').textContent='更新 '+new Date().toLocaleTimeString('zh-TW',{hour12:false});
+    const ph=data.phone;if(!REMOTE&&ph&&ph.bad&&data.now-ph.bad>180){$('live').className='off';$('live').textContent+=`，手機版 ${(data.now-ph.bad)/60|0} 分鐘沒更新（${ph.why}）`}
     if(REMOTE&&data.stale){$('live').className='off';$('live').textContent=`Mac 已經 ${data.stale} 分鐘沒回報，可能關機或睡著了`}
   }catch(e){ if(++fails>1){$('live').className='off';$('live').textContent=REMOTE?'連不上，請檢查網路':'連不上辦公室，請重新打開「打開辦公室」'} if(e&&!REMOTE)console.error(e) }
   setTimeout(poll,REMOTE?REMOTE.every:2000);
