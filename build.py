@@ -177,6 +177,10 @@ def load_articles():
         meta["body"] = by_live(raw[m.end():])
         # "live" 寫哪些版本上架會動到這篇的內容,上架那天自動當成更新日期
         meta["updated"] = max([meta.get("updated", meta["date"])] + [LIVE[k] for k in meta.get("live", [])])
+        # 文章的問答寫在第一行的 "faq":{{FAQ}} 換成畫面上的問答,同一份也給 Google
+        assert ("{{FAQ}}" in meta["body"]) == bool(meta.get("faq")), name
+        meta["body"] = meta["body"].replace("{{FAQ}}", "\n".join(
+            "<h3>%s</h3>\n<p>%s</p>" % (html.escape(f["q"]), html.escape(f["a"])) for f in meta.get("faq", [])))
         meta.setdefault("group", ARTICLE_GROUPS[0])
         assert meta["group"] in ARTICLE_GROUPS, name
         found[meta["slug"]] = meta
@@ -688,7 +692,7 @@ for a in articles:
     others = [next(x for x in articles if x["slug"] == s) for s in a["related"]]  # 每篇自己指定,每篇都要有人連過去
     article_body, video_ld = with_videos(a["body"], UP)
     page = page_head(a["title"] + "｜課約", a["description"], url, image, 720, 900, "article",
-                     [ld_article, ld_crumbs] + video_ld)
+                     [ld_article, ld_crumbs] + ([faq_ld(a["faq"])] if a.get("faq") else []) + video_ld)
     page += '<nav class="crumbs"><a href="' + UP + '">課約</a> &rsaquo; <a href="./">教學文章</a></nav>\n'
     page += '<article>\n<h1>' + e(a["title"]) + '</h1>\n' + ACCENT + '\n'
     page += '<p class="meta">課約教學文章 &middot; 更新日期 <time datetime="' + day + '">' + day + '</time></p>\n'
