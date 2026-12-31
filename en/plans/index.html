@@ -11,14 +11,14 @@
 <link rel="alternate" hreflang="en" href="https://keyueapp.com/en/plans/">
 <link rel="alternate" hreflang="ja" href="https://keyueapp.com/ja/plans/">
 <link rel="alternate" hreflang="x-default" href="https://keyueapp.com/en/plans/">
-<meta name="description" content="The free version of Keyue covers 5 students and 1 group class. The full version adds unlimited students, totals for every month, hired teachers and Excel export.">
+<meta name="description" content="The free version of Keyue covers 5 students and 1 group class. The full version adds unlimited students, totals for every month, pay for other teachers and Excel export.">
 <link rel="canonical" href="https://keyueapp.com/en/plans/">
 <meta name="apple-itunes-app" content="app-id=6839103093">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Keyue">
 <meta property="og:title" content="Free and full versions compared | Keyue">
-<meta property="og:description" content="The free version of Keyue covers 5 students and 1 group class. The full version adds unlimited students, totals for every month, hired teachers and Excel export.">
+<meta property="og:description" content="The free version of Keyue covers 5 students and 1 group class. The full version adds unlimited students, totals for every month, pay for other teachers and Excel export.">
 <meta property="og:url" content="https://keyueapp.com/en/plans/">
 <meta property="og:image" content="https://keyueapp.com/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -321,6 +321,8 @@ section.band { background: var(--band); }
 .entries time { display: block; font-weight: 600; }
 .entries small { color: var(--slate); font-size: 14px; }
 .entries p { color: var(--slate); font-size: 16px; }
+.entries .shot { display: block; width: 220px; height: auto; margin-top: 16px; border-radius: 22px; border: 1px solid var(--line); }
+.entries .todo { padding: 90px 20px; border-style: dashed; color: var(--slate); font-size: 14px; }
 
 /* 首頁的更新日誌:左邊標題,右邊最新 3 則 */
 .news .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 64px; padding-top: 88px; padding-bottom: 88px; }
@@ -443,7 +445,7 @@ section.band { background: var(--band); }
 </style>
 </head>
 <body>
-<div class="notice"><a href="../faq/">New on iPhone: payment reminders, a week view and expenses</a><button type="button" aria-label="Dismiss notice">&times;</button></div>
+<div class="notice"><a href="../faq/">Now on Android in the US, Japan, Hong Kong, Singapore and Malaysia</a><button type="button" aria-label="Dismiss notice">&times;</button></div>
 <header class="sitebar"><div class="sb-in">
   <a class="sb-brand" href="../"><img src="../../icon-192.png" alt="" width="30" height="30">Keyue</a>
   <nav class="sb-nav" aria-label="Main menu">
@@ -463,7 +465,7 @@ section.band { background: var(--band); }
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-overseas-1.9.0';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
@@ -493,7 +495,7 @@ section.band { background: var(--band); }
       <tr><th scope="row">Progress report</th><td>Last 10 lessons</td><td>Choose any period</td></tr>
       <tr><th scope="row">Expenses and net income</th><td><span class="yes" role="img" aria-label="Included"></span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
       <tr><th scope="row">Automatic monthly expenses</th><td><span aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
-      <tr><th scope="row">Hired teachers, shares and pay</th><td><span aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
+      <tr><th scope="row">Other teachers: shares and pay</th><td><span aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
       <tr><th scope="row">Excel export</th><td><span aria-label="Not included">–</span></td><td><span class="yes" role="img" aria-label="Included"></span></td></tr>
     </tbody>
   </table></div>

@@ -321,6 +321,8 @@ section.band { background: var(--band); }
 .entries time { display: block; font-weight: 600; }
 .entries small { color: var(--slate); font-size: 14px; }
 .entries p { color: var(--slate); font-size: 16px; }
+.entries .shot { display: block; width: 220px; height: auto; margin-top: 16px; border-radius: 22px; border: 1px solid var(--line); }
+.entries .todo { padding: 90px 20px; border-style: dashed; color: var(--slate); font-size: 14px; }
 
 /* 首頁的更新日誌:左邊標題,右邊最新 3 則 */
 .news .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 64px; padding-top: 88px; padding-bottom: 88px; }
@@ -443,7 +445,7 @@ section.band { background: var(--band); }
 </style>
 </head>
 <body>
-<div class="notice"><a href="../faq/">iPhone版の新機能：お支払い案内、週間表示、支出の記録</a><button type="button" aria-label="お知らせを閉じる">&times;</button></div>
+<div class="notice"><a href="../faq/">Android版が日本でもダウンロードできるようになりました</a><button type="button" aria-label="お知らせを閉じる">&times;</button></div>
 <header class="sitebar"><div class="sb-in">
   <a class="sb-brand" href="../"><img src="../../icon-192.png" alt="" width="30" height="30">Keyue</a>
   <nav class="sb-nav" aria-label="メインメニュー">
@@ -463,7 +465,7 @@ section.band { background: var(--band); }
 </div></header>
 <script>
 (function () {
-  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-1.9.0';
+  var n = document.querySelector('.notice'), d = document.querySelector('.sb-lang'), key = 'notice-overseas-1.9.0';
   function seen(v) { try { return v ? localStorage.setItem(key, v) : localStorage.getItem(key); } catch (e) { return null; } }
   if (n) {
     if (seen()) n.remove();
@@ -484,7 +486,7 @@ section.band { background: var(--band); }
     <p class="tag">予定と出席</p>
     <h2>アプリを開くと、今日のレッスンが並んでいます</h2>
     <p class="lede">生徒の名前の下に、時間と回数が出ます。レッスン後に「出席」を押すと、月謝の生徒は今月の回数が進み、回数券の生徒は残りが1回減ります。</p>
-    <ul class="ticks"><li>回数券は残り2回以下になると赤い文字になるので、早めに更新を案内できます</li><li>グループクラスはまとめて出席にできます</li><li>カレンダーで1か月分の予定を確認できます</li></ul>
+    <ul class="ticks"><li>回数券は残り2回以下になると赤い文字になるので、早めに更新を案内できます</li><li>グループクラスはまとめて出席にできます</li><li>カレンダーで1か月分の予定を確認できます</li><li>回数券の途中から使い始めるときは、生徒の追加画面で「現在の残り回数」を入力すると、続きから数えられます<br><small>今はAndroid版のみです。iPhone版でも、次のアップデートで使えるようになります。</small></li></ul>
   </div>
   <div class="panel two"><div class="phone "><img src="../../img/ja/today.jpg" loading="lazy" width="680" height="1478" alt="今日のレッスン一覧：陽翔さん、16:00～17:00、今月1／4回"></div><div class="phone "><img src="../../img/ja/month.jpg" loading="lazy" width="680" height="1478" alt="カレンダー：日付の下の数字はその日のレッスン数"></div></div>
 </div></section>

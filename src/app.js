@@ -752,7 +752,7 @@
     h += group("語言與幣別", lc("語言", "繁體中文") + lc("幣別", "台幣 NT$"),
       "App 可以換成英文或日文,幣別可以選美元或日圓。網頁上只有繁體中文和台幣。");
     h += group("完整版", lc("狀態", "完整版(示範版全部開放)"),
-      "App 的免費版可以管理 5 位學生、1 個團班。升級完整版(季訂、年訂或買斷)後學生與團班無上限,還有外聘師資與拆帳、匯出 Excel 報表。價格以 App Store 或 Google Play 為準。");
+      "App 的免費版可以管理 5 位學生、1 個團班{{IF ios-1.10.0|android-1.10.0}}、1 間合作教室{{END}}。升級完整版(季訂、年訂或買斷)後學生與團班無上限,還有外聘師資與拆帳、匯出 Excel 報表。價格以 App Store 或 Google Play 為準。");
     h += group("AI 課後回報", lc("目前引擎", "範本模式(網頁示範)"),
       "iOS App 在支援 Apple Intelligence 的 iPhone 上,可以按麥克風說今天的重點,由手機上的 AI 整理成給家長的話;語音與 AI 都不離開手機。網頁示範版只有範本模式。");
     h += group("資料", rowBtn("備份到「檔案」", "drive", "backup") + rowBtn("從備份還原", "undo", "restorePick") +
@@ -1083,25 +1083,26 @@
     { id: "pending", icon: "checklist", title: "待確認", sum: "時間已經過了、卻還沒登記的課,會自動列在這裡。",
       steps: ["按左上角的清單圖示",
         "列出過去 14 天排過、但沒有簽到也沒有記請假的課",
-        "每一筆可以補登:已上課、請假、老師取消或缺席"],
+        "每一筆可以補登:已上課、請假、老師取消或缺席"{{IF ios-1.10.0|android-1.10.0}},
+        "先買堂數的學生,加進課約之前的課收在最下面,要補登再按開(網頁示範版沒有分開收)"{{END}}],
       where: "今日頁左上角",
       note: "外聘老師不裝 App,通常上完課傳訊息跟你說——就在這裡補登,漏掉的課不會安靜地不見。" },
-    { id: "makeup", icon: "calplus", title: "補課與加課", sum: "不在每週時段上的課,排一堂臨時課;簽到時照樣扣堂。",
+    { id: "makeup", icon: "calplus", title: "補課與加課", sum: "不在每週時段上的課,{{IF ios-1.10.0|android-1.10.0}}排一堂臨時課;上完課照常簽到。{{ELSE}}排一堂臨時課;簽到時照樣扣堂。{{END}}",
       steps: ["學生請假後,在今日頁長按他,選「安排補課…」:學生和班級都已帶好",
         "或按今日頁右上角的「補課或加課」,自己選學生、日期與時間",
         "表單上的「推薦時間」會列出三個空檔:避開學生和老師當天的其他課,優先挑他平常的時間,點一下就填好",
-        "那天它會出現在今日頁與月曆,標著「補課」或「加課」,按「簽到」扣一堂",
-        "學生在上團班的話,可以選「算在」那個班:用班級單價、扣班的堂數包",
+        "那天它會出現在今日頁與月曆,{{IF ios-1.10.0|android-1.10.0}}標著「補課」或「加課」,上完課按「簽到」{{ELSE}}標著「補課」或「加課」,按「簽到」扣一堂{{END}}",
+        "學生在上團班的話,{{IF ios-1.10.0|android-1.10.0}}可以選「算在」那個班:費用跟平常的團班課一樣{{ELSE}}可以選「算在」那個班:用班級單價、扣班的堂數包{{END}}",
         "不上了:長按那一堂,選「刪除這堂臨時課」"],
       where: "今日頁右上角,或長按請假的學生",
-      note: "補課與加課都扣堂,分開記是為了對帳頁的「其中補課」。時間過了還沒登記,會進「待確認」。" },
+      note: "{{IF ios-1.10.0|android-1.10.0}}補課與加課分開記,對帳頁才看得出「其中補課」有幾堂。{{ELSE}}補課與加課都扣堂,分開記是為了對帳頁的「其中補課」。{{END}}時間過了還沒登記,會進「待確認」。" },
     { id: "move", icon: "calplus", title: "調課", sum: "只把某一堂移到別的時間,每週時段不變。",
       steps: ["在今日頁(或月曆的那一天)長按學生,選「調課…」",
         "選要改到的日期與時間(或點「推薦時間」),按「儲存」",
-        "原本那一堂會寫「已調到…」:不扣堂、不算請假",
-        "新的時間那天會出現一堂標著「調課」的課,照常簽到扣堂",
+        "{{IF ios-1.10.0|android-1.10.0}}原本那一堂會寫「已調到…」:不算上課,也不算請假{{ELSE}}原本那一堂會寫「已調到…」:不扣堂、不算請假{{END}}",
+        "新的時間那天會出現一堂{{IF ios-1.10.0|android-1.10.0}}標著「調課」的課,照常簽到{{ELSE}}標著「調課」的課,照常簽到扣堂{{END}}",
         "不調了:長按任一堂,選「取消調課」,回到原本的時間",
-        "團班的課:長按班上任一位,選「整班調課…」,全班一起移;新的那堂仍算在班上(班級單價、班的堂數包、班上的老師)"],
+        "團班的課:長按班上任一位,選「整班調課…」,全班一起移;{{IF ios-1.10.0|android-1.10.0}}新的那堂仍算在班上,老師也不變{{ELSE}}新的那堂仍算在班上(班級單價、班的堂數包、班上的老師){{END}}"],
       where: "今日頁或月曆,長按學生",
       note: "要長期換時間(例如以後都改週五),到學生頁或團班的「編輯」改每週時段。" },
     { id: "remind", icon: "bell", title: "課前提醒", sum: "上課前傳一張提醒小卡給家長。",
@@ -1300,11 +1301,11 @@
       group("", picker("sid", "學生", [["", "請選擇"]].concat(studs.map(function (x) { return [x.id, x.name]; })), d.studentId || "") +
         (trial ? lc("類型", "體驗課") : segField("kind", [["makeup", "補課"], ["regular", "加課"]], d.kind || "makeup")),
         trial ? "體驗中的學生上的是體驗課:不扣堂,以體驗價算收入。" : d.studentId && onFee(student(d.studentId)) ? "排好補課就用掉一次補課額度,先用最快到期的。"
-          : "補課與加課都會扣一堂。分開記,對帳頁才看得出這個月補了幾堂。") +
+          : "{{IF ios-1.10.0|android-1.10.0}}補課與加課都跟平常上課一樣,算一堂。分開記{{ELSE}}補課與加課都會扣一堂。分開記{{END}},對帳頁才看得出這個月補了幾堂。") +
       group("", dateField("date", "日期", iso(d.day || T)) + timeField("start", "開始時間", d.start) +
         picker("min", "單堂時長", durOpts(), d.minutes || 60)) +
       (mine.length ? group("", picker("cls", "算在", [["", "個別課"]].concat(mine.map(function (c) { return [c.id, c.name]; })), d.classId || ""),
-        "算在班上:用班級單價、扣這個班的堂數包、由班上的老師授課。") : "") +
+        "{{IF ios-1.10.0|android-1.10.0}}算在班上:費用跟平常的團班課一樣,由班上的老師授課。{{ELSE}}算在班上:用班級單價、扣這個班的堂數包、由班上的老師授課。{{END}}") : "") +
       when("cls=", group("", picker("teacher", "授課老師", teacherOpts(), "me") + itemPickers("teacher", "", null, null))) +
       studs.map(function (x) { return when("sid=" + x.id, suggestGroup(x.id, null, d.minutes || 60, d.day || T)); }).join(""));
   }
@@ -1327,7 +1328,7 @@
       '<input type="hidden" name="sid" value="' + d.studentId + '"><input type="hidden" name="from" value="' + d.from +
         '"><input type="hidden" name="fromStart" value="' + d.start + '"><input type="hidden" name="slot" value="' + d.slotId + '">' +
       group("", lc("學生", esc(st.name)) + lc("原本", dateText(d.fromDay) + " " + d.start),
-        "只移這一堂,每週時段不變。原本那一堂不扣堂、不算請假;新的時間照常簽到扣堂。") +
+        "只移這一堂,每週時段不變。{{IF ios-1.10.0|android-1.10.0}}原本那一堂不算上課,也不算請假;新的時間照常簽到。{{ELSE}}原本那一堂不扣堂、不算請假;新的時間照常簽到扣堂。{{END}}") +
       group("", dateField("date", "改到", iso(d.day)) + timeField("start", "開始時間", d.start) +
         picker("min", "單堂時長", durOpts(), d.minutes || 60)) +
       group("", picker("teacher", "授課老師", teacherOpts(), d.teacherId || "me") +
@@ -1341,7 +1342,7 @@
       '<input type="hidden" name="cid" value="' + d.cid + '"><input type="hidden" name="from" value="' + d.from +
         '"><input type="hidden" name="fromStart" value="' + d.start + '">' +
       group("", lc("團班", esc(c.name)) + lc("成員", n + " 位") + lc("原本", dateText(d.fromDay) + " " + d.start),
-        "全班一起移到新的時間,每週時段不變。原本那一堂不扣堂、不算請假;新的時間照常算在班上:班級單價、扣班的堂數包、由班上的老師上。") +
+        "全班一起移到新的時間,每週時段不變。{{IF ios-1.10.0|android-1.10.0}}原本那一堂不算上課,也不算請假;新的那一堂跟平常的團班課一樣算,老師也不變。{{ELSE}}原本那一堂不扣堂、不算請假;新的時間照常算在班上:班級單價、扣班的堂數包、由班上的老師上。{{END}}") +
       group("", dateField("date", "改到", iso(d.day)) + timeField("start", "開始時間", d.start) +
         picker("min", "單堂時長", durOpts(), d.minutes || 60)) +
       suggestGroup(null, c.teacherId || null, d.minutes || 60, d.day, c));

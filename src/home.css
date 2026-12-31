@@ -135,7 +135,9 @@ section.band { background: var(--band); }
 .entries time { display: block; font-weight: 600; }
 .entries small { color: var(--slate); font-size: 14px; }
 .entries p { color: var(--slate); font-size: 16px; }
-
+{{IF ios-1.10.0|android-1.10.0}}.entries .shot { display: block; width: 220px; height: auto; margin-top: 16px; border-radius: 22px; border: 1px solid var(--line); }
+.entries .todo { padding: 90px 20px; border-style: dashed; color: var(--slate); font-size: 14px; }
+{{END}}
 /* 首頁的更新日誌:左邊標題,右邊最新 3 則 */
 .news .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 64px; padding-top: 88px; padding-bottom: 88px; }
 .news .link, .news .lede { margin-top: 12px; }

@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # 預覽時不要改檔案,用環境變數:KEYUE_LIVE="ios-1.8.0=2026-12-28,android-1.8.0=2026-12-29" python3 build.py
 LIVE = json.loads(io.open(os.path.join(HERE, "src", "live.json"), encoding="utf-8").read())
 LIVE.update(x.split("=") for x in os.environ.get("KEYUE_LIVE", "").split(",") if x)
-RELEASE_DAY = max(LIVE.values())  # 最近一次上架的日期,給 sitemap 用
+RELEASE_DAY = max(d for k, d in LIVE.items() if k != "android-overseas")  # 最近一次上架的日期,給 sitemap 用;Android 海外開放只影響英日文頁
 
 
 def is_live(rule):
@@ -103,7 +103,22 @@ def log_list(rows):
     return "    <ol class=\"entries\">\n" + "\n".join(rows) + "\n    </ol>"
 
 
-log_html = log_list(log_rows)
+def log_shots(rows):
+    # "image" 是 img/ 裡的 App 畫面,只放更新日誌頁,首頁不放。圖還沒拍好就先不放;預覽時設 KEYUE_SHOTS=1 會留一格寫著缺圖
+    out = []
+    for x, row in zip(log, rows):
+        if "image" in x:
+            if os.path.exists(os.path.join(HERE, "img", x["image"])):
+                shot = '<img class="shot" src="../img/%s" loading="lazy" width="680" height="%d" alt="%s">' % (x["image"], x["height"], html.escape(x["alt"]))
+            else:
+                print("  缺圖 img/%s(更新日誌 %s)" % (x["image"], x["version"]))
+                shot = '<div class="shot todo">這裡放一張畫面：%s</div>' % html.escape(x["alt"]) if os.environ.get("KEYUE_SHOTS") else ""
+            row = row.replace("</p></div></li>", "</p>" + shot + "</div></li>")
+        out.append(row)
+    return out
+
+
+log_html = log_list(log_shots(log_rows))
 home = home.replace("{{LOG}}", log_list(log_rows[:3]))
 
 # ---------- 影片 ----------
@@ -160,6 +175,8 @@ def load_articles():
         assert m, name
         meta = json.loads(m.group(1))
         meta["body"] = by_live(raw[m.end():])
+        # "live" 寫哪些版本上架會動到這篇的內容,上架那天自動當成更新日期
+        meta["updated"] = max([meta.get("updated", meta["date"])] + [LIVE[k] for k in meta.get("live", [])])
         meta.setdefault("group", ARTICLE_GROUPS[0])
         assert meta["group"] in ARTICLE_GROUPS, name
         found[meta["slug"]] = meta
@@ -282,6 +299,8 @@ def site_part(name, up, here="", lang="zh", notice=True):
     text = src(name)
     if not notice:
         text = re.sub(r"<!--NOTICE-->.*?<!--/NOTICE-->", "", text, flags=re.S)
+    elif lang != "zh" and is_live("android-overseas"):  # 英日文的公告換了,關過舊公告的人也要看得到
+        text = text.replace("key = 'notice-", "key = 'notice-overseas-")
     if here == "privacy.html":  # 隱私權頁不提 iOS、Android,只留「下載」
         text = re.sub(r"<!--STORES-->.*?<!--/STORES-->", "", text, flags=re.S)
     text = text.replace("<!--STORES-->", "").replace("<!--/STORES-->", "")
@@ -585,7 +604,7 @@ for code in ("en", "ja"):
     home_body = re.sub(r"^<main>\n|</main>\n", "", home).replace("<!--NOTE-->", note % e(t["note_demo"]))
     home_app = dict(ld[2], name="Keyue", alternateName=["課約", "TutorLedger"], description=t["pages"][""][1],
                     url=lang_url(code, ""), featureList=t["features"])
-    if code == "en":  # iPhone 版 1.1.0 起有英文、美國可以下載;Android 只在台灣
+    if code == "en":  # iPhone 版 1.1.0 起有英文、美國可以下載;Android 海外看 android-overseas
         stores = [STORE_BY_LANG["en"], GOOGLE_PLAY]
         home_app.update(inLanguage=["en", "ja", "zh-Hant-TW"], countriesSupported="US, JP, HK, SG, MY, TW", downloadUrl=stores, installUrl=stores,
                         offers={"@type": "Offer", "price": "0", "priceCurrency": "USD"},
@@ -777,7 +796,7 @@ for a in articles:
 for path in [""] + [videos[n]["slug"] + ".html" for n in WATCH]:
     pages.append(("videos/" + path, VIDEO_DAY))
 # 這幾頁有跟著上架日期換的句子
-pages = [(p, max(d, RELEASE_DAY) if p in ("", "updates/", "demo/", "features/", "plans/", "faq/", "articles/tutor-app-comparison.html")
+pages = [(p, max(d, RELEASE_DAY, LIVE["android-overseas"] if p.startswith(("en/", "ja/")) else "") if p in ("", "updates/", "demo/", "features/", "plans/", "faq/", "articles/tutor-app-comparison.html")
           or p.startswith(("en/", "ja/")) and "privacy" not in p else d)
          for p, d in pages]
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'

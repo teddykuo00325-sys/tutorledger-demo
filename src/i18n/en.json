@@ -2,7 +2,7 @@
  "strings": {
   "課約：家教學生管理與堂數帳本 App": "Keyue (課約): lesson tracking for private tutors",
   "免費下載": "Free download",
-  "台灣人開發，全繁體中文。iPhone 和 Android 都能用。": "Made in Taiwan. The iPhone app is in English and works in your local currency. You can download it in the US, Japan, Hong Kong, Singapore, Malaysia and Taiwan. The Android app is only in Taiwan for now{{IF !android-1.8.0}}, in Traditional Chinese{{END}}.",
+  "台灣人開發，全繁體中文。iPhone 和 Android 都能用。": "Made in Taiwan. {{IF android-overseas}}The iPhone and Android apps are in English and work in your local currency. You can download them in the US, Japan, Hong Kong, Singapore, Malaysia and Taiwan.{{ELSE}}The iPhone app is in English and works in your local currency. You can download it in the US, Japan, Hong Kong, Singapore, Malaysia and Taiwan. The Android app is only in Taiwan for now.{{END}}",
   "2026年11月26日": "Nov 26, 2026",
   "週四": "Thu",
   "小明": "Emma",
@@ -62,10 +62,10 @@
   "iPhone 版": "iPhone",
   "iOS 17 以上，iPad 也能用": "iOS 17 or later. Works on iPad too.",
   "Android 版": "Android",
-  "Android 7.0 以上": "Android 7.0 or later. Taiwan only{{IF !android-1.8.0}}, in Traditional Chinese{{END}}.",
+  "Android 7.0 以上": "Android 7.0 or later.{{IF !android-overseas}} Taiwan only.{{END}}",
   "用手機掃描": "Scan with your phone",
   "會打開你手機的商店": "Opens the store for your phone",
-  "「AI 整理回報」要用支援 Apple Intelligence 的 iPhone，Android 版用範本產生回報。": "The iPhone app is on the App Store in the US, Japan, Hong Kong, Singapore, Malaysia and Taiwan. The Android app is on Google Play in Taiwan only. AI-written reports need an iPhone with Apple Intelligence; Android uses templates.",
+  "「AI 整理回報」要用支援 Apple Intelligence 的 iPhone，Android 版用範本產生回報。": "{{IF android-overseas}}Keyue is on the App Store and Google Play in the US, Japan, Hong Kong, Singapore, Malaysia and Taiwan.{{ELSE}}The iPhone app is on the App Store in the US, Japan, Hong Kong, Singapore, Malaysia and Taiwan. The Android app is on Google Play in Taiwan only.{{END}} AI-written reports need an iPhone with Apple Intelligence; Android uses templates.",
   "切換示範畫面": "Switch the sample screen",
   "今日課清單：小明 16:00 到 17:00，剩 9 堂": "Today's lessons: Emma, 4:00 to 5:00 PM, 9 lessons left",
   "課後回報卡：剩餘 8 堂、每週時段、下次上課時間與給家長的話": "Lesson report: 8 lessons left, weekly time, next lesson and a note for the parent",
@@ -81,6 +81,7 @@
   "時間和剩餘堂數排在同一頁，下課按「簽到」就扣一堂。": "Times and remaining lessons are on one screen. Tap “Check in” after class to take one off.",
   "剩 2 堂以下變紅字，記得先跟家長提續費": "The number turns red at two or fewer lessons, so you can bring up renewal in time",
   "團班可以一次全部簽到": "Check in a whole group at once",
+  "堂數用到一半也能開始記，加學生時填「目前還剩幾堂」就能接著扣": "Starting partway through a package? Enter “Lessons left now” when you add the student, and check-ins count down from there",
   "切到月曆，看整個月的課": "Switch to the calendar for the whole month",
   "簽到後，回報卡就做好了": "Checking in also makes the lesson report",
   "今天上了什麼、剩幾堂、下次幾點上課，做成一張圖傳給家長。": "What you covered, lessons left and the next lesson time, in one image for the parent.",
@@ -91,7 +92,7 @@
   "家長一次付 10 堂，錢先進來，課還沒上完。「收款」記進帳，「認列收入」算已經上掉的課。": "A parent pays for 10 lessons up front, so the money arrives before the teaching is done. “Received” is what came in. “Earned” is what you have already taught.",
   "可以往回翻之前的月份": "Go back to earlier months",
   "試上、教材費、請假另外列": "Trial lessons, materials and absences are listed separately",
-  "完整版會算出該付外聘老師多少錢": "The full version works out what you owe hired teachers",
+  "完整版會算出該付外聘老師多少錢": "The full version works out what you owe other teachers",
   "月底對帳怎麼算": "How the totals work (in Chinese)",
   "學生資料留在你的手機": "Student records stay on your phone",
   "學生、家長、金額都不會傳到我們這裡，我們看不到。": "We never receive student names, parent contacts or amounts, so we can't see them.",
@@ -120,8 +121,8 @@
   "手機行事曆": "Phone calendar",
   "課表可以放進手機的行事曆，在課約裡改了時間，行事曆會自動更新。": "Add your lessons to your phone's calendar. Change a time in Keyue and the calendar updates.",
   "團班": "Group classes",
-  "外聘老師與 Excel": "Hired teachers and Excel",
-  "完整版可以算外聘老師的拆帳和薪資，也能匯出 Excel 報表。": "The full version works out hired teachers' shares and pay, and exports to Excel.",
+  "外聘老師與 Excel": "Other teachers and Excel",
+  "完整版可以算外聘老師的拆帳和薪資，也能匯出 Excel 報表。": "The full version works out other teachers' shares and pay, and exports to Excel.",
   "備份與換手機": "Backup and new phones",
   "iPhone 和 Android 的備份檔可以互相還原，換手機時帳本一起帶走。": "You can restore an iPhone backup on Android, or an Android backup on iPhone.",
   "月曆：每天下方的數字是當天的課數": "Calendar: the number under each day is how many lessons it has",
@@ -138,7 +139,7 @@
   "備份與還原": "Backup and restore",
   "最近 6 個月（含本月）": "Last 6 months, including this one",
   "所有月份": "All months",
-  "外聘老師、拆帳與薪資": "Hired teachers, shares and pay",
+  "外聘老師、拆帳與薪資": "Other teachers: shares and pay",
   "匯出 Excel 報表": "Excel export",
   "怎麼升級": "How to upgrade",
   "先下載免費版，在 App 裡選季訂、年訂或買斷。付款由 App Store 或 Google Play 處理，要取消訂閱也在同一個地方。": "Download the free version first, then choose quarterly, yearly or one-time purchase in the app. The App Store or Google Play handles payment, and that is also where you cancel.",
@@ -164,7 +165,7 @@
   "主選單": "Main menu",
   "語言": "Language",
   "關閉公告": "Dismiss notice",
-  "{{IF ios-1.9.0+android-1.9.0}}新功能：提醒繳費、一週課表、支出{{END}}{{IF ios-1.9.0+!android-1.9.0}}iPhone 版新功能：提醒繳費、一週課表、支出{{END}}{{IF !ios-1.9.0+android-1.9.0}}Android 版新功能：提醒繳費、一週課表、支出{{END}}{{IF ios-1.8.0+android-1.8.0+!ios-1.9.0+!android-1.9.0}}新功能：一鍵備份、學習回顧{{END}}{{IF ios-1.8.0+!android-1.8.0+!ios-1.9.0+!android-1.9.0}}iPhone 版新功能：一鍵備份、學習回顧{{END}}{{IF !ios-1.8.0+android-1.8.0+!ios-1.9.0+!android-1.9.0}}Android 版新功能：月費、一鍵備份{{END}}{{IF !ios-1.8.0+!android-1.8.0+!ios-1.9.0+!android-1.9.0}}新功能：學費可以月底再結算，上課前手機會通知你{{END}}": "{{IF ios-1.9.0}}New on iPhone: payment reminders, a week view and expenses{{END}}{{IF ios-1.8.0+!ios-1.9.0}}New on iPhone: one-tap backup and progress reports for parents{{END}}{{IF !ios-1.8.0+!ios-1.9.0}}Keyue for iPhone is now available in Hong Kong, Singapore and Malaysia{{END}}",
+  "{{IF ios-1.9.0+android-1.9.0}}新功能：提醒繳費、一週課表、支出{{END}}{{IF ios-1.9.0+!android-1.9.0}}iPhone 版新功能：提醒繳費、一週課表、支出{{END}}{{IF !ios-1.9.0+android-1.9.0}}Android 版新功能：提醒繳費、一週課表、支出{{END}}{{IF ios-1.8.0+android-1.8.0+!ios-1.9.0+!android-1.9.0}}新功能：一鍵備份、學習回顧{{END}}{{IF ios-1.8.0+!android-1.8.0+!ios-1.9.0+!android-1.9.0}}iPhone 版新功能：一鍵備份、學習回顧{{END}}{{IF !ios-1.8.0+android-1.8.0+!ios-1.9.0+!android-1.9.0}}Android 版新功能：月費、一鍵備份{{END}}{{IF !ios-1.8.0+!android-1.8.0+!ios-1.9.0+!android-1.9.0}}新功能：學費可以月底再結算，上課前手機會通知你{{END}}": "{{IF android-overseas}}Now on Android in the US, Japan, Hong Kong, Singapore and Malaysia{{END}}{{IF ios-1.9.0+!android-overseas}}New on iPhone: payment reminders, a week view and expenses{{END}}{{IF ios-1.8.0+!ios-1.9.0}}New on iPhone: one-tap backup and progress reports for parents{{END}}{{IF !ios-1.8.0+!ios-1.9.0}}Keyue for iPhone is now available in Hong Kong, Singapore and Malaysia{{END}}",
   "行事曆記時間": "Lesson times in a calendar",
   "原本分三個地方記，": "Your calendar, chats and calculator, ",
   "現在都在課約裡": "replaced by one app",
@@ -190,7 +191,7 @@
   "一週課表": "Week view",
   "一週課表：七天的課排在一起，自己的課、外聘老師的課和教室的課是三種顏色": "Week view: seven days of lessons, with yours, Ms. Lin's and your workplace's in three colors",
   "上次買幾堂、多少錢都帶好了，看過就能傳。收到錢按「收到學費」，收據接著跳出來。": "It fills in the lessons and amount from last time, so you just check it and send. When the money arrives, tap “Log payment” and the receipt opens.",
-  "今日頁上面切到「一週」，七天的課排在一起。自己的課、外聘老師的課、在別的教室教的課，顏色不一樣。": "Tap “Week” at the top of the Today tab to see seven days together. Your lessons, hired teachers' lessons and classes at your workplaces each have their own color.",
+  "今日頁上面切到「一週」，七天的課排在一起。自己的課、外聘老師的課、在別的教室教的課，顏色不一樣。": "Tap “Week” at the top of the Today tab to see seven days together. Your lessons, other teachers' lessons and classes at your workplaces each have their own color.",
   "今日頁：14:00 國中數學班標著教室的課，填來幾位再按上完了，18:00 是小明的課": "Today: a 2:00 PM middle school math class marked Workplace, with the number of students present, then Emma at 6:00 PM",
   "免費版可以記 1 間，完整版不限": "One workplace on the free version, no limit on the full version",
   "剩 1 堂的時候，先傳一張續費提醒": "One lesson left? Send a renewal reminder",
@@ -250,12 +251,16 @@
   },
   {
    "q": "Which countries can download it?",
-   "a": "The iPhone app is on the App Store in the United States, Japan, Hong Kong, Singapore, Malaysia and Taiwan. The Android app is only on Google Play in Taiwan for now."
+   "a": "{{IF android-overseas}}You can download Keyue in the United States, Japan, Hong Kong, Singapore, Malaysia and Taiwan, on both the App Store and Google Play.{{ELSE}}The iPhone app is on the App Store in the United States, Japan, Hong Kong, Singapore, Malaysia and Taiwan. The Android app is only on Google Play in Taiwan for now.{{END}}"
   },
   {
    "q": "Is it free?",
    "a": "You can download it for free. The free version covers 5 students and 1 group class, with check-ins, lesson reports and the last 6 months of totals. The full version removes the limits and is sold as a quarterly or yearly subscription or a one-time purchase. Prices are shown on the App Store or Google Play."
   },
+  {{IF ios-1.10.0|android-1.10.0}}{
+   "q": "Can I start partway through a lesson package?",
+   "a": "Yes. When you add a student, enter how many lessons they have left under “Lessons left now”. If they've already paid and have 5 lessons to go, enter 5, and each check-in takes one off. That money isn't counted in this month's Received. If they paid a discounted price, you can change the amount. If you've already added a student without it, tap “Enter lessons left” on their page. You don't need this for students who pay a monthly fee or are billed at the end of the month.{{END}}{{IF ios-1.10.0+!android-1.10.0}} On iPhone only for now. Coming to Android in the next update.{{END}}{{IF !ios-1.10.0+android-1.10.0}} On Android only for now. Coming to iPhone in the next update.{{END}}{{IF ios-1.10.0|android-1.10.0}}"
+  },{{END}}
   {
    "q": "Do parents need the app?",
    "a": "No. You send the lesson report as an image, so parents don't install anything."
@@ -274,7 +279,7 @@
   },
   {
    "q": "Can I see a whole week at once?",
-   "a": "Yes. Tap “Week” at the top of the Today tab. Your own lessons, hired teachers' lessons and classes at your workplaces are in different colors, and lessons that partly overlap get a red outline. Viewing one hired teacher's week on its own needs the full version.{{IF ios-1.9.0+!android-1.9.0}} On iPhone only for now. Coming to Android in the next update.{{END}}"
+   "a": "Yes. Tap “Week” at the top of the Today tab. Your own lessons, other teachers' lessons and classes at your workplaces are in different colors, and lessons that partly overlap get a red outline. Viewing another teacher's week on its own needs the full version.{{IF ios-1.9.0+!android-1.9.0}} On iPhone only for now. Coming to Android in the next update.{{END}}"
   },
   {
    "q": "I also teach at a tutoring center. Can I track that pay too?",
@@ -282,7 +287,7 @@
   },
   {
    "q": "Can I record expenses?",
-   "a": "Yes. Add rent, materials, travel or other costs on the Totals tab. Net income is what you earned plus pay from workplaces, minus what you owe hired teachers and your expenses. The full version can add regular monthly expenses for you.{{IF ios-1.9.0+!android-1.9.0}} On iPhone only for now. Coming to Android in the next update.{{END}}"
+   "a": "Yes. Add rent, materials, travel or other costs on the Totals tab. Net income is what you earned plus pay from workplaces, minus what you owe other teachers and your expenses. The full version can add regular monthly expenses for you.{{IF ios-1.9.0+!android-1.9.0}} On iPhone only for now. Coming to Android in the next update.{{END}}"
   },
   {
    "q": "Can I move from iPhone to Android?",
@@ -290,7 +295,7 @@
   },
   {
    "q": "Who is it for?",
-   "a": "Tutors who find their own students, set their own schedule and collect their own fees, in school subjects, languages, music, art, dance or sports. It also suits small studios with group classes or hired teachers."
+   "a": "Tutors who find their own students, set their own schedule and collect their own fees, in school subjects, languages, music, art, dance or sports. It also suits small studios with group classes or more than one teacher."
   }
  ],
  "label": "English",
@@ -317,7 +322,7 @@
   "Month-end totals: received and earned",
   "Receipts and refunds",
   "Group classes",
-  "Pay for hired teachers",
+  "Pay for other teachers",
   "Week view",
   "Payment reminders",
   "Pay from workplaces",
@@ -326,17 +331,17 @@
  "pages": {
   "": [
    "Keyue: lesson tracking app for private tutors",
-   "Count prepaid lessons, send parents lesson reports and total up the month. Free for up to 5 students. On iPhone in the US, Japan, Hong Kong, Singapore, Malaysia and Taiwan.",
+   "Count prepaid lessons, send parents lesson reports and total up the month. Free for up to 5 students. On iPhone{{IF android-overseas}} and Android{{END}} in the US, Japan, Hong Kong, Singapore, Malaysia and Taiwan.",
    "Home"
   ],
   "features": [
    "Features: attendance, lesson reports, month-end totals | Keyue",
-   "What Keyue does for private tutors: one-tap attendance, lesson reports for parents, month-end totals, make-up lessons, receipts, group classes and pay for hired teachers.",
+   "What Keyue does for private tutors: one-tap attendance, lesson reports for parents, month-end totals, make-up lessons, receipts, group classes and pay for other teachers.",
    "Features"
   ],
   "plans": [
    "Free and full versions compared | Keyue",
-   "The free version of Keyue covers 5 students and 1 group class. The full version adds unlimited students, totals for every month, hired teachers and Excel export.",
+   "The free version of Keyue covers 5 students and 1 group class. The full version adds unlimited students, totals for every month, pay for other teachers and Excel export.",
    "Plans"
   ],
   "faq": [

@@ -322,6 +322,8 @@ section.band { background: var(--band); }
 .entries time { display: block; font-weight: 600; }
 .entries small { color: var(--slate); font-size: 14px; }
 .entries p { color: var(--slate); font-size: 16px; }
+.entries .shot { display: block; width: 220px; height: auto; margin-top: 16px; border-radius: 22px; border: 1px solid var(--line); }
+.entries .todo { padding: 90px 20px; border-style: dashed; color: var(--slate); font-size: 14px; }
 
 /* 首頁的更新日誌:左邊標題,右邊最新 3 則 */
 .news .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 64px; padding-top: 88px; padding-bottom: 88px; }
@@ -506,7 +508,7 @@ article ol.chapters time { min-width: 3em; color: #0F7A6E; font-weight: 700; fon
     <p class="tag">排課與簽到</p>
     <h2>打開就看到今天有誰的課</h2>
     <p class="lede">時間和剩餘堂數排在同一頁，下課按「簽到」就扣一堂。</p>
-    <ul class="ticks"><li>剩 2 堂以下變紅字，記得先跟家長提續費</li><li>團班可以一次全部簽到</li><li>切到月曆，看整個月的課</li></ul>
+    <ul class="ticks"><li>剩 2 堂以下變紅字，記得先跟家長提續費</li><li>團班可以一次全部簽到</li><li>切到月曆，看整個月的課</li><li>堂數用到一半也能開始記，加學生時填「目前還剩幾堂」就能接著扣<br><small>目前只有 Android 版，iPhone 版更新後也會有。</small></li></ul>
     <p class="link"><a href="../articles/tutor-lesson-count.html">堂數怎麼記才不會算錯</a></p>
   </div>
   <div class="panel two"><div class="phone "><img src="../img/today.jpg" loading="lazy" width="680" height="1478" alt="今日課清單：小明 16:00 到 17:00，剩 9 堂"></div><div class="phone "><img src="../img/month.jpg" loading="lazy" width="680" height="1478" alt="月曆：每天下方的數字是當天的課數"></div></div>
