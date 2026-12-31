@@ -38,10 +38,46 @@ var R = (function () {
    *  (ReportBuilder.consumedAmount) */
   function consumedAmount(S, pkg) {
     if (pkg.feeKind === "material") return pkg.paid;
-    var used = usedLessons(S, pkg);
+    return amountFor(pkg, usedLessons(S, pkg));
+  }
+  /** 上掉 used 堂值多少錢 */
+  function amountFor(pkg, used) {
     if (pkg.total <= 0 || used <= 0) return 0;
     var capped = Math.min(used, pkg.total);
     return Math.floor((pkg.paid * capped + Math.floor(pkg.total / 2)) / pkg.total);
+  }
+  /** 從這個包再扣一堂,那一堂值多少:實付金額攤到每一堂,整包上完剛好等於實收。(packageLessonPrice) */
+  function packageLessonPrice(S, pkg) {
+    var used = usedLessons(S, pkg);
+    return amountFor(pkg, used + 1) - amountFor(pkg, used);
+  }
+  /** 新買的包先扣掉之前多上的課,早的先扣;綁班的包只扣那個班的。(LedgerMath.settleWith) */
+  function settleWith(S, pkg, now) {
+    if (pkg.feeKind !== "tuition" || pkg.refundedAt || isExpired(pkg, now)) return 0;
+    var owed = S.sessions.filter(function (s) {
+      return s.studentId === pkg.studentId && s.status === "attended" && s.kind !== "trial" && !s.packageId
+        && (pkg.classId === null || pkg.classId === s.classId);
+    }).sort(function (a, b) { return a.at - b.at; }).slice(0, remaining(S, pkg));
+    owed.forEach(function (s) { s.price = packageLessonPrice(S, pkg); s.packageId = pkg.id; });
+    return owed.length;
+  }
+  /** 下一期先帶幾堂、多少錢:上次續費提醒寫的,不然就是上一次買的。都沒有是 null。(Renewal.plan) */
+  function renewalPlan(S, st) {
+    var last = null;
+    S.packages.forEach(function (p) {
+      if (p.studentId !== st.id || p.feeKind !== "tuition" || p.refundedAt || p.total <= 0) return;
+      if (!last || p.purchasedAt > last.purchasedAt) last = p;
+    });
+    var sent = st.renewal;   // 買了新的一期就清掉,所以有就是比較新的
+    if (sent) return { lessons: sent.lessons, amount: sent.amount, classId: last ? last.classId : null };
+    return last ? { lessons: last.total, amount: last.paid, classId: last.classId } : null;
+  }
+  /** 續費提醒的第二行。(ShareText.renewalHeadline) */
+  function renewalHeadline(subject, net) {
+    var s = (subject || "").trim(), of = s ? s + "課" : "";
+    if (net === null) return of + "下一期的學費";
+    if (net > 0) return of + "還剩 " + net + " 堂";
+    return (s ? of + "這一期上完了" : "這一期的課上完了") + (net < 0 ? "，多上的 " + (-net) + " 堂會從下一期扣" : "");
   }
 
   /** 餘額。已退費 → 結清;過期 → 作廢;其餘可用。沒包可扣的上課是欠堂。(LedgerMath.balance) */
@@ -495,8 +531,11 @@ var R = (function () {
     // 收月費的:掛在那個月的月費上,收入照月份算,所以這一堂的單價是 0;外聘老師的抽成照平均一堂多少
     var fee = !trial && feeCovers(st, at);
     var pkg = trial ? null : fee ? feeOf(S, st.id, at) : pickPackage(S, spec.studentId, classId, at);
-    var price = trial ? st.trialPrice : fee ? 0 : spec.price;
-    var teacher = teacherFor(S, spec.teacherId), base = fee ? Math.round(st.fee.amount / st.fee.lessons) : price;
+    // 有堂數包的照實付價算(10 堂收 7,000 → 每堂 700),沒有包的照單堂價格
+    var list = trial ? st.trialPrice : spec.price;
+    var price = fee ? 0 : pkg ? packageLessonPrice(S, pkg) : list;
+    // 抽成照定價算:給家長的優惠是老師自己的決定,不會少付外聘老師
+    var teacher = teacherFor(S, spec.teacherId), base = fee ? Math.round(st.fee.amount / st.fee.lessons) : list;
     if (ex) {
       ex.status = "attended"; ex.price = price; ex.packageId = pkg ? pkg.id : null;
       ex.teacherId = spec.teacherId || null; ex.payout = payoutFor(teacher, base, spec.teacherItemId);
@@ -657,8 +696,9 @@ var R = (function () {
   function monthSummary(S, now) {
     var mk = monthKey(now);
     var r = { collected: 0, material: 0, lessonIncome: 0, attended: 0, leaves: 0, cancels: 0,
-      trials: 0, trialRevenue: 0, feeIncome: 0, makeups: 0, refunds: 0, liability: 0, forfeited: 0, teachers: [], payable: 0 };
-    var taught = {}, feeCash = 0;
+      trials: 0, trialRevenue: 0, feeIncome: 0, makeups: 0, refunds: 0, liability: 0, forfeited: 0, teachers: [], payable: 0,
+      lessonsUnpaid: 0, lessonsPaidLate: 0 };
+    var taught = {}, feeCash = 0, begin = monthStart(now), next = monthStart(now, 1);
     S.packages.forEach(function (p) {
       var isFee = p.feeKind === "monthlyFee";
       if (isFee && !p.refundedAt && monthKey(p.billMonth) === mk) r.feeIncome += p.paid;
@@ -673,6 +713,15 @@ var R = (function () {
       if (isExpired(p, now)) r.forfeited += deferred; else r.liability += deferred;
     });
     S.sessions.forEach(function (s) {
+      if (s.status === "attended" && s.kind !== "trial") {
+        var by = s.packageId ? byId(S.packages, s.packageId) : null;
+        if (!(by && by.feeKind === "monthlyFee")) {
+          // 這個月收到的錢,付的是以前月份上的課
+          if (s.at < begin && by && !by.awaiting && monthKey(cashDate(by)) === mk) r.lessonsPaidLate += s.price;
+          // 這個月上的課,到月底還沒收到錢。只比月份:同一個月先上課、後付錢,月底已經結清
+          if (monthKey(s.at) === mk && (!by || by.awaiting || cashDate(by) >= next)) r.lessonsUnpaid += s.price;
+        }
+      }
       if (monthKey(s.at) !== mk) return;
       if (s.status === "attended") {
         r.attended++; r.lessonIncome += s.price; taught[s.studentId] = true;
@@ -700,9 +749,10 @@ var R = (function () {
       r.payable += payable;
     });
     r.recognized = r.lessonIncome + r.material + r.feeIncome;
-    // 收款多於認列 → 新增預收;少於 → 消化先前的預收。月費照月份算,沒有預收,另外列還沒收到多少
+    // 新增預收只算真的先收的錢(1.10.0):沒收到的課、付以前的課、月費、試上都不是預收,各自另外列。
+    // 五列加起來剛好是「收款 − 認列」,對得回上面兩個數字
     r.feeGap = r.feeIncome - feeCash;
-    r.deferredChange = (r.collected - feeCash) - (r.recognized - r.feeIncome);
+    r.deferredChange = r.collected - r.recognized + r.lessonsUnpaid - r.lessonsPaidLate + r.feeGap + r.trialRevenue;
     r.net = r.recognized - r.payable;
     return r;
   }
@@ -741,7 +791,8 @@ var R = (function () {
     sod: sod, addDays: addDays, toMin: toMin, fromMin: fromMin, atTime: atTime, monthKey: monthKey,
     daysBetween: daysBetween, byId: byId,
     usedLessons: usedLessons, remaining: remaining, isExpired: isExpired, cashDate: cashDate,
-    consumedAmount: consumedAmount, balance: balance, balanceText: balanceText, needsRenewal: needsRenewal,
+    consumedAmount: consumedAmount, packageLessonPrice: packageLessonPrice, settleWith: settleWith,
+    renewalPlan: renewalPlan, renewalHeadline: renewalHeadline, balance: balance, balanceText: balanceText, needsRenewal: needsRenewal,
     pickPackage: pickPackage, payoutFor: payoutFor, rateText: rateText, teacherFor: teacherFor,
     daySpecs: daySpecs, groupKey: groupKey, groupLessons: groupLessons, conflicts: conflicts,
     monthStart: monthStart, feeCovers: feeCovers, feeOf: feeOf, feeStanding: feeStanding, feeText: feeText,

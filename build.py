@@ -435,7 +435,7 @@ assert "Last updated: %s %d, %d" % (MONTHS[m - 1], d, y) in policy["en"], "英�
 assert "最終更新日：%d年%d月%d日" % (y, m, d) in policy["ja"], "日文隱私權政策的最後更新日和中文不同"
 
 # ---------- 網頁示範 ----------
-DEMO_DESC = "不用下載，直接在網頁上試用課約 1.2.0：簽到扣堂、點選上課重點、做回報卡、收月費、翻以前月份的帳。學生和金額都是假資料，重新整理就復原。"
+DEMO_DESC = "不用下載，直接在網頁上試用課約：簽到扣堂、點選上課重點、做回報卡、提醒繳費、開收據、翻以前月份的帳。學生和金額都是假資料，重新整理就復原。"
 demo_meta = ('<meta name="description" content="%s">\n' % e(DEMO_DESC)
              + '<link rel="canonical" href="%sdemo/">\n' % SITE
              + '<meta name="apple-itunes-app" content="app-id=6839103093">\n'
@@ -787,7 +787,7 @@ for code in ("en/", "ja/"):
     for slug in SHARED:
         pages.append((code + slug, "2026-12-27" if slug == "features/" else "2026-12-25"))
 pages.append(("ja/tokushoho/", LAW_DAY))
-pages.append(("demo/", "2026-12-25"))
+pages.append(("demo/", "2026-12-31"))
 for code in PRIVACY:
     pages.append((("" if code == "zh" else code + "/") + "privacy.html", policy_day))
 pages.append(("articles/", newest))

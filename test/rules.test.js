@@ -222,7 +222,8 @@ function spec(sid, start, end, extra) {
   var m = R.monthSummary(S, T), c = m.teachers[0];
   eq("帶進 1200、應付 600、價差 600", [c.lessons, c.revenue, c.payable, c.margin], [2, 1200, 600, 600]);
   eq("沒付清不算結清", c.isSettled, false);
-  eq("新增預收 = 收款 − 認列", m.deferredChange, 6000 - 1200);
+  // 1.10.0 改算法:家瑜沒有堂數包,那堂 600 還沒收到,不能從宥宥先付的錢裡扣(舊算法是 6000 − 1200 = 4800)
+  eq("新增預收只算宥宥先付的;家瑜那堂另列沒收到", [m.deferredChange, m.lessonsUnpaid, m.lessonsPaidLate], [6000 - 600, 600, 0]);
   eq("這個月教了幾位", m.studentsTaught, 2);
   eq("林老師這個月沒課就不列", m.teachers.length, 1);
 
@@ -455,6 +456,74 @@ function spec(sid, start, end, extra) {
     Z.packages.push(pkg("t1", "an", 10, 8000, { purchasedAt: new Date(2026, 10, 2) }));
     return R.receiptNumber(Z, Z.packages[2]);
   })(), "202611-001");
+})();
+
+(function () {
+  // 1.10.0 新增預收算法、收到學費(案例與數字同 App 的 prepaid_change_test.dart)
+  function d(y, m, day, h, mi) { return new Date(y, m - 1, day, h === undefined ? 18 : h, mi || 0); }
+  var nov = d(2026, 11, 10), dec = d(2026, 12, 10), jan = d(2027, 1, 10);
+  function taught(at, from, price, extra) {
+    var s = { id: "t" + at.getTime(), studentId: "an", at: at, status: "attended", kind: "regular", classId: null,
+      price: price === undefined ? 800 : price, packageId: from || null, payout: 0 };
+    for (var k in extra || {}) s[k] = extra[k];
+    return s;
+  }
+  function row(S, at) { var m = R.monthSummary(S, at); return [m.collected, m.recognized, m.deferredChange, m.lessonsUnpaid, m.lessonsPaidLate]; }
+  function book(packages, sessions) { var S = base(); S.packages = packages; S.sessions = sessions; return S; }
+  function buy(at, n, amount, extra) { return pkg("n", "an", n, amount, Object.assign({ purchasedAt: at }, extra || {})); }
+
+  eq("A 只有沒付的課:不是消化預收", row(book([], [taught(d(2026, 12, 5))]), dec), [0, 800, 0, 800, 0]);
+
+  var S = book([], [taught(d(2026, 11, 20))]);
+  eq("B 還沒買:11 月那堂沒收到", row(S, nov), [0, 800, 0, 800, 0]);
+  S.packages.push(buy(d(2026, 12, 3), 8, 5600));
+  eq("B 買了就自動扣掉之前多上的 1 堂", [R.settleWith(S, S.packages[0], dec), R.balance(S, "an", dec).net, S.sessions[0].price], [1, 7, 700]);
+  eq("B 11 月", row(S, nov), [0, 700, 0, 700, 0]);
+  eq("B 12 月", row(S, dec), [5600, 0, 4900, 0, 700]);
+  eq("B 1 月", row(S, jan), [0, 0, 0, 0, 0]);
+  eq("B 預收未消耗", R.monthSummary(S, dec).liability, 4900);
+
+  S = book([buy(d(2026, 12, 3), 2, 1400)], [taught(d(2026, 11, 20)), taught(d(2026, 11, 6)), taught(d(2026, 11, 13))]);
+  eq("上 3 堂只買 2 堂:早的先扣,剩一堂", [R.settleWith(S, S.packages[0], dec), S.sessions.map(function (x) { return !!x.packageId; })], [2, [false, true, true]]);
+  eq("剩下那堂留在 11 月", [row(S, nov), row(S, dec)], [[0, 2200, 0, 2200, 0], [1400, 0, 0, 0, 1400]]);
+
+  S = book([buy(d(2026, 12, 3), 10, 8000)], [taught(d(2026, 11, 30, 23, 59), "n"), taught(d(2026, 12, 1, 0), "n")]);
+  eq("月底最後一分鐘和下個月第一分鐘", [row(S, nov), row(S, dec)], [[0, 800, 0, 800, 0], [8000, 800, 6400, 0, 800]]);
+  S = book([buy(d(2026, 12, 3), 10, 8000, { receivedAt: d(2026, 11, 28) })], [taught(d(2026, 11, 20), "n")]);
+  eq("收費日期填 11 月:算 11 月收到", [row(S, nov), row(S, dec)], [[8000, 800, 7200, 0, 0], [0, 0, 0, 0, 0]]);
+  S = book([buy(d(2026, 12, 20), 8, 5600)], [taught(d(2026, 12, 5), "n", 700)]);
+  eq("C 同一個月先上課後買:兩列都不出現", row(S, dec), [5600, 700, 4900, 0, 0]);
+  S = book([buy(d(2026, 12, 3), 10, 8000)], [taught(d(2026, 12, 1), null, 400, { kind: "trial" })]);
+  eq("體驗課不算進預收,也不寫成沒收到", row(S, dec), [8000, 400, 8000, 0, 0]);
+  eq("體驗課不會被補扣", R.settleWith(S, S.packages[0], dec), 0);
+
+  S = book([buy(d(2026, 12, 3), 3, 5000)], []);
+  var got = [1, 2, 3].map(function (n) {
+    return R.attend(S, spec("an", 1080, 1140, { price: 1800 }), d(2026, 12, 3 + n)).price;
+  });
+  eq("除不盡:5,000 買 3 堂,每一堂照實付價,加起來剛好 5,000", [got, got[0] + got[1] + got[2]], [[1667, 1666, 1667], 5000]);
+  eq("第 4 堂沒有包:照單堂價格,算欠堂", [R.attend(S, spec("an", 1080, 1140, { price: 1800 }), d(2026, 12, 9)).price, R.balance(S, "an", dec).owed], [1800, 1]);
+
+  S = book([buy(d(2026, 12, 3), 5, 3000, { classId: "kids" })], [taught(d(2026, 11, 20)), taught(d(2026, 11, 21), null, 600, { classId: "kids" })]);
+  eq("綁班的包只補扣那個班的課", [R.settleWith(S, S.packages[0], dec), S.sessions[0].packageId], [1, null]);
+  S = book([buy(d(2026, 12, 3), 5, 3000, { expires: d(2026, 12, 5) })], [taught(d(2026, 11, 20))]);
+  eq("過期的包不補扣", R.settleWith(S, S.packages[0], dec), 0);
+  S = base(); S.packages = [pkg("p", "kai", 10, 7000)];
+  R.attend(S, spec("kai", 1080, 1140, { price: 900, teacherId: "chen" }), d(2026, 11, 9));
+  eq("給家長優惠價,外聘老師的抽成照定價算", [S.sessions[0].price, S.sessions[0].payout], [700, 450]);
+
+  var an = base().students[0];
+  S = base();
+  eq("沒買過也沒提醒過:沒有上一次", R.renewalPlan(S, an), null);
+  S.packages = [pkg("a", "an", 10, 8000, { purchasedAt: day(-60) }), pkg("b", "an", 8, 6000, { purchasedAt: day(-20), classId: "kids" }),
+                pkg("c", "an", 4, 3200, { purchasedAt: day(-5), refundedAt: day(-1) }), pkg("m", "an", 0, 500, { purchasedAt: day(-1), feeKind: "material" })];
+  eq("帶上一次買的,退費和教材不算", R.renewalPlan(S, an), { lessons: 8, amount: 6000, classId: "kids" });
+  an.renewal = { lessons: 12, amount: 9000 };
+  eq("傳過續費提醒就帶那一份", R.renewalPlan(S, an), { lessons: 12, amount: 9000, classId: "kids" });
+  eq("沒填科目", [1, 0, -2, null].map(function (n) { return R.renewalHeadline("", n); }),
+    ["還剩 1 堂", "這一期的課上完了", "這一期的課上完了，多上的 2 堂會從下一期扣", "下一期的學費"]);
+  eq("續費提醒的四種寫法", [1, 0, -2, null].map(function (n) { return R.renewalHeadline("數學", n); }),
+    ["數學課還剩 1 堂", "數學課這一期上完了", "數學課這一期上完了，多上的 2 堂會從下一期扣", "數學課下一期的學費"]);
 })();
 
 print("\n" + pass + " 通過," + fail + " 失敗");

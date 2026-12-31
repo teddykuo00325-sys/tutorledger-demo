@@ -11,7 +11,7 @@
     <ol>
       <li id="t-attend" data-n="1"><div><b>幫小明簽到</b><p>按「簽到」就扣一堂，回報卡同時做好。</p></div><button type="button" data-act="tour" data-v="attend">帶我去</button></li>
       <li id="t-item" data-n="2"><div><b>點出今天的上課重點</b><p>點一下就寫進回報卡，再挑一個顏色。</p></div><button type="button" data-act="tour" data-v="item">帶我去</button></li>
-      <li id="t-fee" data-n="3"><div><b>收小樂的月費 <span class="new">1.2.0 新增</span></b><p>該收的自動列在對帳頁，按「確認收到」就開好收據。</p></div><button type="button" data-act="tour" data-v="fee">帶我去</button></li>
+      <li id="t-fee" data-n="3"><div><b>收小樂的月費</b><p>該收的自動列在對帳頁，按「確認收到」就開好收據。</p></div><button type="button" data-act="tour" data-v="fee">帶我去</button></li>
       <li id="t-back" data-n="4"><div><b>翻到上個月的帳</b><p>按月份旁邊的箭頭，收款、上課堂數和淨收入都在。</p></div><button type="button" data-act="tour" data-v="back">帶我去</button></li>
     </ol>
     <p class="tour-end"><span>四步都按過了。下載之後，先放一位自己的學生試試。</span> <a href="#get">去下載</a></p>
@@ -45,6 +45,7 @@
   <div class="notes">
     <h2>還可以試這些</h2>
     <ul>
+      <li><b>提醒繳費、收到學費、上課回報</b>：在學生頁點小明，按鈕在最上面。「提醒繳費」會帶好下一期的堂數和金額，傳給家長也不會記成已收款。收到錢再按「收到學費」，存好就會跳出收據。</li>
       <li><b>學生請假</b>：在今日頁長按學生。小樂收月費，少上的堂數會記成補課額度，寫著要在哪天以前補。</li>
       <li><b>月曆</b>：今日頁上方切過去，過去的日子可以補登。</li>
       <li><b>課前提醒</b>：今日頁右上角的鈴鐺，一位學生一張。</li>
@@ -53,7 +54,9 @@
     </ul>
     <h2>網頁和 App 不一樣的地方</h2>
     <ul>
-      <li>月底結算、提醒繳費、一週課表、合作教室和支出，{{IF ios-1.10.0|android-1.10.0}}還有加學生時填的「目前還剩幾堂」，{{END}}這個網頁沒有做，要在 App 裡才能用。{{IF ios-1.9.0+!android-1.9.0}}提醒繳費、一週課表、合作教室和支出目前只有 iPhone 版。{{END}}{{IF ios-1.10.0+!android-1.10.0}}「目前還剩幾堂」目前只有 iPhone 版。{{END}}{{IF !ios-1.10.0+android-1.10.0}}「目前還剩幾堂」目前只有 Android 版。{{END}}</li>
+      <li>月底結算、一週課表、合作教室和支出，{{IF ios-1.10.0|android-1.10.0}}還有加學生時填的「目前還剩幾堂」，{{END}}這個網頁沒有做，要在 App 裡才能用。{{IF ios-1.9.0+!android-1.9.0}}一週課表、合作教室和支出目前只有 iPhone 版。{{END}}{{IF ios-1.10.0+!android-1.10.0}}「目前還剩幾堂」目前只有 iPhone 版。{{END}}{{IF !ios-1.10.0+android-1.10.0}}「目前還剩幾堂」目前只有 Android 版。{{END}}</li>
+      <li>在 App 點進學生，還有學習回顧、學生資料和這位學生自己的回報卡設定，「回報開頭」也可以自己改。這些網頁沒有做。</li>
+      <li>回報卡、課前提醒、續費提醒、學費通知和收據，App 可以傳圖片，網頁只能傳文字。</li>
       <li>網頁匯出 CSV，App 匯出 Excel。通知、行事曆、AI 整理和換語言，要在 App 裡才能用。</li>
       <li>這個頁面不用帳號，你按了什麼、輸入什麼都不會傳出去。</li>
     </ul>
